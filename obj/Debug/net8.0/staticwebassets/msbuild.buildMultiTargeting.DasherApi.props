@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\DasherApi.props" />
-</Project>
