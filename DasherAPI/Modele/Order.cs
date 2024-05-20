@@ -1,0 +1,21 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace DasherAPI.Modele
+{
+    public class Order
+    {
+        public int Id_Order { get; set; }
+        public DateTime Date { get; set; }
+        public decimal Amount { get; set; }
+        public string Status_order { get; set; }
+        public string Payment_Method { get; set; }
+        public string Delivery_Address { get; set; }
+
+        // Propriété de clé étrangère
+        public int Id_User { get; set; }
+        public virtual User User { get; set; }
+        public int Id_Company { get; set; }
+        public virtual Company Company { get; set; }
+        public virtual ICollection<Transaction> Transactions { get; set; }
+    }
+}
