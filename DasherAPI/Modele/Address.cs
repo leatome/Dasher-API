@@ -1,9 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace DasherAPI.Modele
 {
     public class Address
     {
+        [Key]
+
         public int Id_Address { get; set; }
         public string Street { get; set; }
         public string City { get; set; }
@@ -13,8 +15,8 @@ namespace DasherAPI.Modele
 
         // Propriété de clé étrangère
         public int Id_User { get; set; }
-        //public User User { get; set; }
-        public virtual User User { get; set; }
+        public User User { get; set; }
+        //public virtual User User { get; set; }
 
     }
 }

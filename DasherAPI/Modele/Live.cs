@@ -1,9 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace DasherAPI.Modele
 {
     public class Live
     {
+        [Key]
+
         public int Id_Live { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
@@ -12,13 +14,13 @@ namespace DasherAPI.Modele
         public int Number_Of_Views { get; set; }
 
         // Propriété de clé étrangère
-        /*public int Id_User { get; set; }
+        public int Id_User { get; set; }
         public User User { get; set; }
         public int Id_Gift { get; set; }
-        public Gift Gift { get; set; }*/
+        public Gift Gift { get; set; }
 
-        public int Id_User { get; set; }
+       /* public int Id_User { get; set; }
         public virtual User User { get; set; }
-        public virtual ICollection<Gift> Gifts { get; set; }
+        public ICollection<Gift> Gifts { get; set; }*/
     }
 }

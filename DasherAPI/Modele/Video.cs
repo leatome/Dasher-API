@@ -1,9 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace DasherAPI.Modele
 {
     public class Video
     {
+        [Key]
+
         public int Id_Video { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
@@ -12,11 +14,14 @@ namespace DasherAPI.Modele
         public string Number_Of_Views { get; set; }
 
         // Propriété de clé étrangère
+        /* public int Id_User { get; set; }
+         public virtual User User { get; set; }
+         public ICollection<Comment> Comments { get; set; }
+         public ICollection<Like> Likes { get; set; }
+         public ICollection<Video_report> VideoReports { get; set; }
+         public ICollection<Registration> Registrations { get; set; }*/
+
         public int Id_User { get; set; }
-        public virtual User User { get; set; }
-        public virtual ICollection<Comment> Comments { get; set; }
-        public virtual ICollection<Like> Likes { get; set; }
-        public virtual ICollection<Video_report> VideoReports { get; set; }
-        public virtual ICollection<Registration> Registrations { get; set; }
+        public User User { get; set; }
     }
 }

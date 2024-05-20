@@ -1,9 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace DasherAPI.Modele
 {
     public class Follower
     {
+        [Key]
+
         public int Id_Follower { get; set; }
 
         // Propriété de clé étrangère

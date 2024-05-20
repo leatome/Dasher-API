@@ -19,8 +19,8 @@ namespace DasherAPI.Data
 
         //Table
         public DbSet<Account_report> Account_reports { get; set; }
-        public DbSet<Address> Addresss { get; set; }
-        public DbSet<Carts> Cartss { get; set; }
+        public DbSet<Address> Address { get; set; }
+        public DbSet<Carts> Carts { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Company> Companies { get; set; }
