@@ -12,7 +12,7 @@ namespace DasherAPI.Modele
         public string Name { get; set; }
         public string Pseudo { get; set; }
         public string Password { get; set; }
-        public int Number { get; set; }
+        public string Number { get; set; } //string pour inclure les 0
         public string Email { get; set; }
         public DateTime Birthday { get; set; }
         public string Photo { get; set; }
