@@ -7,7 +7,7 @@ namespace DasherAPI.Modele
         [Key]
 
         public int Id_Conversation { get; set; }
-        public string Status_Conversation { get; set; }
+        public string Contents { get; set; }
         public DateTime Date_Start { get; set; }
 
         // Propriété de clé étrangère

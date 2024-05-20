@@ -1,5 +1,8 @@
 ﻿using DasherAPI.Modele;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.Net;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DasherAPI.Data
 {
@@ -38,5 +41,139 @@ namespace DasherAPI.Data
         public DbSet<Video> Videos { get; set; }
         public DbSet<Video_report> Video_reports { get; set; }
         public DbSet<Wallet> Wallets { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Peuplement des données
+            modelBuilder.Entity<User>().HasData(
+                new Account_report { Id_Account_report = 1, Nb_Report = 10, Id_User = 1 },
+                new Account_report { Id_Account_report = 2, Nb_Report = 2, Id_User = 2 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Address { Id_Address = 1, Street = "3 rue de la Haie Coq", City = "Aubervilliers", Postal_Code = "93300", Country = "France", Id_User = 1},
+                new Address { Id_Address = 2, Street = "6 Rue Yvonne le Tac", City = "Paris", Postal_Code = "75003", Country = "France", Id_User = 2 },
+                new Address { Id_Address = 3, Street = "74 bis Av. Maurice Thorez", City = "Ivry-sur-Seine", Postal_Code = "94200", Country = "France", Id_User = 1 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Carts { Id_Cart = 1, Quantity = 5, Id_Product = 1, Id_User = 1 },
+                new Carts { Id_Cart = 2, Quantity = 1, Id_Product = 1, Id_User = 1 },
+                new Carts { Id_Cart = 3, Quantity = 10, Id_Product = 2, Id_User = 2 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Category { Id_Category = 1, Name = "Vêtement homme", Description = "T-shirt, pull, short, jean..." },
+                new Category { Id_Category = 1, Name = "Vêtement femme", Description = "T-shirt, pull, short, jean, robe..." },
+                new Category { Id_Category = 2, Name = "Sport", Description = "Altère, corde à sauter, ballon..." },
+                new Category { Id_Category = 3, Name = "Technologie", Description = "Aspirateur, câble/chargeur, souris, manette..." },
+                new Category { Id_Category = 3, Name = "Maison", Description = "Vase, led, fleur, cadre..." },
+                new Category { Id_Category = 3, Name = "Maquillage", Description = "Far à paupière, rouge a lèvre, mascarat..." },
+                new Category { Id_Category = 3, Name = "Perruque", Description = "Mèche, extensions, lisse, bouclées..." },
+                new Category { Id_Category = 3, Name = "Accessoires", Description = "Lunette, élastique, barrettes, casquette, bijoux..." },
+                new Category { Id_Category = 3, Name = "Cosplay", Description = "Anime, européens, asiatique, américain..." },
+                new Category { Id_Category = 3, Name = "Jouet", Description = "Bébé, enfant, chien, chat..." }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Comment { Id_Comment = 1, Publication_Date = new DateTime(2024, 5, 20), Contents = "Excellent !!", Id_Video = 1, Id_User = 1},
+                new Comment { Id_Comment = 2, Publication_Date = new DateTime(2024, 5, 20), Contents = "Je vais commander tout de suite", Id_Video = 1, Id_User = 2 },
+                new Comment {Id_Comment = 3, Publication_Date = new DateTime(2024, 5, 20), Contents = "Très utile dans la vie quotidienne, je le recommande", Id_Video = 2, Id_User = 2 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Company { Id_Company = 1, Name = "Loyal-ZD", Description = "Boutique de grossistes", Id_Address = 1, Id_User = 1 },
+                new Company { Id_Company = 2, Name = "Paris Duck Store", Description = "Boutique de canard", Id_Address = 2, Id_User = 2 },
+                new Company {Id_Company = 3, Name = "Gbezenou Ange Eleonore Rebecca", Description = "Influenceuse de renommé", Id_Address = 3, Id_User = 3 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Conversation { Id_Conversation = 1, Contents = "Bonjour, je suis très intéressé par ce produit. Pouvez-vous me donner les dimensions?", Date_Start = new DateTime(2024, 5, 20), Id_User = 1 },
+                new Conversation { Id_Conversation = 1, Contents = "Bonjour, vous pouvez voir les dimensions dans les commentaires de la vidéo.", Date_Start = new DateTime(2024, 5, 20), Id_Company = 3 },
+                new Conversation { Id_Conversation = 2, Contents = "Bonjour", Date_Start = new DateTime(2024, 5, 20), Id_User = 2 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Follower { Id_Follower = 1, Id_User = 2 },
+                new Follower { Id_Follower = 3, Id_User = 2 },
+                new Follower { Id_Follower = 2, Id_User = 1 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Gift { Id_Gift = 1, Name = "Sucette", Price = 4.99m, Img = "sucette.png", Type = "idk", Id_User = 1, Id_Live = 1},
+                new Gift { Id_Gift = 2, Name = "Coeur", Price = 2.99m, Img = "coeur.png", Type = "idk", Id_User = 2, Id_Live = 2},
+                new Gift { Id_Gift = 3, Name = "Etoile", Price = 1.99m, Img = "etoile.png", Type = "idk", Id_User = 3 , Id_Live = 2 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Like { Id_Like = 1, Id_Video = 1, Id_User = 2 },
+                new Like { Id_Like = 2, Id_Video = 2, Id_User = 3 },
+                new Like { Id_Like = 3, Id_Video = 3, Id_User = 3 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Live { Id_Live = 1, Title = "Maquillage", Description = "Vente de maquillage", Number_Of_Views = 20, Id_Company = 1 },
+                new Live { Id_Live = 2, Title = "Maison", Description = "Vente de produits de maison ", Number_Of_Views = 150, Id_Company = 3 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Notification { Id_Notification = 1, Contents = "Vous avez une nouvelle commande", Id_User = 3 },
+                new Notification { Id_Notification = 2, Contents = "Ajoutez votre adresse", Id_User = 2 },
+                new Notification { Id_Notification = 3, Contents = "Squeezie a sorti une nouvelle vidéo", Id_User = 2 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Order { Id_Order = 1, Date = new DateTime(2024, 5, 20), Amount = 20.94m, Status_order = "En cours", Payment_Method = "CB", Id_Address = 1, Id_User = 1, Id_Company = 3 },
+                new Order { Id_Order = 2, Date = new DateTime(2024, 5, 20), Amount = 12.48m, Status_order = "En livraison", Payment_Method = "CB", Id_Address = 2, Id_User = 2, Id_Company = 3 },
+                new Order { Id_Order = 3, Date = new DateTime(2024, 5, 20), Amount = 50.12m, Status_order = "Terminé", Payment_Method = "CB", Id_Address = 3 , Id_User = 3, Id_Company = 1 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Product { Id_Product = 1, Name = "Rouge a lèvre", Description = "Couleur rouge", Price = 5.49m, Stock_Available = 20, Id_Company = 3 },
+                new Product { Id_Product = 2, Name = "Lampe canard", Description = "20cm", Price = 25.99m, Stock_Available = 10, Id_Company = 2 },
+                new Product { Id_Product = 3, Name = "Chargeur", Description = "Iphone, 2m", Price = 9.99m, Stock_Available = 15, Id_Company = 3 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Registration { Id_Registration = 1, Id_Video = 1, Id_User = 1 },
+                new Registration { Id_Registration = 2, Id_Video = 2, Id_User = 1 },
+                new Registration { Id_Registration = 3, Id_Video = 3, Id_User = 2 }
+            );
+
+            /*modelBuilder.Entity<User>().HasData(
+                new Transaction { Id_Transaction = 1, UserName = "admin", Email = "admin@example.com" },
+                new Transaction { Id_Transaction = 2, UserName = "user1", Email = "user1@example.com" },
+                new Transaction { Id_Transaction = 3, UserName = "user2", Email = "user2@example.com" }
+            );*/
+
+            modelBuilder.Entity<User>().HasData(
+                new User { Id_User = 1, Name = "Loyal", Pseudo = "Loyal-ZD", Password = "123", Number = 0900000000, Email = "user1@example.com", Birthday = new DateTime(2022, 5, 20), Photo = "user1.png", Role = "Entreprise" },
+                new User { Id_User = 2, Name = "Paris Duck Store", Pseudo = "Loyal-ZD", Password = "1234", Number = 0611111111, Email = "user2@example.com", Birthday = new DateTime(2018, 5, 20), Photo = "user2.png", Role = "Entreprise" },
+                new User { Id_User = 3, Name = "Gbezenou Ange Eleonore Rebecca", Pseudo = "Loyal-ZD", Password = "12345", Number = 0122222222, Email = "user3@example.com", Birthday = new DateTime(2024, 5, 20), Photo = "user3.png", Role = "Entreprise" },
+                new User { Id_User = 3, Name = "Baboye", Pseudo = "Baba", Password = "123456", Number = 0123456789, Email = "user4@example.com", Birthday = new DateTime(2024, 5, 20), Photo = "user4.png", Role = "Utilisateur" },
+                new User { Id_User = 3, Name = "Admin", Pseudo = "Admin", Password = "1234567", Number = 0122222222, Email = "admin@example.com", Birthday = new DateTime(2024, 5, 20), Photo = "admin.png", Role = "Admin" }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Video { Id_Video = 1, Title = "Aled", Description = "Bon produit", Url = "lien de partage", Publication_Date = new DateTime(2024, 5, 20), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, Id_User = 2 },
+                new Video { Id_Video = 2, Title = "oskour", Description = "Bientot en rupture de stock", Url = "lien de partage", Publication_Date = new DateTime(2024, 5, 20), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, Id_User = 1  },
+                new Video { Id_Video = 3, Title = "jpp", Description = "je sais pas et j'en peux plus", Url = "lien de partage", Publication_Date = new DateTime(2024, 5, 20), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, Id_User = 3 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Video_report { Id_video_report = 1, Nb_report = 2, Id_Video = 1 },
+                new Video_report { Id_video_report = 2, Nb_report = 7, Id_Video = 2 },
+                new Video_report { Id_video_report = 3, Nb_report = 14, Id_Video = 3 }
+            );
+
+            modelBuilder.Entity<User>().HasData(
+                new Wallet { Id_Wallet = 1, Name = "Loyal-ZD", Rib = "FR 0261 8544 2149 1220 1569", Id_User = 1  },
+                new Wallet { Id_Wallet = 2, Name = "Duck Store", Rib = "FR 0261 8544 2149 1220 1569", Id_User = 2 },
+                new Wallet { Id_Wallet = 3, Name = "Ange", Rib = "FR 0261 8544 2149 1220 1569", Num_Wallet = "3000 3000 3000 3000", Expiration_date = new DateTime(2024, 5, 20), Cvc = 123, Id_User = 3 },
+                new Wallet { Id_Wallet = 3, Name = "Baboye", Num_Wallet = "4000 4000 4000 4000", Expiration_date = new DateTime(2024, 5, 20), Cvc = 124, Id_User = 4 }
+            );
+        }
     }
 }

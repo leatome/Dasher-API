@@ -15,16 +15,12 @@ namespace DasherAPI.Modele
         public DateTime Date { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_User { get; set; }
+        public int Id_User { get; set; } //user qui a offert le cadeau
         //public virtual User User { get; set; }
         public User User { get; set; }
 
-        //public int Id_Live { get; set; }
+        public int Id_Live { get; set; } //live ou le cadeau a ete offert
         //public virtual Live Live { get; set; }
-        //public Live Live { get; set; }
-
-        public int Id_Company { get; set; }
-        //public virtual Company Company { get; set; }
-        public Company Company { get; set; }
+        public Live Live { get; set; }
     }
 }

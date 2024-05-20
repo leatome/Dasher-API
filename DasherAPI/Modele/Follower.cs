@@ -6,10 +6,10 @@ namespace DasherAPI.Modele
     {
         [Key]
 
-        public int Id_Follower { get; set; }
+        public int Id_Follower { get; set; } // l'id de la personne qui follow
 
         // Propriété de clé étrangère
-        public int Id_User { get; set; }
+        public int Id_User { get; set; } // l'id de la personne qui est suivie
         public User User { get; set; }
     }
 }

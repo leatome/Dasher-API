@@ -7,7 +7,7 @@ namespace DasherAPI.Modele
         [Key]
 
         public int Id_Notification { get; set; }
-        public int Contents { get; set; }
+        public string Contents { get; set; }
 
         // Propriété de clé étrangère
         public int Id_User { get; set; }

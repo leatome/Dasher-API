@@ -11,7 +11,9 @@ namespace DasherAPI.Modele
         public decimal Amount { get; set; }
         public string Status_order { get; set; }
         public string Payment_Method { get; set; }
-        public string Delivery_Address { get; set; }
+
+        public int Id_Address { get; set; }
+        public Address Address { get; set; }
 
         // Propriété de clé étrangère
         /*public int Id_User { get; set; }
