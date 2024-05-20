@@ -12,10 +12,10 @@ namespace DasherAPI.Modele
 
         // Propriété de clé étrangère
         public int Id_Video { get; set; } //pourquoi il y a id_video et id_live ???
-        public Video Video { get; set; }
+        //public Video Video { get; set; }
 
         public int Id_Live { get; set; }
-        public Live Live { get; set; }
+        //public Live Live { get; set; }
 
         //public ICollection<Video> Videos { get; set; }
         //public ICollection<Live> Lives { get; set; }

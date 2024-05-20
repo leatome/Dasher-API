@@ -14,8 +14,7 @@ namespace DasherAPI.Modele
 
         // Propriété de clé étrangère
         public int Id_User { get; set; }
-        public User User { get; set; }
-        //public virtual User User { get; set; }
+        //public User User { get; set; }
 
     }
 }

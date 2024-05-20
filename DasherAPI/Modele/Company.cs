@@ -12,10 +12,10 @@ namespace DasherAPI.Modele
 
         // Propriété de clé étrangère
         public int Id_Address { get; set; }
-        public Address Address { get; set; }
+        //public Address Address { get; set; }
 
         public int Id_User { get; set; } //pas besoin de le relier a un user vu que c une entreprise, nn?
-        public User User { get; set; }
+        //public User User { get; set; }
 
         /*
         public int AddressId { get; set; }
