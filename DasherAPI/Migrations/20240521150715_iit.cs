@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class iit : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -214,7 +214,8 @@ namespace DasherAPI.Migrations
                     Payment_Method = table.Column<string>(type: "text", nullable: false),
                     Id_Address = table.Column<int>(type: "integer", nullable: false),
                     Id_User = table.Column<int>(type: "integer", nullable: false),
-                    Id_Company = table.Column<int>(type: "integer", nullable: false)
+                    Id_Company = table.Column<int>(type: "integer", nullable: false),
+                    Id_Carts = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -250,23 +251,6 @@ namespace DasherAPI.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Registrations", x => x.Id_Registration);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Transactions",
-                columns: table => new
-                {
-                    Id_Transaction = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Rising = table.Column<decimal>(type: "numeric", nullable: false),
-                    Date_of_transaction = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
-                    Status_Transaction = table.Column<string>(type: "text", nullable: false),
-                    Id_User = table.Column<int>(type: "integer", nullable: false),
-                    Id_Product = table.Column<int>(type: "integer", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Transactions", x => x.Id_Transaction);
                 });
 
             migrationBuilder.CreateTable(
@@ -468,12 +452,12 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.InsertData(
                 table: "Orders",
-                columns: new[] { "Id_Order", "Amount", "Date", "Id_Address", "Id_Company", "Id_User", "Payment_Method", "Status_order" },
+                columns: new[] { "Id_Order", "Amount", "Date", "Id_Address", "Id_Carts", "Id_Company", "Id_User", "Payment_Method", "Status_order" },
                 values: new object[,]
                 {
-                    { 1, 20.94m, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 1, 3, 1, "CB", "En cours" },
-                    { 2, 12.48m, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 2, 3, 2, "CB", "En livraison" },
-                    { 3, 50.12m, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 3, 1, 3, "CB", "Terminé" }
+                    { 1, 20.94m, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 1, 1, 3, 1, "CB", "En cours" },
+                    { 2, 12.48m, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 2, 2, 3, 2, "CB", "En livraison" },
+                    { 3, 50.12m, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 3, 3, 1, 3, "CB", "Terminé" }
                 });
 
             migrationBuilder.InsertData(
@@ -523,9 +507,9 @@ namespace DasherAPI.Migrations
                 columns: new[] { "Id_Video", "Description", "Id_User", "Number_Of_Likes", "Number_Of_Registration", "Number_Of_Views", "Publication_Date", "Title", "Url" },
                 values: new object[,]
                 {
-                    { 1, "Bon produit", 2, 25, 11, 245, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), "Aled", "lien de partage" },
-                    { 2, "Bientot en rupture de stock", 1, 46, 27, 552, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), "oskour", "lien de partage" },
-                    { 3, "je sais pas et j'en peux plus", 3, 577, 656, 1096, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), "jpp", "lien de partage" }
+                    { 1, "Bon jeu", 2, 25, 11, 245, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), "DBD", "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5" },
+                    { 2, "Bientot en rupture de stock", 1, 46, 27, 552, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), "Gauffre", "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX" },
+                    { 3, "Marque NongShim", 3, 577, 656, 1096, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" }
                 });
 
             migrationBuilder.InsertData(
@@ -587,9 +571,6 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.DropTable(
                 name: "Registrations");
-
-            migrationBuilder.DropTable(
-                name: "Transactions");
 
             migrationBuilder.DropTable(
                 name: "Users");

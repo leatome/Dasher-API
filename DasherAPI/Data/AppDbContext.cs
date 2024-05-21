@@ -37,7 +37,6 @@ namespace DasherAPI.Data
         public DbSet<Order> Orders { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Registration> Registrations { get; set; }
-        public DbSet<Transaction> Transactions { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Video> Videos { get; set; }
         public DbSet<Video_report> Video_reports { get; set; }
@@ -134,9 +133,9 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Order>().HasData(
-                new Order { Id_Order = 1, Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Amount = 20.94m, Status_order = "En cours", Payment_Method = "CB", Id_Address = 1, Id_User = 1, Id_Company = 3 },
-                new Order { Id_Order = 2, Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Amount = 12.48m, Status_order = "En livraison", Payment_Method = "CB", Id_Address = 2, Id_User = 2, Id_Company = 3 },
-                new Order { Id_Order = 3, Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Amount = 50.12m, Status_order = "Terminé", Payment_Method = "CB", Id_Address = 3 , Id_User = 3, Id_Company = 1 }
+                new Order { Id_Order = 1, Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Amount = 20.94m, Status_order = "En cours", Payment_Method = "CB", Id_Address = 1, Id_User = 1, Id_Company = 3, Id_Carts = 1 },
+                new Order { Id_Order = 2, Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Amount = 12.48m, Status_order = "En livraison", Payment_Method = "CB", Id_Address = 2, Id_User = 2, Id_Company = 3, Id_Carts = 2 },
+                new Order { Id_Order = 3, Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Amount = 50.12m, Status_order = "Terminé", Payment_Method = "CB", Id_Address = 3 , Id_User = 3, Id_Company = 1, Id_Carts = 3 }
             );
 
             modelBuilder.Entity<Product>().HasData(
@@ -150,12 +149,6 @@ namespace DasherAPI.Data
                 new Registration { Id_Registration = 2, Id_Video = 2, Id_User = 1 },
                 new Registration { Id_Registration = 3, Id_Video = 3, Id_User = 2 }
             );
-
-            /*modelBuilder.Entity<Transaction>().HasData(
-                new Transaction { Id_Transaction = 1, UserName = "admin", Email = "admin@example.com" },
-                new Transaction { Id_Transaction = 2, UserName = "user1", Email = "user1@example.com" },
-                new Transaction { Id_Transaction = 3, UserName = "user2", Email = "user2@example.com" }
-            );*/
 
             modelBuilder.Entity<Video>().HasData(
                 new Video { Id_Video = 1, Title = "DBD", Description = "Bon jeu", Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, Id_User = 2 },

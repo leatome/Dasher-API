@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240520235052_init")]
-    partial class init
+    [Migration("20240521150715_iit")]
+    partial class iit
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -682,6 +682,9 @@ namespace DasherAPI.Migrations
                     b.Property<int>("Id_Address")
                         .HasColumnType("integer");
 
+                    b.Property<int>("Id_Carts")
+                        .HasColumnType("integer");
+
                     b.Property<int>("Id_Company")
                         .HasColumnType("integer");
 
@@ -707,6 +710,7 @@ namespace DasherAPI.Migrations
                             Amount = 20.94m,
                             Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Id_Address = 1,
+                            Id_Carts = 1,
                             Id_Company = 3,
                             Id_User = 1,
                             Payment_Method = "CB",
@@ -718,6 +722,7 @@ namespace DasherAPI.Migrations
                             Amount = 12.48m,
                             Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Id_Address = 2,
+                            Id_Carts = 2,
                             Id_Company = 3,
                             Id_User = 2,
                             Payment_Method = "CB",
@@ -729,6 +734,7 @@ namespace DasherAPI.Migrations
                             Amount = 50.12m,
                             Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Id_Address = 3,
+                            Id_Carts = 3,
                             Id_Company = 1,
                             Id_User = 3,
                             Payment_Method = "CB",
@@ -832,35 +838,6 @@ namespace DasherAPI.Migrations
                             Id_User = 2,
                             Id_Video = 3
                         });
-                });
-
-            modelBuilder.Entity("DasherAPI.Modele.Transaction", b =>
-                {
-                    b.Property<int>("Id_Transaction")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Transaction"));
-
-                    b.Property<DateTime?>("Date_of_transaction")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("Id_Product")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
-                    b.Property<decimal>("Rising")
-                        .HasColumnType("numeric");
-
-                    b.Property<string>("Status_Transaction")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id_Transaction");
-
-                    b.ToTable("Transactions");
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.User", b =>
@@ -1012,14 +989,14 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Video = 1,
-                            Description = "Bon produit",
+                            Description = "Bon jeu",
                             Id_User = 2,
                             Number_Of_Likes = 25,
                             Number_Of_Registration = 11,
                             Number_Of_Views = 245,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Title = "Aled",
-                            Url = "lien de partage"
+                            Title = "DBD",
+                            Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5"
                         },
                         new
                         {
@@ -1030,20 +1007,20 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Title = "oskour",
-                            Url = "lien de partage"
+                            Title = "Gauffre",
+                            Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX"
                         },
                         new
                         {
                             Id_Video = 3,
-                            Description = "je sais pas et j'en peux plus",
+                            Description = "Marque NongShim",
                             Id_User = 3,
                             Number_Of_Likes = 577,
                             Number_Of_Registration = 656,
                             Number_Of_Views = 1096,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Title = "jpp",
-                            Url = "lien de partage"
+                            Title = "Nouilles instantanée",
+                            Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY"
                         });
                 });
 
