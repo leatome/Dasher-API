@@ -20,6 +20,6 @@ namespace DasherAPI.Modele
         public virtual ICollection<Transaction> Transactions { get; set; }*/
 
         public int Id_Company { get; set; }
-        public Company Company { get; set; }
+        //public Company Company { get; set; }
     }
 }
