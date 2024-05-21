@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class iit : Migration
+    public partial class init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -232,7 +232,8 @@ namespace DasherAPI.Migrations
                     Description = table.Column<string>(type: "text", nullable: false),
                     Price = table.Column<decimal>(type: "numeric", nullable: false),
                     Stock_Available = table.Column<int>(type: "integer", nullable: false),
-                    Id_Company = table.Column<int>(type: "integer", nullable: false)
+                    Id_Company = table.Column<int>(type: "integer", nullable: false),
+                    Id_Video = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -462,12 +463,12 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.InsertData(
                 table: "Products",
-                columns: new[] { "Id_Product", "Description", "Id_Company", "Name", "Price", "Stock_Available" },
+                columns: new[] { "Id_Product", "Description", "Id_Company", "Id_Video", "Name", "Price", "Stock_Available" },
                 values: new object[,]
                 {
-                    { 1, "Couleur rouge", 3, "Rouge a lèvre", 5.49m, 20 },
-                    { 2, "20cm", 2, "Lampe canard", 25.99m, 10 },
-                    { 3, "Iphone, 2m", 3, "Chargeur", 9.99m, 15 }
+                    { 1, "Couleur rouge", 3, 0, "Rouge a lèvre", 5.49m, 20 },
+                    { 2, "20cm", 2, 0, "Lampe canard", 25.99m, 10 },
+                    { 3, "Iphone, 2m", 3, 0, "Chargeur", 9.99m, 15 }
                 });
 
             migrationBuilder.InsertData(

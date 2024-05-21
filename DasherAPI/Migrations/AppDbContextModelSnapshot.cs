@@ -754,6 +754,9 @@ namespace DasherAPI.Migrations
                     b.Property<int>("Id_Company")
                         .HasColumnType("integer");
 
+                    b.Property<int>("Id_Video")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -774,6 +777,7 @@ namespace DasherAPI.Migrations
                             Id_Product = 1,
                             Description = "Couleur rouge",
                             Id_Company = 3,
+                            Id_Video = 0,
                             Name = "Rouge a lèvre",
                             Price = 5.49m,
                             Stock_Available = 20
@@ -783,6 +787,7 @@ namespace DasherAPI.Migrations
                             Id_Product = 2,
                             Description = "20cm",
                             Id_Company = 2,
+                            Id_Video = 0,
                             Name = "Lampe canard",
                             Price = 25.99m,
                             Stock_Available = 10
@@ -792,6 +797,7 @@ namespace DasherAPI.Migrations
                             Id_Product = 3,
                             Description = "Iphone, 2m",
                             Id_Company = 3,
+                            Id_Video = 0,
                             Name = "Chargeur",
                             Price = 9.99m,
                             Stock_Available = 15
