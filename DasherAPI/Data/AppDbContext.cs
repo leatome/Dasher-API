@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Net;
+using static System.Net.WebRequestMethods;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DasherAPI.Data
@@ -157,9 +158,9 @@ namespace DasherAPI.Data
             );*/
 
             modelBuilder.Entity<Video>().HasData(
-                new Video { Id_Video = 1, Title = "Aled", Description = "Bon produit", Url = "lien de partage", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, Id_User = 2 },
-                new Video { Id_Video = 2, Title = "oskour", Description = "Bientot en rupture de stock", Url = "lien de partage", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, Id_User = 1  },
-                new Video { Id_Video = 3, Title = "jpp", Description = "je sais pas et j'en peux plus", Url = "lien de partage", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, Id_User = 3 }
+                new Video { Id_Video = 1, Title = "DBD", Description = "Bon jeu", Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, Id_User = 2 },
+                new Video { Id_Video = 2, Title = "Gauffre", Description = "Bientot en rupture de stock", Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, Id_User = 1  },
+                new Video { Id_Video = 3, Title = "Nouilles instantanée", Description = "Marque NongShim", Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, Id_User = 3 }
             );
 
             modelBuilder.Entity<Video_report>().HasData(
