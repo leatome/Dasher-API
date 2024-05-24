@@ -81,9 +81,9 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Company>().HasData(
-                new Company { Id_Company = 1, Name = "Loyal-ZD", Description = "Boutique de grossistes", Id_Address = 1, Id_User = 1 },
-                new Company { Id_Company = 2, Name = "Paris Duck Store", Description = "Boutique de canard", Id_Address = 2, Id_User = 2 },
-                new Company {Id_Company = 3, Name = "Gbezenou Ange Eleonore Rebecca", Description = "Influenceuse de renommé", Id_Address = 3, Id_User = 3 }
+                new Company { Id_Company = 1, Name = "Loyal-ZD", Description = "Boutique de grossistes", Kbis = "kbis1", Id_Address = 1, Id_User = 1 },
+                new Company { Id_Company = 2, Name = "Paris Duck Store", Description = "Boutique de canard", Kbis = "kbis2", Id_Address = 2, Id_User = 2 },
+                new Company {Id_Company = 3, Name = "Gbezenou Ange Eleonore Rebecca", Description = "Influenceuse de renommé", Kbis = "kbis3", Id_Address = 3, Id_User = 3 }
             );
 
             modelBuilder.Entity<Follower>().HasData(
