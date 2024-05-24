@@ -23,7 +23,7 @@ namespace DasherAPI.Modele
          public ICollection<Video_report> VideoReports { get; set; }
          public ICollection<Registration> Registrations { get; set; }*/
 
-        public int Id_User { get; set; }
+        public int Id_Company { get; set; }
         //public User User { get; set; }
     }
 }

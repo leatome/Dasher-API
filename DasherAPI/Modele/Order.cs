@@ -24,8 +24,7 @@ namespace DasherAPI.Modele
 
         public int Id_User { get; set; }
         //public User User { get; set; }
-        public int Id_Company { get; set; }
-        //public Company Company { get; set; }
+
         public int Id_Carts { get; set; }
 
     }
