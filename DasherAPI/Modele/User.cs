@@ -1,16 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Xml.Linq;
 
 namespace DasherAPI.Modele
 {
-    public class User
+    public abstract class User
     {
         [Key]
 
         public int Id_User { get; set; }
         public string Name { get; set; }
-        public string Pseudo { get; set; }
         public string Password { get; set; }
         public string Number { get; set; } //string pour inclure les 0
         public string Email { get; set; }
@@ -19,23 +19,29 @@ namespace DasherAPI.Modele
         public string Role { get; set; }
 
         // Propriété de clé étrangère
-        //public int Id_Follower { get; set; }
-        //public Follower Follower { get; set; }
+        //un utilisateur peut avoir plusieurs adresses => relation One-To-Many
+        public List<Address>? Addresses = new List<Address>();
 
-        /*public Address Address { get; set; }
-        public ICollection<Wallet> Wallets { get; set; }
-        public ICollection<Video> Videos { get; set; }
-        public ICollection<Comment> Comments { get; set; }
-        public ICollection<Like> Likes { get; set; }
-        public ICollection<Carts> Carts { get; set; }
-        public ICollection<Order> Orders { get; set; }
-        public ICollection<Transaction> Transactions { get; set; }
-        public ICollection<Conversation> Conversations { get; set; }
-        public ICollection<Notification> Notifications { get; set; }
-        public ICollection<Registration> Registrations { get; set; }
-        public ICollection<Account_report> AccountReports { get; set; }
-        public ICollection<Live> Lives { get; set; }
-        public ICollection<Gift> Gifts { get; set; }
-        */
+        //pour la navigation
+        public List<Comment>? Comments = new List<Comment>();
+        public List<Order>? Orders = new List<Order>();
+        public List<Wallet>? Wallets = new List<Wallet>();
+        public List<Like>? Likes { get; set; } = new List<Like>();
+        public List<Registration>? Registrations { get; set; } = new List<Registration>();
+
+        //Constructeur
+        public User(int Id_User, string Name, string Password, string Number, string Email, DateTimeOffset? Birthday, string Photo, string Role)
+        {
+            this.Id_User = Id_User;
+            this.Name = Name;
+            this.Password = Password;
+            this.Number = Number;
+            this.Email = Email;
+            this.Birthday = Birthday;
+            this.Photo = Photo;
+            this.Role = Role;
+        }
+
+        public User() { }
     }
 }

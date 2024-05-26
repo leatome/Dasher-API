@@ -14,7 +14,7 @@ namespace DasherAPI.Modele
         public int? Cvc { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        // un wallet peut etre associe a plusieurs utilisateurs => Many-To-Many
+        public User User { get; set; }
     }
 }

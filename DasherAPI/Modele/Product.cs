@@ -13,15 +13,10 @@ namespace DasherAPI.Modele
         public int Stock_Available { get; set; }
 
         // Propriété de clé étrangère
-        /*public int Id_Company { get; set; }
-        public virtual Company Company { get; set; }
-        public virtual ICollection<Carts> Carts { get; set; }
-        public virtual ICollection<Order> Orders { get; set; }
-        public virtual ICollection<Transaction> Transactions { get; set; }*/
+        //plusieurs produits peuvent etre associé à une seule entreprise => relation Many-To-One
+        public Company Company { get; set; }
 
-        public int Id_Company { get; set; }
-        //public Company Company { get; set; }
-        public int Id_Video { get; set; }
+        public List<Carts> Carts { get; set; }
 
     }
 }

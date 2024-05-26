@@ -9,10 +9,7 @@ namespace DasherAPI.Modele
         public int Id_Registration { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_Video { get; set; }
-        //public Video Video { get; set; }
-
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        public Video Video { get; set; }
+        public User User { get; set; }
     }
 }

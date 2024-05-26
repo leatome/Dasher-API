@@ -12,20 +12,15 @@ namespace DasherAPI.Modele
         public string Status_order { get; set; }
         public string Payment_Method { get; set; }
 
-        public int Id_Address { get; set; }
-        //public Address Address { get; set; }
-
         // Propriété de clé étrangère
-        /*public int Id_User { get; set; }
-        public virtual User User { get; set; }
-        public int Id_Company { get; set; }
-        public virtual Company Company { get; set; }
-        public virtual ICollection<Transaction> Transactions { get; set; }*/
+        // une commande est associée à une seule adresse => relation One-To-One
+        public Address Address { get; set; }
 
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        // un utilisateur peut passer plusieurs commandes => relation Many-To-One
+        public User User { get; set; }
 
-        public int Id_Carts { get; set; }
+        // une commande est associée à un seul panier => relation One-To-One
+        public Carts Carts { get; set; }
 
     }
 }

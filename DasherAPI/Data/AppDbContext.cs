@@ -27,18 +27,19 @@ namespace DasherAPI.Data
         public DbSet<Category> Categories { get; set; }
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Company> Companies { get; set; }
+        public DbSet<Customer> Customers { get; set; }
         public DbSet<Follower> Followers { get; set; }
         public DbSet<Like> Likes { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Registration> Registrations { get; set; }
-        public DbSet<User> Users { get; set; }
         public DbSet<Video> Videos { get; set; }
         public DbSet<Wallet> Wallets { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+        /*
 
             // Peuplement des données
             modelBuilder.Entity<User>().HasData(
@@ -128,6 +129,7 @@ namespace DasherAPI.Data
                 new Wallet { Id_Wallet = 3, Name = "Ange", Rib = "FR 0261 8544 2149 1220 1569", Num_Wallet = "3000 3000 3000 3000", Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Cvc = 123, Id_User = 3 },
                 new Wallet { Id_Wallet = 4, Name = "Baboye", Num_Wallet = "4000 4000 4000 4000", Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20), TimeSpan.Zero), Cvc = 124, Id_User = 4 }
             );
+            */
         }
     }
 }

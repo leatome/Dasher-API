@@ -11,10 +11,10 @@ namespace DasherAPI.Modele
         public string Contents {  get; set; }
 
         // Propriété de clé étrangère
-        public int Id_Video { get; set; }
-        //public Video Video { get; set; }
+        //une vidéo peut avoir plusieurs commentaires => relation Many-To-One
+        public Video Video { get; set; }
 
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        //un utilisateur peut poster plusieurs commentaires => relation Many-To-One
+        public User User { get; set; }
     }
 }

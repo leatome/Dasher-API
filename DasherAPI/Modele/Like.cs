@@ -7,13 +7,9 @@ namespace DasherAPI.Modele
         [Key]
 
         public int Id_Like { get; set; }
-        //public DateTime Date { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_Video { get; set; }
-        //public Video Video { get; set; }
-
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        public Video Video { get; set; }
+        public User User { get; set; }
     }
 }
