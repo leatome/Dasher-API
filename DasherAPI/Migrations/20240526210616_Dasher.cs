@@ -4,6 +4,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace DasherAPI.Migrations
 {
     /// <inheritdoc />
@@ -118,29 +120,6 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Products",
-                columns: table => new
-                {
-                    Id_Product = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Name = table.Column<string>(type: "text", nullable: false),
-                    Description = table.Column<string>(type: "text", nullable: false),
-                    Price = table.Column<decimal>(type: "numeric", nullable: false),
-                    Stock_Available = table.Column<int>(type: "integer", nullable: false),
-                    CompanyId_User = table.Column<int>(type: "integer", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Products", x => x.Id_Product);
-                    table.ForeignKey(
-                        name: "FK_Products_User_CompanyId_User",
-                        column: x => x.CompanyId_User,
-                        principalTable: "User",
-                        principalColumn: "Id_User",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Videos",
                 columns: table => new
                 {
@@ -234,26 +213,31 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "CartsProduct",
+                name: "Products",
                 columns: table => new
                 {
-                    CartsId_Cart = table.Column<int>(type: "integer", nullable: false),
-                    ProductsId_Product = table.Column<int>(type: "integer", nullable: false)
+                    Id_Product = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "text", nullable: false),
+                    Description = table.Column<string>(type: "text", nullable: false),
+                    Price = table.Column<decimal>(type: "numeric", nullable: false),
+                    Stock_Available = table.Column<int>(type: "integer", nullable: false),
+                    CompanyId_User = table.Column<int>(type: "integer", nullable: false),
+                    CartsId_Cart = table.Column<int>(type: "integer", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CartsProduct", x => new { x.CartsId_Cart, x.ProductsId_Product });
+                    table.PrimaryKey("PK_Products", x => x.Id_Product);
                     table.ForeignKey(
-                        name: "FK_CartsProduct_Carts_CartsId_Cart",
+                        name: "FK_Products_Carts_CartsId_Cart",
                         column: x => x.CartsId_Cart,
                         principalTable: "Carts",
-                        principalColumn: "Id_Cart",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id_Cart");
                     table.ForeignKey(
-                        name: "FK_CartsProduct_Products_ProductsId_Product",
-                        column: x => x.ProductsId_Product,
-                        principalTable: "Products",
-                        principalColumn: "Id_Product",
+                        name: "FK_Products_User_CompanyId_User",
+                        column: x => x.CompanyId_User,
+                        principalTable: "User",
+                        principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -337,15 +321,147 @@ namespace DasherAPI.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.InsertData(
+                table: "Address",
+                columns: new[] { "Id_Address", "City", "Country", "Postal_Code", "Street" },
+                values: new object[,]
+                {
+                    { 1, "Aubervilliers", "France", "93300", "3 rue de la Haie Coq" },
+                    { 2, "Paris", "France", "75003", "6 Rue Yvonne le Tac" },
+                    { 3, "Ivry-sur-Seine", "France", "94200", "74 bis Av. Maurice Thorez" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Categories",
+                columns: new[] { "Id_Category", "Description", "Name" },
+                values: new object[,]
+                {
+                    { 1, "T-shirt, pull, short, jean...", "Vêtement homme" },
+                    { 2, "T-shirt, pull, short, jean, robe...", "Vêtement femme" },
+                    { 3, "Altère, corde à sauter, ballon...", "Sport" },
+                    { 4, "Aspirateur, câble/chargeur, souris, manette...", "Technologie" },
+                    { 5, "Vase, led, fleur, cadre...", "Maison" },
+                    { 6, "Far à paupière, rouge a lèvre, mascarat...", "Maquillage" },
+                    { 7, "Mèche, extensions, lisse, bouclées...", "Perruque" },
+                    { 8, "Lunette, élastique, barrettes, casquette, bijoux...", "Accessoires" },
+                    { 9, "Anime, européens, asiatique, américain...", "Cosplay" },
+                    { 10, "Bébé, enfant, chien, chat...", "Jouet" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "User",
+                columns: new[] { "Id_User", "AddressId_Address", "Birthday", "Description", "Discriminator", "Email", "Kbis", "Name", "Number", "Password", "Photo", "Role" },
+                values: new object[,]
+                {
+                    { 1, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de grossistes", "Company", "user1@example.com", "kbis3", "Loyal-ZD", "0900000000", "123", "user1.png", "Entreprise" },
+                    { 2, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de canard", "Company", "user2@example.com", "kbis3", "Paris Duck Store", "0611111111", "1234", "user2.png", "Entreprise" },
+                    { 3, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Influenceuse de renommé", "Company", "user3@example.com", "kbis3", "Gbezenou Ange Eleonore Rebecca", "0122222222", "12345", "user3.png", "Entreprise" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "User",
+                columns: new[] { "Id_User", "AddressId_Address", "Birthday", "Discriminator", "Email", "Name", "Number", "Password", "Photo", "Pseudo", "Role" },
+                values: new object[,]
+                {
+                    { 4, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Customer", "user4@example.com", "Baboye", "0123456789", "123456", "user4.png", "Baba", "Utilisateur" },
+                    { 5, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Customer", "admin@example.com", "Admin", "0122222222", "1234567", "admin.png", "Admin", "Admin" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Carts",
+                columns: new[] { "Id_Cart", "Quantity", "UserId_User" },
+                values: new object[,]
+                {
+                    { 1, 5, 1 },
+                    { 2, 1, 1 },
+                    { 3, 10, 2 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Followers",
+                columns: new[] { "Id_Follower", "CompanyId_User", "UserId_User" },
+                values: new object[,]
+                {
+                    { 1, 1, 2 },
+                    { 2, 3, 1 },
+                    { 3, 2, 4 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Products",
+                columns: new[] { "Id_Product", "CartsId_Cart", "CompanyId_User", "Description", "Name", "Price", "Stock_Available" },
+                values: new object[,]
+                {
+                    { 1, null, 3, "Couleur rouge", "Rouge a lèvre", 5.49m, 20 },
+                    { 2, null, 2, "20cm", "Lampe canard", 25.99m, 10 },
+                    { 3, null, 3, "Iphone, 2m", "Chargeur", 9.99m, 15 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Videos",
+                columns: new[] { "Id_Video", "CategoryId_Category", "CompanyId_User", "Description", "Number_Of_Likes", "Number_Of_Registration", "Number_Of_Views", "Publication_Date", "Title", "Url" },
+                values: new object[,]
+                {
+                    { 1, null, 2, "Bon jeu", 25, 11, 245, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "DBD", "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5" },
+                    { 2, null, 1, "Bientot en rupture de stock", 46, 27, 552, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Gauffre", "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX" },
+                    { 3, null, 3, "Marque NongShim", 577, 656, 1096, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Wallets",
+                columns: new[] { "Id_Wallet", "Cvc", "Expiration_date", "Name", "Num_Wallet", "Rib", "UserId_User" },
+                values: new object[,]
+                {
+                    { 1, null, null, "Loyal-ZD", null, "FR 0261 8544 2149 1220 1569", 1 },
+                    { 2, null, null, "Duck Store", null, "FR 0261 8544 2149 1220 1569", 2 },
+                    { 3, 123, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Ange", "3000 3000 3000 3000", "FR 0261 8544 2149 1220 1569", 3 },
+                    { 4, 124, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Baboye", "4000 4000 4000 4000", null, 4 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Comments",
+                columns: new[] { "Id_Comment", "Contents", "Publication_Date", "UserId_User", "VideoId_Video" },
+                values: new object[,]
+                {
+                    { 1, "Excellent !!", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 1, 1 },
+                    { 2, "Je vais commander tout de suite", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 2, 1 },
+                    { 3, "Très utile dans la vie quotidienne, je le recommande", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 2, 2 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Likes",
+                columns: new[] { "Id_Like", "UserId_User", "VideoId_Video" },
+                values: new object[,]
+                {
+                    { 1, 2, 1 },
+                    { 2, 3, 2 },
+                    { 3, 3, 3 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Orders",
+                columns: new[] { "Id_Order", "AddressId_Address", "Amount", "CartsId_Cart", "Date", "Payment_Method", "Status_order", "UserId_User" },
+                values: new object[,]
+                {
+                    { 1, 1, 20.94m, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "En cours", 1 },
+                    { 2, 2, 12.48m, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "En livraison", 2 },
+                    { 3, 3, 50.12m, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "Terminé", 3 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Registrations",
+                columns: new[] { "Id_Registration", "UserId_User", "VideoId_Video" },
+                values: new object[,]
+                {
+                    { 1, 1, 1 },
+                    { 2, 1, 2 },
+                    { 3, 2, 3 }
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_Carts_UserId_User",
                 table: "Carts",
                 column: "UserId_User");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_CartsProduct_ProductsId_Product",
-                table: "CartsProduct",
-                column: "ProductsId_Product");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Comments_UserId_User",
@@ -393,6 +509,11 @@ namespace DasherAPI.Migrations
                 column: "UserId_User");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Products_CartsId_Cart",
+                table: "Products",
+                column: "CartsId_Cart");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Products_CompanyId_User",
                 table: "Products",
                 column: "CompanyId_User");
@@ -432,9 +553,6 @@ namespace DasherAPI.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "CartsProduct");
-
-            migrationBuilder.DropTable(
                 name: "Comments");
 
             migrationBuilder.DropTable(
@@ -447,13 +565,13 @@ namespace DasherAPI.Migrations
                 name: "Orders");
 
             migrationBuilder.DropTable(
+                name: "Products");
+
+            migrationBuilder.DropTable(
                 name: "Registrations");
 
             migrationBuilder.DropTable(
                 name: "Wallets");
-
-            migrationBuilder.DropTable(
-                name: "Products");
 
             migrationBuilder.DropTable(
                 name: "Carts");

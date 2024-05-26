@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DasherAPI.Modele
 {
@@ -14,9 +15,11 @@ namespace DasherAPI.Modele
 
         // Propriété de clé étrangère
         //plusieurs produits peuvent etre associé à une seule entreprise => relation Many-To-One
+        [ForeignKey("CompanyId_User")]
+        public int CompanyId_User { get; set; }
         public Company Company { get; set; }
 
-        public List<Carts> Carts { get; set; }
+        //public List<Carts> Carts { get; set; }
 
     }
 }

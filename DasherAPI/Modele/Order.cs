@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DasherAPI.Modele
 {
@@ -14,12 +15,18 @@ namespace DasherAPI.Modele
 
         // Propriété de clé étrangère
         // une commande est associée à une seule adresse => relation One-To-One
+        [ForeignKey("AddressId_Address")]
+        public int AddressId_Address { get; set; }
         public Address Address { get; set; }
 
         // un utilisateur peut passer plusieurs commandes => relation Many-To-One
+        [ForeignKey("UserId_User")]
+        public int UserId_User { get; set; }
         public User User { get; set; }
 
         // une commande est associée à un seul panier => relation One-To-One
+        [ForeignKey("CartsId_Cart")]
+        public int CartsId_Cart { get; set; }
         public Carts Carts { get; set; }
 
     }

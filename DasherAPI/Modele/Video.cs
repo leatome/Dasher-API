@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DasherAPI.Modele
 {
@@ -17,6 +18,8 @@ namespace DasherAPI.Modele
 
         // Propriété de clé étrangère
         //plusieurs vidéos peuvent etre associée à une seule entreprise => relation Many-To-One
+        [ForeignKey("CompanyId_User")]
+        public int CompanyId_User { get; set; }
         public Company Company { get; set; }
 
         // Une video peut avoir plusieurs liké => relation Many-to-One 
