@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DasherAPI.Modele
 {
@@ -10,11 +11,13 @@ namespace DasherAPI.Modele
         public int Quantity { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        //un panier appartient qu'a un utilisateur => relation One-To-One
+        [ForeignKey("UserId_User")]
+        public int UserId_User { get; set; }
+        public User User { get; set; }
 
-        public int Id_Product { get; set; }
-        //public  Product Product { get; set; }
+        //un panier peut contenir plusieurs produits => relation One-To-Many
+        public List<Product> Products { get; set; } = new List<Product>();
 
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DasherAPI.Modele
 {
@@ -16,14 +17,15 @@ namespace DasherAPI.Modele
         public int Number_Of_Registration { get; set; }
 
         // Propriété de clé étrangère
-        /* public int Id_User { get; set; }
-         public virtual User User { get; set; }
-         public ICollection<Comment> Comments { get; set; }
-         public ICollection<Like> Likes { get; set;lien  }
-         public ICollection<Video_report> VideoReports { get; set; }
-         public ICollection<Registration> Registrations { get; set; }*/
+        //plusieurs vidéos peuvent etre associée à une seule entreprise => relation Many-To-One
+        [ForeignKey("CompanyId_User")]
+        public int CompanyId_User { get; set; }
+        public Company Company { get; set; }
 
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        // Une video peut avoir plusieurs liké => relation Many-to-One 
+        public List<Like> Likes { get; set; } = new List<Like>();
+
+        //Une video peut avoir plusieurs enregistré => relation Many-to-One 
+        public List<Registration> Registrations { get; set; } = new List<Registration>();
     }
 }

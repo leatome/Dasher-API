@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DasherAPI.Modele
 {
@@ -14,7 +15,9 @@ namespace DasherAPI.Modele
         public int? Cvc { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        // un wallet peut etre associe a plusieurs utilisateurs => Many-To-Many
+        [ForeignKey("UserId_User")]
+        public int UserId_User { get; set; }
+        public User User { get; set; }
     }
 }

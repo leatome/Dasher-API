@@ -22,39 +22,6 @@ namespace DasherAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("DasherAPI.Modele.Account_report", b =>
-                {
-                    b.Property<int>("Id_Account_report")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Account_report"));
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Nb_Report")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id_Account_report");
-
-                    b.ToTable("Account_reports");
-
-                    b.HasData(
-                        new
-                        {
-                            Id_Account_report = 1,
-                            Id_User = 1,
-                            Nb_Report = 10
-                        },
-                        new
-                        {
-                            Id_Account_report = 2,
-                            Id_User = 2,
-                            Nb_Report = 2
-                        });
-                });
-
             modelBuilder.Entity("DasherAPI.Modele.Address", b =>
                 {
                     b.Property<int>("Id_Address")
@@ -70,9 +37,6 @@ namespace DasherAPI.Migrations
                     b.Property<string>("Country")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Postal_Code")
                         .IsRequired()
@@ -92,7 +56,6 @@ namespace DasherAPI.Migrations
                             Id_Address = 1,
                             City = "Aubervilliers",
                             Country = "France",
-                            Id_User = 1,
                             Postal_Code = "93300",
                             Street = "3 rue de la Haie Coq"
                         },
@@ -101,7 +64,6 @@ namespace DasherAPI.Migrations
                             Id_Address = 2,
                             City = "Paris",
                             Country = "France",
-                            Id_User = 2,
                             Postal_Code = "75003",
                             Street = "6 Rue Yvonne le Tac"
                         },
@@ -110,7 +72,6 @@ namespace DasherAPI.Migrations
                             Id_Address = 3,
                             City = "Ivry-sur-Seine",
                             Country = "France",
-                            Id_User = 1,
                             Postal_Code = "94200",
                             Street = "74 bis Av. Maurice Thorez"
                         });
@@ -124,16 +85,15 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Cart"));
 
-                    b.Property<int>("Id_Product")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
                     b.Property<int>("Quantity")
                         .HasColumnType("integer");
 
+                    b.Property<int>("UserId_User")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id_Cart");
+
+                    b.HasIndex("UserId_User");
 
                     b.ToTable("Carts");
 
@@ -141,23 +101,20 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Cart = 1,
-                            Id_Product = 1,
-                            Id_User = 1,
-                            Quantity = 5
+                            Quantity = 5,
+                            UserId_User = 1
                         },
                         new
                         {
                             Id_Cart = 2,
-                            Id_Product = 1,
-                            Id_User = 1,
-                            Quantity = 1
+                            Quantity = 1,
+                            UserId_User = 1
                         },
                         new
                         {
                             Id_Cart = 3,
-                            Id_Product = 2,
-                            Id_User = 2,
-                            Quantity = 10
+                            Quantity = 10,
+                            UserId_User = 2
                         });
                 });
 
@@ -173,12 +130,6 @@ namespace DasherAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Id_Live")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_Video")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -192,80 +143,60 @@ namespace DasherAPI.Migrations
                         {
                             Id_Category = 1,
                             Description = "T-shirt, pull, short, jean...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Vêtement homme"
                         },
                         new
                         {
                             Id_Category = 2,
                             Description = "T-shirt, pull, short, jean, robe...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Vêtement femme"
                         },
                         new
                         {
                             Id_Category = 3,
                             Description = "Altère, corde à sauter, ballon...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Sport"
                         },
                         new
                         {
                             Id_Category = 4,
                             Description = "Aspirateur, câble/chargeur, souris, manette...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Technologie"
                         },
                         new
                         {
                             Id_Category = 5,
                             Description = "Vase, led, fleur, cadre...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Maison"
                         },
                         new
                         {
                             Id_Category = 6,
                             Description = "Far à paupière, rouge a lèvre, mascarat...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Maquillage"
                         },
                         new
                         {
                             Id_Category = 7,
                             Description = "Mèche, extensions, lisse, bouclées...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Perruque"
                         },
                         new
                         {
                             Id_Category = 8,
                             Description = "Lunette, élastique, barrettes, casquette, bijoux...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Accessoires"
                         },
                         new
                         {
                             Id_Category = 9,
                             Description = "Anime, européens, asiatique, américain...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Cosplay"
                         },
                         new
                         {
                             Id_Category = 10,
                             Description = "Bébé, enfant, chien, chat...",
-                            Id_Live = 0,
-                            Id_Video = 0,
                             Name = "Jouet"
                         });
                 });
@@ -282,16 +213,20 @@ namespace DasherAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_Video")
-                        .HasColumnType("integer");
-
                     b.Property<DateTimeOffset?>("Publication_Date")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("UserId_User")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VideoId_Video")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id_Comment");
+
+                    b.HasIndex("UserId_User");
+
+                    b.HasIndex("VideoId_Video");
 
                     b.ToTable("Comments");
 
@@ -300,130 +235,25 @@ namespace DasherAPI.Migrations
                         {
                             Id_Comment = 1,
                             Contents = "Excellent !!",
-                            Id_User = 1,
-                            Id_Video = 1,
-                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 1,
+                            VideoId_Video = 1
                         },
                         new
                         {
                             Id_Comment = 2,
                             Contents = "Je vais commander tout de suite",
-                            Id_User = 2,
-                            Id_Video = 1,
-                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 2,
+                            VideoId_Video = 1
                         },
                         new
                         {
                             Id_Comment = 3,
                             Contents = "Très utile dans la vie quotidienne, je le recommande",
-                            Id_User = 2,
-                            Id_Video = 2,
-                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
-                        });
-                });
-
-            modelBuilder.Entity("DasherAPI.Modele.Company", b =>
-                {
-                    b.Property<int>("Id_Company")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Company"));
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("Id_Address")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id_Company");
-
-                    b.ToTable("Companies");
-
-                    b.HasData(
-                        new
-                        {
-                            Id_Company = 1,
-                            Description = "Boutique de grossistes",
-                            Id_Address = 1,
-                            Id_User = 1,
-                            Name = "Loyal-ZD"
-                        },
-                        new
-                        {
-                            Id_Company = 2,
-                            Description = "Boutique de canard",
-                            Id_Address = 2,
-                            Id_User = 2,
-                            Name = "Paris Duck Store"
-                        },
-                        new
-                        {
-                            Id_Company = 3,
-                            Description = "Influenceuse de renommé",
-                            Id_Address = 3,
-                            Id_User = 3,
-                            Name = "Gbezenou Ange Eleonore Rebecca"
-                        });
-                });
-
-            modelBuilder.Entity("DasherAPI.Modele.Conversation", b =>
-                {
-                    b.Property<int>("Id_Conversation")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Conversation"));
-
-                    b.Property<string>("Contents")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTimeOffset?>("Date_Start")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("Id_Company")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id_Conversation");
-
-                    b.ToTable("Conversations");
-
-                    b.HasData(
-                        new
-                        {
-                            Id_Conversation = 1,
-                            Contents = "Bonjour, je suis très intéressé par ce produit. Pouvez-vous me donner les dimensions?",
-                            Date_Start = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Company = 3,
-                            Id_User = 1
-                        },
-                        new
-                        {
-                            Id_Conversation = 2,
-                            Contents = "Bonjour, vous pouvez voir les dimensions dans les commentaires de la vidéo.",
-                            Date_Start = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Company = 3,
-                            Id_User = 1
-                        },
-                        new
-                        {
-                            Id_Conversation = 3,
-                            Contents = "Bonjour",
-                            Date_Start = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Company = 0,
-                            Id_User = 2
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 2,
+                            VideoId_Video = 2
                         });
                 });
 
@@ -435,10 +265,17 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Follower"));
 
-                    b.Property<int>("Id_User")
+                    b.Property<int>("CompanyId_User")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserId_User")
                         .HasColumnType("integer");
 
                     b.HasKey("Id_Follower");
+
+                    b.HasIndex("CompanyId_User");
+
+                    b.HasIndex("UserId_User");
 
                     b.ToTable("Followers");
 
@@ -446,89 +283,20 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Follower = 1,
-                            Id_User = 2
+                            CompanyId_User = 1,
+                            UserId_User = 2
                         },
                         new
                         {
                             Id_Follower = 3,
-                            Id_User = 2
+                            CompanyId_User = 2,
+                            UserId_User = 4
                         },
                         new
                         {
                             Id_Follower = 2,
-                            Id_User = 1
-                        });
-                });
-
-            modelBuilder.Entity("DasherAPI.Modele.Gift", b =>
-                {
-                    b.Property<int>("Id_Gift")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Gift"));
-
-                    b.Property<DateTimeOffset?>("Date")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("Id_Live")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Img")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<decimal>("Price")
-                        .HasColumnType("numeric");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id_Gift");
-
-                    b.ToTable("Gifts");
-
-                    b.HasData(
-                        new
-                        {
-                            Id_Gift = 1,
-                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Live = 1,
-                            Id_User = 1,
-                            Img = "sucette.png",
-                            Name = "Sucette",
-                            Price = 4.99m,
-                            Type = "idk"
-                        },
-                        new
-                        {
-                            Id_Gift = 2,
-                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Live = 2,
-                            Id_User = 2,
-                            Img = "coeur.png",
-                            Name = "Coeur",
-                            Price = 2.99m,
-                            Type = "idk"
-                        },
-                        new
-                        {
-                            Id_Gift = 3,
-                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Live = 2,
-                            Id_User = 3,
-                            Img = "etoile.png",
-                            Name = "Etoile",
-                            Price = 1.99m,
-                            Type = "idk"
+                            CompanyId_User = 3,
+                            UserId_User = 1
                         });
                 });
 
@@ -540,13 +308,17 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Like"));
 
-                    b.Property<int>("Id_User")
+                    b.Property<int>("UserId_User")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Id_Video")
+                    b.Property<int>("VideoId_Video")
                         .HasColumnType("integer");
 
                     b.HasKey("Id_Like");
+
+                    b.HasIndex("UserId_User");
+
+                    b.HasIndex("VideoId_Video");
 
                     b.ToTable("Likes");
 
@@ -554,111 +326,20 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Like = 1,
-                            Id_User = 2,
-                            Id_Video = 1
+                            UserId_User = 2,
+                            VideoId_Video = 1
                         },
                         new
                         {
                             Id_Like = 2,
-                            Id_User = 3,
-                            Id_Video = 2
+                            UserId_User = 3,
+                            VideoId_Video = 2
                         },
                         new
                         {
                             Id_Like = 3,
-                            Id_User = 3,
-                            Id_Video = 3
-                        });
-                });
-
-            modelBuilder.Entity("DasherAPI.Modele.Live", b =>
-                {
-                    b.Property<int>("Id_Live")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Live"));
-
-                    b.Property<DateTime?>("Date_End")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("Date_Start")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("Id_Company")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Number_Of_Views")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id_Live");
-
-                    b.ToTable("Lives");
-
-                    b.HasData(
-                        new
-                        {
-                            Id_Live = 1,
-                            Description = "Vente de maquillage",
-                            Id_Company = 1,
-                            Number_Of_Views = 20,
-                            Title = "Maquillage"
-                        },
-                        new
-                        {
-                            Id_Live = 2,
-                            Description = "Vente de produits de maison ",
-                            Id_Company = 3,
-                            Number_Of_Views = 150,
-                            Title = "Maison"
-                        });
-                });
-
-            modelBuilder.Entity("DasherAPI.Modele.Notification", b =>
-                {
-                    b.Property<int>("Id_Notification")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Notification"));
-
-                    b.Property<string>("Contents")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id_Notification");
-
-                    b.ToTable("Notifications");
-
-                    b.HasData(
-                        new
-                        {
-                            Id_Notification = 1,
-                            Contents = "Vous avez une nouvelle commande",
-                            Id_User = 3
-                        },
-                        new
-                        {
-                            Id_Notification = 2,
-                            Contents = "Ajoutez votre adresse",
-                            Id_User = 2
-                        },
-                        new
-                        {
-                            Id_Notification = 3,
-                            Contents = "Squeezie a sorti une nouvelle vidéo",
-                            Id_User = 2
+                            UserId_User = 3,
+                            VideoId_Video = 3
                         });
                 });
 
@@ -670,23 +351,17 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Order"));
 
+                    b.Property<int>("AddressId_Address")
+                        .HasColumnType("integer");
+
                     b.Property<decimal>("Amount")
                         .HasColumnType("numeric");
 
+                    b.Property<int>("CartsId_Cart")
+                        .HasColumnType("integer");
+
                     b.Property<DateTimeOffset?>("Date")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("Id_Address")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_Carts")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_Company")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Payment_Method")
                         .IsRequired()
@@ -696,7 +371,16 @@ namespace DasherAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("UserId_User")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id_Order");
+
+                    b.HasIndex("AddressId_Address");
+
+                    b.HasIndex("CartsId_Cart");
+
+                    b.HasIndex("UserId_User");
 
                     b.ToTable("Orders");
 
@@ -704,38 +388,35 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Order = 1,
+                            AddressId_Address = 1,
                             Amount = 20.94m,
-                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Address = 1,
-                            Id_Carts = 1,
-                            Id_Company = 3,
-                            Id_User = 1,
+                            CartsId_Cart = 1,
+                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Payment_Method = "CB",
-                            Status_order = "En cours"
+                            Status_order = "En cours",
+                            UserId_User = 1
                         },
                         new
                         {
                             Id_Order = 2,
+                            AddressId_Address = 2,
                             Amount = 12.48m,
-                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Address = 2,
-                            Id_Carts = 2,
-                            Id_Company = 3,
-                            Id_User = 2,
+                            CartsId_Cart = 2,
+                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Payment_Method = "CB",
-                            Status_order = "En livraison"
+                            Status_order = "En livraison",
+                            UserId_User = 2
                         },
                         new
                         {
                             Id_Order = 3,
+                            AddressId_Address = 3,
                             Amount = 50.12m,
-                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_Address = 3,
-                            Id_Carts = 3,
-                            Id_Company = 1,
-                            Id_User = 3,
+                            CartsId_Cart = 3,
+                            Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Payment_Method = "CB",
-                            Status_order = "Terminé"
+                            Status_order = "Terminé",
+                            UserId_User = 3
                         });
                 });
 
@@ -747,15 +428,15 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Product"));
 
+                    b.Property<int?>("CartsId_Cart")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CompanyId_User")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<int>("Id_Company")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Id_Video")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -769,15 +450,18 @@ namespace DasherAPI.Migrations
 
                     b.HasKey("Id_Product");
 
+                    b.HasIndex("CartsId_Cart");
+
+                    b.HasIndex("CompanyId_User");
+
                     b.ToTable("Products");
 
                     b.HasData(
                         new
                         {
                             Id_Product = 1,
+                            CompanyId_User = 3,
                             Description = "Couleur rouge",
-                            Id_Company = 3,
-                            Id_Video = 0,
                             Name = "Rouge a lèvre",
                             Price = 5.49m,
                             Stock_Available = 20
@@ -785,9 +469,8 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Product = 2,
+                            CompanyId_User = 2,
                             Description = "20cm",
-                            Id_Company = 2,
-                            Id_Video = 0,
                             Name = "Lampe canard",
                             Price = 25.99m,
                             Stock_Available = 10
@@ -795,9 +478,8 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Product = 3,
+                            CompanyId_User = 3,
                             Description = "Iphone, 2m",
-                            Id_Company = 3,
-                            Id_Video = 0,
                             Name = "Chargeur",
                             Price = 9.99m,
                             Stock_Available = 15
@@ -812,13 +494,17 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Registration"));
 
-                    b.Property<int>("Id_User")
+                    b.Property<int>("UserId_User")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Id_Video")
+                    b.Property<int>("VideoId_Video")
                         .HasColumnType("integer");
 
                     b.HasKey("Id_Registration");
+
+                    b.HasIndex("UserId_User");
+
+                    b.HasIndex("VideoId_Video");
 
                     b.ToTable("Registrations");
 
@@ -826,20 +512,20 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Registration = 1,
-                            Id_User = 1,
-                            Id_Video = 1
+                            UserId_User = 1,
+                            VideoId_Video = 1
                         },
                         new
                         {
                             Id_Registration = 2,
-                            Id_User = 1,
-                            Id_Video = 2
+                            UserId_User = 1,
+                            VideoId_Video = 2
                         },
                         new
                         {
                             Id_Registration = 3,
-                            Id_User = 2,
-                            Id_Video = 3
+                            UserId_User = 2,
+                            VideoId_Video = 3
                         });
                 });
 
@@ -851,8 +537,16 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_User"));
 
+                    b.Property<int?>("AddressId_Address")
+                        .HasColumnType("integer");
+
                     b.Property<DateTimeOffset?>("Birthday")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -874,79 +568,19 @@ namespace DasherAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Pseudo")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id_User");
 
-                    b.ToTable("Users");
+                    b.HasIndex("AddressId_Address");
 
-                    b.HasData(
-                        new
-                        {
-                            Id_User = 1,
-                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Email = "user1@example.com",
-                            Name = "Loyal-ZD",
-                            Number = "0900000000",
-                            Password = "123",
-                            Photo = "user1.png",
-                            Pseudo = "Loyal",
-                            Role = "Entreprise"
-                        },
-                        new
-                        {
-                            Id_User = 2,
-                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Email = "user2@example.com",
-                            Name = "Paris Duck Store",
-                            Number = "0611111111",
-                            Password = "1234",
-                            Photo = "user2.png",
-                            Pseudo = "Duck Store",
-                            Role = "Entreprise"
-                        },
-                        new
-                        {
-                            Id_User = 3,
-                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Email = "user3@example.com",
-                            Name = "Gbezenou Ange Eleonore Rebecca",
-                            Number = "0122222222",
-                            Password = "12345",
-                            Photo = "user3.png",
-                            Pseudo = "Ange",
-                            Role = "Entreprise"
-                        },
-                        new
-                        {
-                            Id_User = 4,
-                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Email = "user4@example.com",
-                            Name = "Baboye",
-                            Number = "0123456789",
-                            Password = "123456",
-                            Photo = "user4.png",
-                            Pseudo = "Baba",
-                            Role = "Utilisateur"
-                        },
-                        new
-                        {
-                            Id_User = 5,
-                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Email = "admin@example.com",
-                            Name = "Admin",
-                            Number = "0122222222",
-                            Password = "1234567",
-                            Photo = "admin.png",
-                            Pseudo = "Admin",
-                            Role = "Admin"
-                        });
+                    b.ToTable("User");
+
+                    b.HasDiscriminator<string>("Discriminator").HasValue("User");
+
+                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.Video", b =>
@@ -957,12 +591,15 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Video"));
 
+                    b.Property<int?>("CategoryId_Category")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CompanyId_User")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
 
                     b.Property<int>("Number_Of_Likes")
                         .HasColumnType("integer");
@@ -986,83 +623,48 @@ namespace DasherAPI.Migrations
 
                     b.HasKey("Id_Video");
 
+                    b.HasIndex("CategoryId_Category");
+
+                    b.HasIndex("CompanyId_User");
+
                     b.ToTable("Videos");
 
                     b.HasData(
                         new
                         {
                             Id_Video = 1,
+                            CompanyId_User = 2,
                             Description = "Bon jeu",
-                            Id_User = 2,
                             Number_Of_Likes = 25,
                             Number_Of_Registration = 11,
                             Number_Of_Views = 245,
-                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "DBD",
                             Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5"
                         },
                         new
                         {
                             Id_Video = 2,
+                            CompanyId_User = 1,
                             Description = "Bientot en rupture de stock",
-                            Id_User = 1,
                             Number_Of_Likes = 46,
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
-                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Gauffre",
                             Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX"
                         },
                         new
                         {
                             Id_Video = 3,
+                            CompanyId_User = 3,
                             Description = "Marque NongShim",
-                            Id_User = 3,
                             Number_Of_Likes = 577,
                             Number_Of_Registration = 656,
                             Number_Of_Views = 1096,
-                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Nouilles instantanée",
                             Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY"
-                        });
-                });
-
-            modelBuilder.Entity("DasherAPI.Modele.Video_report", b =>
-                {
-                    b.Property<int>("Id_video_report")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_video_report"));
-
-                    b.Property<int>("Id_Video")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Nb_report")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id_video_report");
-
-                    b.ToTable("Video_reports");
-
-                    b.HasData(
-                        new
-                        {
-                            Id_video_report = 1,
-                            Id_Video = 1,
-                            Nb_report = 2
-                        },
-                        new
-                        {
-                            Id_video_report = 2,
-                            Id_Video = 2,
-                            Nb_report = 7
-                        },
-                        new
-                        {
-                            Id_video_report = 3,
-                            Id_Video = 3,
-                            Nb_report = 14
                         });
                 });
 
@@ -1080,9 +682,6 @@ namespace DasherAPI.Migrations
                     b.Property<DateTimeOffset?>("Expiration_date")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("Id_User")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -1093,7 +692,12 @@ namespace DasherAPI.Migrations
                     b.Property<string>("Rib")
                         .HasColumnType("text");
 
+                    b.Property<int>("UserId_User")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id_Wallet");
+
+                    b.HasIndex("UserId_User");
 
                     b.ToTable("Wallets");
 
@@ -1101,36 +705,325 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Wallet = 1,
-                            Id_User = 1,
                             Name = "Loyal-ZD",
-                            Rib = "FR 0261 8544 2149 1220 1569"
+                            Rib = "FR 0261 8544 2149 1220 1569",
+                            UserId_User = 1
                         },
                         new
                         {
                             Id_Wallet = 2,
-                            Id_User = 2,
                             Name = "Duck Store",
-                            Rib = "FR 0261 8544 2149 1220 1569"
+                            Rib = "FR 0261 8544 2149 1220 1569",
+                            UserId_User = 2
                         },
                         new
                         {
                             Id_Wallet = 3,
                             Cvc = 123,
-                            Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_User = 3,
+                            Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Name = "Ange",
                             Num_Wallet = "3000 3000 3000 3000",
-                            Rib = "FR 0261 8544 2149 1220 1569"
+                            Rib = "FR 0261 8544 2149 1220 1569",
+                            UserId_User = 3
                         },
                         new
                         {
                             Id_Wallet = 4,
                             Cvc = 124,
-                            Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            Id_User = 4,
+                            Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Name = "Baboye",
-                            Num_Wallet = "4000 4000 4000 4000"
+                            Num_Wallet = "4000 4000 4000 4000",
+                            UserId_User = 4
                         });
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Company", b =>
+                {
+                    b.HasBaseType("DasherAPI.Modele.User");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Kbis")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasDiscriminator().HasValue("Company");
+
+                    b.HasData(
+                        new
+                        {
+                            Id_User = 1,
+                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Email = "user1@example.com",
+                            Name = "Loyal-ZD",
+                            Number = "0900000000",
+                            Password = "123",
+                            Photo = "user1.png",
+                            Role = "Entreprise",
+                            Description = "Boutique de grossistes",
+                            Kbis = "kbis3"
+                        },
+                        new
+                        {
+                            Id_User = 2,
+                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Email = "user2@example.com",
+                            Name = "Paris Duck Store",
+                            Number = "0611111111",
+                            Password = "1234",
+                            Photo = "user2.png",
+                            Role = "Entreprise",
+                            Description = "Boutique de canard",
+                            Kbis = "kbis3"
+                        },
+                        new
+                        {
+                            Id_User = 3,
+                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Email = "user3@example.com",
+                            Name = "Gbezenou Ange Eleonore Rebecca",
+                            Number = "0122222222",
+                            Password = "12345",
+                            Photo = "user3.png",
+                            Role = "Entreprise",
+                            Description = "Influenceuse de renommé",
+                            Kbis = "kbis3"
+                        });
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Customer", b =>
+                {
+                    b.HasBaseType("DasherAPI.Modele.User");
+
+                    b.Property<string>("Pseudo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasDiscriminator().HasValue("Customer");
+
+                    b.HasData(
+                        new
+                        {
+                            Id_User = 4,
+                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Email = "user4@example.com",
+                            Name = "Baboye",
+                            Number = "0123456789",
+                            Password = "123456",
+                            Photo = "user4.png",
+                            Role = "Utilisateur",
+                            Pseudo = "Baba"
+                        },
+                        new
+                        {
+                            Id_User = 5,
+                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Email = "admin@example.com",
+                            Name = "Admin",
+                            Number = "0122222222",
+                            Password = "1234567",
+                            Photo = "admin.png",
+                            Role = "Admin",
+                            Pseudo = "Admin"
+                        });
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Carts", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Comment", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DasherAPI.Modele.Video", "Video")
+                        .WithMany()
+                        .HasForeignKey("VideoId_Video")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("Video");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Follower", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.Company", "Company")
+                        .WithMany("Followers")
+                        .HasForeignKey("CompanyId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Like", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany("Likes")
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DasherAPI.Modele.Video", "Video")
+                        .WithMany("Likes")
+                        .HasForeignKey("VideoId_Video")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("Video");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Order", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId_Address")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DasherAPI.Modele.Carts", "Carts")
+                        .WithMany()
+                        .HasForeignKey("CartsId_Cart")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Address");
+
+                    b.Navigation("Carts");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Product", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.Carts", null)
+                        .WithMany("Products")
+                        .HasForeignKey("CartsId_Cart");
+
+                    b.HasOne("DasherAPI.Modele.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Registration", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany("Registrations")
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DasherAPI.Modele.Video", "Video")
+                        .WithMany("Registrations")
+                        .HasForeignKey("VideoId_Video")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("Video");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.User", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.Address", null)
+                        .WithMany("Users")
+                        .HasForeignKey("AddressId_Address");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Video", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.Category", null)
+                        .WithMany("Videos")
+                        .HasForeignKey("CategoryId_Category");
+
+                    b.HasOne("DasherAPI.Modele.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Wallet", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Address", b =>
+                {
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Carts", b =>
+                {
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Category", b =>
+                {
+                    b.Navigation("Videos");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.User", b =>
+                {
+                    b.Navigation("Likes");
+
+                    b.Navigation("Registrations");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Video", b =>
+                {
+                    b.Navigation("Likes");
+
+                    b.Navigation("Registrations");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Company", b =>
+                {
+                    b.Navigation("Followers");
                 });
 #pragma warning restore 612, 618
         }

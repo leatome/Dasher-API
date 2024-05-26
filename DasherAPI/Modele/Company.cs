@@ -2,28 +2,23 @@
 
 namespace DasherAPI.Modele
 {
-    public class Company
+    public class Company : User
     {
-        [Key]
-
-        public int Id_Company { get; set; }
-        public string Name { get; set; } 
         public string Description { get; set; }
+        public string Kbis { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_Address { get; set; }
-        //public Address Address { get; set; }
+        //Pour la navigation
+        public List<Product>? Products = new List<Product>();
+        public List<Video>? Videos = new List<Video>();
+        public List<Follower>? Followers { get; set; } = new List<Follower>();
 
-        public int Id_User { get; set; } //pas besoin de le relier a un user vu que c une entreprise, nn?
-        //public User User { get; set; }
+        public Company() { }
 
-        /*
-        public int AddressId { get; set; }
-        public virtual Address Address { get; set; }*/
-        
-        /*public ICollection<Product> Products { get; set; }
-        public ICollection<Order> Orders { get; set; }
-        public ICollection<Conversation> Conversations { get; set; }
-        public ICollection<Gift> Gifts { get; set; }*/
+        public Company(int Id_User, string Name, string Password, string Number, string Email, DateTimeOffset? Birthday, string Photo, string Role, string Description, string Kbis) : base(Id_User, Name, Password, Number, Email, Birthday, Photo, Role)
+        {
+            this.Description = Description;
+            this.Kbis = Kbis;
+        }
     }
 }

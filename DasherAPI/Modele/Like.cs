@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DasherAPI.Modele
 {
@@ -7,13 +8,14 @@ namespace DasherAPI.Modele
         [Key]
 
         public int Id_Like { get; set; }
-        //public DateTime Date { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_Video { get; set; }
-        //public Video Video { get; set; }
+        [ForeignKey("VideoId_Video")]
+        public int VideoId_Video { get; set; }
+        public Video Video { get; set; }
 
-        public int Id_User { get; set; }
-        //public User User { get; set; }
+        [ForeignKey("UserId_User")]
+        public int UserId_User { get; set; }
+        public User User { get; set; }
     }
 }

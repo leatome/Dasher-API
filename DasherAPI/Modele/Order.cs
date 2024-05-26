@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DasherAPI.Modele
 {
@@ -12,21 +13,21 @@ namespace DasherAPI.Modele
         public string Status_order { get; set; }
         public string Payment_Method { get; set; }
 
-        public int Id_Address { get; set; }
-        //public Address Address { get; set; }
-
         // Propriété de clé étrangère
-        /*public int Id_User { get; set; }
-        public virtual User User { get; set; }
-        public int Id_Company { get; set; }
-        public virtual Company Company { get; set; }
-        public virtual ICollection<Transaction> Transactions { get; set; }*/
+        // une commande est associée à une seule adresse => relation One-To-One
+        [ForeignKey("AddressId_Address")]
+        public int AddressId_Address { get; set; }
+        public Address Address { get; set; }
 
-        public int Id_User { get; set; }
-        //public User User { get; set; }
-        public int Id_Company { get; set; }
-        //public Company Company { get; set; }
-        public int Id_Carts { get; set; }
+        // un utilisateur peut passer plusieurs commandes => relation Many-To-One
+        [ForeignKey("UserId_User")]
+        public int UserId_User { get; set; }
+        public User User { get; set; }
+
+        // une commande est associée à un seul panier => relation One-To-One
+        [ForeignKey("CartsId_Cart")]
+        public int CartsId_Cart { get; set; }
+        public Carts Carts { get; set; }
 
     }
 }

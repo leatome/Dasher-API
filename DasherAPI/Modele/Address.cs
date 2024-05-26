@@ -13,8 +13,7 @@ namespace DasherAPI.Modele
         public string Country { get; set; }
 
         // Propriété de clé étrangère
-        public int Id_User { get; set; }
-        //public User User { get; set; }
-
+        // une adresse peut etre associe a plusieurs utilisateurs => Many-To-Many
+        public List<User> Users { get; set; }
     }
 }
