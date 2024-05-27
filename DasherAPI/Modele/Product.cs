@@ -21,5 +21,6 @@ namespace DasherAPI.Modele
 
         //public List<Carts> Carts { get; set; }
 
+        public List<CartProduct> CartProducts { get; set; } = new List<CartProduct>();
     }
 }

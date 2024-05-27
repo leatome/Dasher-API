@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240526210616_Dasher")]
+    [Migration("20240527120130_Dasher")]
     partial class Dasher
     {
         /// <inheritdoc />
@@ -80,6 +80,77 @@ namespace DasherAPI.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DasherAPI.Modele.CartProduct", b =>
+                {
+                    b.Property<int>("Id_CartProduct")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_CartProduct"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("CartsId_Cart")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProductId_Product")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id_CartProduct");
+
+                    b.HasIndex("CartsId_Cart");
+
+                    b.HasIndex("ProductId_Product");
+
+                    b.ToTable("CartProducts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id_CartProduct = 1,
+                            Amount = 23.45m,
+                            CartsId_Cart = 1,
+                            ProductId_Product = 1,
+                            Quantity = 5
+                        },
+                        new
+                        {
+                            Id_CartProduct = 2,
+                            Amount = 51.98m,
+                            CartsId_Cart = 1,
+                            ProductId_Product = 2,
+                            Quantity = 2
+                        },
+                        new
+                        {
+                            Id_CartProduct = 3,
+                            Amount = 69.93m,
+                            CartsId_Cart = 2,
+                            ProductId_Product = 3,
+                            Quantity = 7
+                        },
+                        new
+                        {
+                            Id_CartProduct = 4,
+                            Amount = 4.69m,
+                            CartsId_Cart = 2,
+                            ProductId_Product = 1,
+                            Quantity = 1
+                        },
+                        new
+                        {
+                            Id_CartProduct = 5,
+                            Amount = 259.9m,
+                            CartsId_Cart = 3,
+                            ProductId_Product = 2,
+                            Quantity = 10
+                        });
+                });
+
             modelBuilder.Entity("DasherAPI.Modele.Carts", b =>
                 {
                     b.Property<int>("Id_Cart")
@@ -88,8 +159,8 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Cart"));
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("integer");
+                    b.Property<decimal>("Total")
+                        .HasColumnType("numeric");
 
                     b.Property<int>("UserId_User")
                         .HasColumnType("integer");
@@ -104,19 +175,19 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Cart = 1,
-                            Quantity = 5,
+                            Total = 23.45m,
                             UserId_User = 1
                         },
                         new
                         {
                             Id_Cart = 2,
-                            Quantity = 1,
+                            Total = 51.98m,
                             UserId_User = 1
                         },
                         new
                         {
                             Id_Cart = 3,
-                            Quantity = 10,
+                            Total = 69.93m,
                             UserId_User = 2
                         });
                 });
@@ -201,6 +272,18 @@ namespace DasherAPI.Migrations
                             Id_Category = 10,
                             Description = "Bébé, enfant, chien, chat...",
                             Name = "Jouet"
+                        },
+                        new
+                        {
+                            Id_Category = 11,
+                            Description = "Jeux vidéo, jeux de société...",
+                            Name = "Jeux"
+                        },
+                        new
+                        {
+                            Id_Category = 12,
+                            Description = "Dessert, plat, entrée, conserve...",
+                            Name = "Alimentaire"
                         });
                 });
 
@@ -357,9 +440,6 @@ namespace DasherAPI.Migrations
                     b.Property<int>("AddressId_Address")
                         .HasColumnType("integer");
 
-                    b.Property<decimal>("Amount")
-                        .HasColumnType("numeric");
-
                     b.Property<int>("CartsId_Cart")
                         .HasColumnType("integer");
 
@@ -373,6 +453,9 @@ namespace DasherAPI.Migrations
                     b.Property<string>("Status_order")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("numeric");
 
                     b.Property<int>("UserId_User")
                         .HasColumnType("integer");
@@ -392,33 +475,33 @@ namespace DasherAPI.Migrations
                         {
                             Id_Order = 1,
                             AddressId_Address = 1,
-                            Amount = 20.94m,
                             CartsId_Cart = 1,
                             Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Payment_Method = "CB",
                             Status_order = "En cours",
+                            Total = 75.43m,
                             UserId_User = 1
                         },
                         new
                         {
                             Id_Order = 2,
                             AddressId_Address = 2,
-                            Amount = 12.48m,
                             CartsId_Cart = 2,
                             Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Payment_Method = "CB",
                             Status_order = "En livraison",
+                            Total = 74.62m,
                             UserId_User = 2
                         },
                         new
                         {
                             Id_Order = 3,
                             AddressId_Address = 3,
-                            Amount = 50.12m,
                             CartsId_Cart = 3,
                             Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Payment_Method = "CB",
                             Status_order = "Terminé",
+                            Total = 259.9m,
                             UserId_User = 3
                         });
                 });
@@ -430,9 +513,6 @@ namespace DasherAPI.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Product"));
-
-                    b.Property<int?>("CartsId_Cart")
-                        .HasColumnType("integer");
 
                     b.Property<int>("CompanyId_User")
                         .HasColumnType("integer");
@@ -452,8 +532,6 @@ namespace DasherAPI.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id_Product");
-
-                    b.HasIndex("CartsId_Cart");
 
                     b.HasIndex("CompanyId_User");
 
@@ -532,6 +610,34 @@ namespace DasherAPI.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DasherAPI.Modele.Token", b =>
+                {
+                    b.Property<int>("Id_Token")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Token"));
+
+                    b.Property<DateTimeOffset?>("Expiration_Date")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("Is_Used")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("UserId_User")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("token")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id_Token");
+
+                    b.HasIndex("UserId_User");
+
+                    b.ToTable("Tokens");
+                });
+
             modelBuilder.Entity("DasherAPI.Modele.User", b =>
                 {
                     b.Property<int>("Id_User")
@@ -594,7 +700,7 @@ namespace DasherAPI.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Video"));
 
-                    b.Property<int?>("CategoryId_Category")
+                    b.Property<int>("CategoryId_Category")
                         .HasColumnType("integer");
 
                     b.Property<int>("CompanyId_User")
@@ -636,6 +742,7 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Video = 1,
+                            CategoryId_Category = 11,
                             CompanyId_User = 2,
                             Description = "Bon jeu",
                             Number_Of_Likes = 25,
@@ -648,6 +755,7 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Video = 2,
+                            CategoryId_Category = 12,
                             CompanyId_User = 1,
                             Description = "Bientot en rupture de stock",
                             Number_Of_Likes = 46,
@@ -660,6 +768,7 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Video = 3,
+                            CategoryId_Category = 12,
                             CompanyId_User = 3,
                             Description = "Marque NongShim",
                             Number_Of_Likes = 577,
@@ -758,6 +867,7 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_User = 1,
+                            AddressId_Address = 1,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "user1@example.com",
                             Name = "Loyal-ZD",
@@ -771,6 +881,7 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_User = 2,
+                            AddressId_Address = 1,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "user2@example.com",
                             Name = "Paris Duck Store",
@@ -784,13 +895,14 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_User = 3,
+                            AddressId_Address = 1,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "user3@example.com",
                             Name = "Gbezenou Ange Eleonore Rebecca",
                             Number = "0122222222",
                             Password = "12345",
                             Photo = "user3.png",
-                            Role = "Entreprise",
+                            Role = "Influenceur",
                             Description = "Influenceuse de renommé",
                             Kbis = "kbis3"
                         });
@@ -831,6 +943,25 @@ namespace DasherAPI.Migrations
                             Role = "Admin",
                             Pseudo = "Admin"
                         });
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.CartProduct", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.Carts", "Carts")
+                        .WithMany()
+                        .HasForeignKey("CartsId_Cart")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DasherAPI.Modele.Product", "Product")
+                        .WithMany("CartProducts")
+                        .HasForeignKey("ProductId_Product")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Carts");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.Carts", b =>
@@ -930,10 +1061,6 @@ namespace DasherAPI.Migrations
 
             modelBuilder.Entity("DasherAPI.Modele.Product", b =>
                 {
-                    b.HasOne("DasherAPI.Modele.Carts", null)
-                        .WithMany("Products")
-                        .HasForeignKey("CartsId_Cart");
-
                     b.HasOne("DasherAPI.Modele.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId_User")
@@ -962,24 +1089,41 @@ namespace DasherAPI.Migrations
                     b.Navigation("Video");
                 });
 
+            modelBuilder.Entity("DasherAPI.Modele.Token", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("DasherAPI.Modele.User", b =>
                 {
-                    b.HasOne("DasherAPI.Modele.Address", null)
+                    b.HasOne("DasherAPI.Modele.Address", "Address")
                         .WithMany("Users")
                         .HasForeignKey("AddressId_Address");
+
+                    b.Navigation("Address");
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.Video", b =>
                 {
-                    b.HasOne("DasherAPI.Modele.Category", null)
+                    b.HasOne("DasherAPI.Modele.Category", "Category")
                         .WithMany("Videos")
-                        .HasForeignKey("CategoryId_Category");
+                        .HasForeignKey("CategoryId_Category")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("DasherAPI.Modele.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId_User")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Category");
 
                     b.Navigation("Company");
                 });
@@ -1000,14 +1144,14 @@ namespace DasherAPI.Migrations
                     b.Navigation("Users");
                 });
 
-            modelBuilder.Entity("DasherAPI.Modele.Carts", b =>
-                {
-                    b.Navigation("Products");
-                });
-
             modelBuilder.Entity("DasherAPI.Modele.Category", b =>
                 {
                     b.Navigation("Videos");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Product", b =>
+                {
+                    b.Navigation("CartProducts");
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.User", b =>

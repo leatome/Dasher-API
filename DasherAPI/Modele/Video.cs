@@ -22,6 +22,10 @@ namespace DasherAPI.Modele
         public int CompanyId_User { get; set; }
         public Company Company { get; set; }
 
+        [ForeignKey("CategoryId_Category")]
+        public int CategoryId_Category { get; set; }
+        public Category Category { get; set; }
+
         // Une video peut avoir plusieurs liké => relation Many-to-One 
         public List<Like> Likes { get; set; } = new List<Like>();
 

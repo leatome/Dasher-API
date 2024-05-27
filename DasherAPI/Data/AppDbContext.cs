@@ -35,36 +35,30 @@ namespace DasherAPI.Data
         public DbSet<Registration> Registrations { get; set; }
         public DbSet<Video> Videos { get; set; }
         public DbSet<Wallet> Wallets { get; set; }
+        public DbSet<CartProduct> CartProducts { get; set; }
+        public DbSet<Token> Tokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
             // Peuplement des données
-            modelBuilder.Entity<Company>().HasData(
-                new Company { Id_User = 1, Name = "Loyal-ZD", Password = "123", Number = "0900000000", Email = "user1@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user1.png", Role = "Entreprise", Description = "Boutique de grossistes", Kbis = "kbis3" },
-                new Company { Id_User = 2, Name = "Paris Duck Store", Password = "1234", Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", Description = "Boutique de canard", Kbis = "kbis3" },
-                new Company { Id_User = 3, Name = "Gbezenou Ange Eleonore Rebecca", Password = "12345", Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", Description = "Influenceuse de renommé", Kbis = "kbis3" }
-            );
-
-            modelBuilder.Entity<Customer>().HasData(
-                new Customer { Id_User = 4, Name = "Baboye", Password = "123456", Number = "0123456789", Email = "user4@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user4.png", Role = "Utilisateur", Pseudo = "Baba" },
-                new Customer { Id_User = 5, Name = "Admin", Password = "1234567", Number = "0122222222", Email = "admin@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "admin.png", Role = "Admin", Pseudo = "Admin" }
-            );
-
             modelBuilder.Entity<Address>().HasData(
                 new Address { Id_Address = 1, Street = "3 rue de la Haie Coq", City = "Aubervilliers", Postal_Code = "93300", Country = "France" },
                 new Address { Id_Address = 2, Street = "6 Rue Yvonne le Tac", City = "Paris", Postal_Code = "75003", Country = "France" },
                 new Address { Id_Address = 3, Street = "74 bis Av. Maurice Thorez", City = "Ivry-sur-Seine", Postal_Code = "94200", Country = "France" }
             );
 
-
-            modelBuilder.Entity<Carts>().HasData(
-                new Carts { Id_Cart = 1, Quantity = 5, UserId_User = 1 },
-                new Carts { Id_Cart = 2, Quantity = 1, UserId_User = 1 },
-                new Carts { Id_Cart = 3, Quantity = 10, UserId_User = 2 }
+            modelBuilder.Entity<Company>().HasData(
+                new Company { Id_User = 1, Name = "Loyal-ZD", Password = "123", Number = "0900000000", Email = "user1@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user1.png", Role = "Entreprise", AddressId_Address = 1, Description = "Boutique de grossistes", Kbis = "kbis3" },
+                new Company { Id_User = 2, Name = "Paris Duck Store", Password = "1234", Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 1, Description = "Boutique de canard", Kbis = "kbis3" },
+                new Company { Id_User = 3, Name = "Gbezenou Ange Eleonore Rebecca", Password = "12345", Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Influenceur", AddressId_Address = 1, Description = "Influenceuse de renommé", Kbis = "kbis3" }
             );
 
+            modelBuilder.Entity<Customer>().HasData(
+                new Customer { Id_User = 4, Name = "Baboye", Password = "123456", Number = "0123456789", Email = "user4@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user4.png", Role = "Utilisateur", Pseudo = "Baba" },
+                new Customer { Id_User = 5, Name = "Admin", Password = "1234567", Number = "0122222222", Email = "admin@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "admin.png", Role = "Admin", Pseudo = "Admin" }
+            );
 
             modelBuilder.Entity<Category>().HasData(
                 new Category { Id_Category = 1, Name = "Vêtement homme", Description = "T-shirt, pull, short, jean..." },
@@ -76,7 +70,9 @@ namespace DasherAPI.Data
                 new Category { Id_Category = 7, Name = "Perruque", Description = "Mèche, extensions, lisse, bouclées..." },
                 new Category { Id_Category = 8, Name = "Accessoires", Description = "Lunette, élastique, barrettes, casquette, bijoux..." },
                 new Category { Id_Category = 9, Name = "Cosplay", Description = "Anime, européens, asiatique, américain..." },
-                new Category { Id_Category = 10, Name = "Jouet", Description = "Bébé, enfant, chien, chat..." }
+                new Category { Id_Category = 10, Name = "Jouet", Description = "Bébé, enfant, chien, chat..." },
+                new Category { Id_Category = 11, Name = "Jeux", Description = "Jeux vidéo, jeux de société..." },
+                new Category { Id_Category = 12, Name = "Alimentaire", Description = "Dessert, plat, entrée, conserve..." }
             );
 
             modelBuilder.Entity<Comment>().HasData(
@@ -97,10 +93,32 @@ namespace DasherAPI.Data
                 new Like { Id_Like = 3, VideoId_Video = 3, UserId_User = 3 }
             );
 
+            modelBuilder.Entity<CartProduct>().HasData(
+               new CartProduct { Id_CartProduct = 1, CartsId_Cart = 1, ProductId_Product = 1, Quantity = 5, Amount = 23.45m },
+               new CartProduct { Id_CartProduct = 2, CartsId_Cart = 1, ProductId_Product = 2, Quantity = 2, Amount = 51.98m },
+               new CartProduct { Id_CartProduct = 3, CartsId_Cart = 2, ProductId_Product = 3, Quantity = 7, Amount = 69.93m },
+               new CartProduct { Id_CartProduct = 4, CartsId_Cart = 2, ProductId_Product = 1, Quantity = 1, Amount = 4.69m },
+               new CartProduct { Id_CartProduct = 5, CartsId_Cart = 3, ProductId_Product = 2, Quantity = 10, Amount = 259.9m }
+            );
+
+            modelBuilder.Entity<Carts>().HasData(
+                 new Carts { Id_Cart = 1, Total = 23.45m, UserId_User = 1 },
+                 new Carts { Id_Cart = 2, Total = 51.98m, UserId_User = 1 },
+                 new Carts { Id_Cart = 3, Total = 69.93m, UserId_User = 2 }
+             );
+
+            /* modelBuilder.Entity<Carts>().HasData(
+                 new Carts { Id_Cart = 1, ProductId_Product = 1, Quantity = 5, Total = 23.45m, UserId_User = 1 },
+                 new Carts { Id_Cart = 1, ProductId_Product = 2, Quantity = 2, Total = 51.98m, UserId_User = 1 },
+                 new Carts { Id_Cart = 2, ProductId_Product = 3, Quantity = 7, Total = 69.93m, UserId_User = 2 },
+                 new Carts { Id_Cart = 2, ProductId_Product = 1, Quantity = 1, Total = 4.69m, UserId_User = 2 },
+                 new Carts { Id_Cart = 3, ProductId_Product = 2, Quantity = 10, Total = 259.9m, UserId_User = 3 }
+             );*/
+
             modelBuilder.Entity<Order>().HasData(
-                new Order { Id_Order = 1, Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Amount = 20.94m, Status_order = "En cours", Payment_Method = "CB", AddressId_Address = 1, UserId_User = 1, CartsId_Cart = 1 },
-                new Order { Id_Order = 2, Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Amount = 12.48m, Status_order = "En livraison", Payment_Method = "CB", AddressId_Address = 2, UserId_User = 2, CartsId_Cart = 2 },
-                new Order { Id_Order = 3, Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Amount = 50.12m, Status_order = "Terminé", Payment_Method = "CB", AddressId_Address = 3 , UserId_User = 3, CartsId_Cart = 3 }
+                new Order { Id_Order = 1, Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Total = 75.43m, Status_order = "En cours", Payment_Method = "CB", AddressId_Address = 1, UserId_User = 1, CartsId_Cart = 1 },
+                new Order { Id_Order = 2, Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Total = 74.62m, Status_order = "En livraison", Payment_Method = "CB", AddressId_Address = 2, UserId_User = 2, CartsId_Cart = 2 },
+                new Order { Id_Order = 3, Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Total = 259.9m, Status_order = "Terminé", Payment_Method = "CB", AddressId_Address = 3 , UserId_User = 3, CartsId_Cart = 3 }
             );
 
             modelBuilder.Entity<Product>().HasData(
@@ -116,9 +134,9 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Video>().HasData(
-                new Video { Id_Video = 1, Title = "DBD", Description = "Bon jeu", Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 2 },
-                new Video { Id_Video = 2, Title = "Gauffre", Description = "Bientot en rupture de stock", Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 1  },
-                new Video { Id_Video = 3, Title = "Nouilles instantanée", Description = "Marque NongShim", Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 3 }
+                new Video { Id_Video = 1, Title = "DBD", Description = "Bon jeu", Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 2, CategoryId_Category = 11 },
+                new Video { Id_Video = 2, Title = "Gauffre", Description = "Bientot en rupture de stock", Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 1, CategoryId_Category = 12 },
+                new Video { Id_Video = 3, Title = "Nouilles instantanée", Description = "Marque NongShim", Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 3, CategoryId_Category = 12 }
             );
 
             modelBuilder.Entity<Wallet>().HasData(

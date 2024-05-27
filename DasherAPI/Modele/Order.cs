@@ -9,7 +9,7 @@ namespace DasherAPI.Modele
 
         public int Id_Order { get; set; }
         public DateTimeOffset? Date { get; set; }
-        public decimal Amount { get; set; }
+        public decimal Total { get; set; }
         public string Status_order { get; set; }
         public string Payment_Method { get; set; }
 
