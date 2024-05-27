@@ -15,7 +15,7 @@ namespace DasherAPI.Modele
 
         public Company() { }
 
-        public Company(int Id_User, string Name, string Password, string Number, string Email, DateTimeOffset? Birthday, string Photo, string Role, string Description, string Kbis) : base(Id_User, Name, Password, Number, Email, Birthday, Photo, Role)
+        public Company(int Id_User, string Name, string Password, string Number, string Email, DateTimeOffset? Birthday, string Photo, string Role, int AddressId_Address, string Description, string Kbis) : base(Id_User, Name, Password, Number, Email, Birthday, Photo, Role, AddressId_Address)
         {
             this.Description = Description;
             this.Kbis = Kbis;
