@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240527113933_Dasher")]
+    [Migration("20240527120130_Dasher")]
     partial class Dasher
     {
         /// <inheritdoc />
@@ -106,7 +106,7 @@ namespace DasherAPI.Migrations
 
                     b.HasIndex("ProductId_Product");
 
-                    b.ToTable("CartProduct");
+                    b.ToTable("CartProducts");
 
                     b.HasData(
                         new
@@ -610,6 +610,34 @@ namespace DasherAPI.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DasherAPI.Modele.Token", b =>
+                {
+                    b.Property<int>("Id_Token")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Token"));
+
+                    b.Property<DateTimeOffset?>("Expiration_Date")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("Is_Used")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("UserId_User")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("token")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id_Token");
+
+                    b.HasIndex("UserId_User");
+
+                    b.ToTable("Tokens");
+                });
+
             modelBuilder.Entity("DasherAPI.Modele.User", b =>
                 {
                     b.Property<int>("Id_User")
@@ -1059,6 +1087,17 @@ namespace DasherAPI.Migrations
                     b.Navigation("User");
 
                     b.Navigation("Video");
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Token", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.User", b =>

@@ -143,6 +143,28 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Tokens",
+                columns: table => new
+                {
+                    Id_Token = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    token = table.Column<string>(type: "text", nullable: false),
+                    Expiration_Date = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
+                    Is_Used = table.Column<bool>(type: "boolean", nullable: false),
+                    UserId_User = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Tokens", x => x.Id_Token);
+                    table.ForeignKey(
+                        name: "FK_Tokens_User_UserId_User",
+                        column: x => x.UserId_User,
+                        principalTable: "User",
+                        principalColumn: "Id_User",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Videos",
                 columns: table => new
                 {
@@ -237,7 +259,7 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "CartProduct",
+                name: "CartProducts",
                 columns: table => new
                 {
                     Id_CartProduct = table.Column<int>(type: "integer", nullable: false)
@@ -249,15 +271,15 @@ namespace DasherAPI.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_CartProduct", x => x.Id_CartProduct);
+                    table.PrimaryKey("PK_CartProducts", x => x.Id_CartProduct);
                     table.ForeignKey(
-                        name: "FK_CartProduct_Carts_CartsId_Cart",
+                        name: "FK_CartProducts_Carts_CartsId_Cart",
                         column: x => x.CartsId_Cart,
                         principalTable: "Carts",
                         principalColumn: "Id_Cart",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_CartProduct_Products_ProductId_Product",
+                        name: "FK_CartProducts_Products_ProductId_Product",
                         column: x => x.ProductId_Product,
                         principalTable: "Products",
                         principalColumn: "Id_Product",
@@ -448,7 +470,7 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "CartProduct",
+                table: "CartProducts",
                 columns: new[] { "Id_CartProduct", "Amount", "CartsId_Cart", "ProductId_Product", "Quantity" },
                 values: new object[,]
                 {
@@ -500,13 +522,13 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_CartProduct_CartsId_Cart",
-                table: "CartProduct",
+                name: "IX_CartProducts_CartsId_Cart",
+                table: "CartProducts",
                 column: "CartsId_Cart");
 
             migrationBuilder.CreateIndex(
-                name: "IX_CartProduct_ProductId_Product",
-                table: "CartProduct",
+                name: "IX_CartProducts_ProductId_Product",
+                table: "CartProducts",
                 column: "ProductId_Product");
 
             migrationBuilder.CreateIndex(
@@ -575,6 +597,11 @@ namespace DasherAPI.Migrations
                 column: "VideoId_Video");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Tokens_UserId_User",
+                table: "Tokens",
+                column: "UserId_User");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_User_AddressId_Address",
                 table: "User",
                 column: "AddressId_Address");
@@ -599,7 +626,7 @@ namespace DasherAPI.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "CartProduct");
+                name: "CartProducts");
 
             migrationBuilder.DropTable(
                 name: "Comments");
@@ -615,6 +642,9 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.DropTable(
                 name: "Registrations");
+
+            migrationBuilder.DropTable(
+                name: "Tokens");
 
             migrationBuilder.DropTable(
                 name: "Wallets");

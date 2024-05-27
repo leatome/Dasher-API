@@ -35,6 +35,8 @@ namespace DasherAPI.Data
         public DbSet<Registration> Registrations { get; set; }
         public DbSet<Video> Videos { get; set; }
         public DbSet<Wallet> Wallets { get; set; }
+        public DbSet<CartProduct> CartProducts { get; set; }
+        public DbSet<Token> Tokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
