@@ -1,4 +1,5 @@
 using DasherAPI.Data;
+using DasherAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +22,8 @@ builder.Services.AddCors(options =>
                      .AllowCredentials()
         );
 });
+
+builder.Services.AddScoped<IVideoService, VideoService>();
 
 var app = builder.Build();
 
