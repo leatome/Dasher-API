@@ -1,6 +1,5 @@
 using DasherAPI.Data;
 using DasherAPI.Repositories;
-using DasherAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
