@@ -26,10 +26,6 @@ namespace DasherAPI.Modele
         public int CategoryId_Category { get; set; }
         public Category Category { get; set; }
 
-        // Une video peut avoir plusieurs liké => relation Many-to-One 
-        public List<Like> Likes { get; set; } = new List<Like>();
-
-        //Une video peut avoir plusieurs enregistré => relation Many-to-One 
-        public List<Registration> Registrations { get; set; } = new List<Registration>();
+        public List<Comment>? Comments = new List<Comment>();
     }
 }

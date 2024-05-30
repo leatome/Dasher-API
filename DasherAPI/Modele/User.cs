@@ -26,7 +26,6 @@ namespace DasherAPI.Modele
         public Address? Address { get; set; }
 
         //pour la navigation
-        public List<Comment>? Comments = new List<Comment>();
         public List<Order>? Orders = new List<Order>();
         public List<Wallet>? Wallets = new List<Wallet>();
         public List<Like>? Likes { get; set; } = new List<Like>();

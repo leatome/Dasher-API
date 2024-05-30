@@ -18,9 +18,5 @@ namespace DasherAPI.Modele
         [ForeignKey("CompanyId_User")]
         public int CompanyId_User { get; set; }
         public Company Company { get; set; }
-
-        //public List<Carts> Carts { get; set; }
-
-        public List<CartProduct> CartProducts { get; set; } = new List<CartProduct>();
     }
 }
