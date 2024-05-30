@@ -17,15 +17,6 @@ namespace DasherAPI.Modele
         public int UserId_User { get; set; }
         public User User { get; set; }
 
-        /* [ForeignKey("ProductId_CartProduct")]
-         public int ProductId_CartProduct { get; set; }
-         public CartProduct CartProduct { get; set; }
-        */
-
-        //un panier peut contenir plusieurs produits => relation One-To-Many
-        //[ForeignKey("ProductId_Product")]
-        //public int ProductId_Product { get; set; }
-        //public List<Product> Products = new List<Product>();
         public List<CartProduct> CartProducts = new List<CartProduct>();
 
     }

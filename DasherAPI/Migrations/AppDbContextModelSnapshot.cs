@@ -1002,7 +1002,7 @@ namespace DasherAPI.Migrations
                         .IsRequired();
 
                     b.HasOne("DasherAPI.Modele.Product", "Product")
-                        .WithMany("CartProducts")
+                        .WithMany()
                         .HasForeignKey("ProductId_Product")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1070,7 +1070,7 @@ namespace DasherAPI.Migrations
                         .IsRequired();
 
                     b.HasOne("DasherAPI.Modele.Video", "Video")
-                        .WithMany("Likes")
+                        .WithMany()
                         .HasForeignKey("VideoId_Video")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1127,7 +1127,7 @@ namespace DasherAPI.Migrations
                         .IsRequired();
 
                     b.HasOne("DasherAPI.Modele.Video", "Video")
-                        .WithMany("Registrations")
+                        .WithMany()
                         .HasForeignKey("VideoId_Video")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1151,7 +1151,7 @@ namespace DasherAPI.Migrations
             modelBuilder.Entity("DasherAPI.Modele.User", b =>
                 {
                     b.HasOne("DasherAPI.Modele.Address", "Address")
-                        .WithMany("Users")
+                        .WithMany()
                         .HasForeignKey("AddressId_Address");
 
                     b.Navigation("Address");
@@ -1187,29 +1187,12 @@ namespace DasherAPI.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("DasherAPI.Modele.Address", b =>
-                {
-                    b.Navigation("Users");
-                });
-
             modelBuilder.Entity("DasherAPI.Modele.Category", b =>
                 {
                     b.Navigation("Videos");
                 });
 
-            modelBuilder.Entity("DasherAPI.Modele.Product", b =>
-                {
-                    b.Navigation("CartProducts");
-                });
-
             modelBuilder.Entity("DasherAPI.Modele.User", b =>
-                {
-                    b.Navigation("Likes");
-
-                    b.Navigation("Registrations");
-                });
-
-            modelBuilder.Entity("DasherAPI.Modele.Video", b =>
                 {
                     b.Navigation("Likes");
 
