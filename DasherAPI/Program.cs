@@ -1,4 +1,5 @@
 using DasherAPI.Data;
+using DasherAPI.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,11 +17,13 @@ builder.Services.AddCors(options =>
                          .AllowAnyMethod()
                          .AllowAnyHeader()
                          .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                     .WithExposedHeaders("content-disposition")  // Exposez les en-têtes nécessaires
+                     .WithExposedHeaders("content-disposition") 
                      .SetIsOriginAllowedToAllowWildcardSubdomains()  // Autorisez les sous-domaines
                      .AllowCredentials()
         );
 });
+
+builder.Services.AddScoped<IVideoService, VideoRepository>();
 
 var app = builder.Build();
 
