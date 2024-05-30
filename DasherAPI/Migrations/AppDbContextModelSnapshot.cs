@@ -281,6 +281,18 @@ namespace DasherAPI.Migrations
                             Id_Category = 12,
                             Description = "Dessert, plat, entrée, conserve...",
                             Name = "Alimentaire"
+                        },
+                        new
+                        {
+                            Id_Category = 13,
+                            Description = "Savon, gel douche, shampooing, savon pour chien/chat...",
+                            Name = "Soin"
+                        },
+                        new
+                        {
+                            Id_Category = 14,
+                            Description = "Basket, Talon, chaussons...",
+                            Name = "Chaussure"
                         });
                 });
 
@@ -774,6 +786,45 @@ namespace DasherAPI.Migrations
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Nouilles instantanée",
                             Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY"
+                        },
+                        new
+                        {
+                            Id_Video = 4,
+                            CategoryId_Category = 14,
+                            CompanyId_User = 1,
+                            Description = "Plante piranha de Mario",
+                            Number_Of_Likes = 375,
+                            Number_Of_Registration = 40,
+                            Number_Of_Views = 454,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Chausson Piranha",
+                            Url = "Video1.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 5,
+                            CategoryId_Category = 13,
+                            CompanyId_User = 2,
+                            Description = "Savon ayant des effets demelant pour les chiens a poil long",
+                            Number_Of_Likes = 358,
+                            Number_Of_Registration = 155,
+                            Number_Of_Views = 472,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Savon pour chien",
+                            Url = "Video2.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 6,
+                            CategoryId_Category = 10,
+                            CompanyId_User = 3,
+                            Description = "Bougie d'anniversaire",
+                            Number_Of_Likes = 1297,
+                            Number_Of_Registration = 478,
+                            Number_Of_Views = 1567,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Bougie jouet",
+                            Url = "Video3.mp4"
                         });
                 });
 
