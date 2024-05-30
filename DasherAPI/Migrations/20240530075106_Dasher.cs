@@ -392,7 +392,9 @@ namespace DasherAPI.Migrations
                     { 9, "Anime, européens, asiatique, américain...", "Cosplay" },
                     { 10, "Bébé, enfant, chien, chat...", "Jouet" },
                     { 11, "Jeux vidéo, jeux de société...", "Jeux" },
-                    { 12, "Dessert, plat, entrée, conserve...", "Alimentaire" }
+                    { 12, "Dessert, plat, entrée, conserve...", "Alimentaire" },
+                    { 13, "Savon, gel douche, shampooing, savon pour chien/chat...", "Soin" },
+                    { 14, "Basket, Talon, chaussons...", "Chaussure" }
                 });
 
             migrationBuilder.InsertData(
@@ -456,7 +458,10 @@ namespace DasherAPI.Migrations
                 {
                     { 1, 11, 2, "Bon jeu", 25, 11, 245, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "DBD", "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5" },
                     { 2, 12, 1, "Bientot en rupture de stock", 46, 27, 552, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Gauffre", "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX" },
-                    { 3, 12, 3, "Marque NongShim", 577, 656, 1096, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" }
+                    { 3, 12, 3, "Marque NongShim", 577, 656, 1096, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" },
+                    { 4, 14, 1, "Plante piranha de Mario", 375, 40, 454, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Chausson Piranha", "Video1.mp4" },
+                    { 5, 13, 2, "Savon ayant des effets demelant pour les chiens a poil long", 358, 155, 472, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Savon pour chien", "Video2.mp4" },
+                    { 6, 10, 3, "Bougie d'anniversaire", 1297, 478, 1567, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Bougie jouet", "Video3.mp4" }
                 });
 
             migrationBuilder.InsertData(
