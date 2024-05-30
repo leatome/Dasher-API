@@ -13,7 +13,7 @@ builder.Services.AddDbContext<AppDbContext>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("corspolicy",
-        builder => builder.WithOrigins("http://localhost:7119")
+        builder => builder.WithOrigins("http://localhost:7119", "http://localhost:3000")
                          .AllowAnyMethod()
                          .AllowAnyHeader()
                          .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
