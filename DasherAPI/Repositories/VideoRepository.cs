@@ -6,29 +6,28 @@ using System.Linq;
 using System.Threading.Tasks;
 using DasherAPI.Data;
 
-namespace DasherAPI.Services
+namespace DasherAPI.Repositories
 {
     public interface IVideoService
     {
         // Pour récup une liste de vidéos aléatoires
-        Task<List<Video>> GetRandomVideosAsync(int count);
+        Task<List<Video>> GetRandomVideosAsync();
     }
 
-    public class VideoService : IVideoService
+    public class VideoRepository : IVideoService
     {
         private readonly AppDbContext _context;
 
-        public VideoService(AppDbContext context)
+        public VideoRepository(AppDbContext context)
         {
             _context = context;
         }
 
         // Pour récup des vidéos aléatoires
-        public async Task<List<Video>> GetRandomVideosAsync(int count)
+        public async Task<List<Video>> GetRandomVideosAsync()
         {
             return await _context.Videos
                 .OrderBy(v => Guid.NewGuid()) // vidéos aléatoires
-                .Take(count) 
                 .ToListAsync(); // conversion du res en liste asynch
         }
     }

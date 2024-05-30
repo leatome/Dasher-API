@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using DasherAPI.Services;
+using DasherAPI.Repositories;
 using DasherAPI.Modele;
 
 namespace DasherAPI.Controllers
@@ -19,10 +19,10 @@ namespace DasherAPI.Controllers
 
         // récupération de vidéos aléatoires -> GET
         [HttpGet("random")]
-        public async Task<ActionResult<List<Video>>> GetRandomVideos([FromQuery] int count = 10)
+        public async Task<ActionResult<List<Video>>> GetRandomVideos()
         {
             // pour obtenir des vidéos aléatoires
-            var videos = await _videoService.GetRandomVideosAsync(count);
+            var videos = await _videoService.GetRandomVideosAsync();
             return Ok(videos);
         }
     }
