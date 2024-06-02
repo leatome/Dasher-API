@@ -110,14 +110,6 @@ namespace DasherAPI.Data
                  new Carts { Id_Cart = 3, Total = 69.93m, UserId_User = 2 }
              );
 
-            /* modelBuilder.Entity<Carts>().HasData(
-                 new Carts { Id_Cart = 1, ProductId_Product = 1, Quantity = 5, Total = 23.45m, UserId_User = 1 },
-                 new Carts { Id_Cart = 1, ProductId_Product = 2, Quantity = 2, Total = 51.98m, UserId_User = 1 },
-                 new Carts { Id_Cart = 2, ProductId_Product = 3, Quantity = 7, Total = 69.93m, UserId_User = 2 },
-                 new Carts { Id_Cart = 2, ProductId_Product = 1, Quantity = 1, Total = 4.69m, UserId_User = 2 },
-                 new Carts { Id_Cart = 3, ProductId_Product = 2, Quantity = 10, Total = 259.9m, UserId_User = 3 }
-             );*/
-
             modelBuilder.Entity<Order>().HasData(
                 new Order { Id_Order = 1, Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Total = 75.43m, Status_order = "En cours", Payment_Method = "CB", AddressId_Address = 1, UserId_User = 1, CartsId_Cart = 1 },
                 new Order { Id_Order = 2, Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Total = 74.62m, Status_order = "En livraison", Payment_Method = "CB", AddressId_Address = 2, UserId_User = 2, CartsId_Cart = 2 },

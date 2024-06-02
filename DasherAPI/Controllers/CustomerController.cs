@@ -20,9 +20,9 @@ namespace DasherAPI.Controllers
 
         [HttpGet]
 
-        public Task<IEnumerable<Customer>> getAllCustomer()
+        public async Task<IEnumerable<Customer>> getAllCustomer()
         {
-            return _CustomerRepository.GetAll();
+            return await _CustomerRepository.GetAll();
         }
 
         [HttpGet("{id}")]
@@ -40,12 +40,17 @@ namespace DasherAPI.Controllers
             return Ok(Customer);
         }
 
-        [HttpDelete]
-        public IActionResult DeleteCustomer(Customer id)
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteCustomer(int id)
         {
+            if (id < 0)
+            {
+                return BadRequest();
+            }
+
             try
             {
-                _CustomerRepository.Delete(id);
+                await _CustomerRepository.Delete(id);
                 return Ok();
             }
             catch (Exception e)
@@ -55,11 +60,11 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPost]
-        public IActionResult createCustomer(CustomerDTO Customer)
+        public async Task<IActionResult> createCustomer(CustomerDTO Customer)
         {
             try
             {
-                _CustomerRepository.Create(Customer);
+                await _CustomerRepository.Create(Customer);
                 return Ok();
             }
             catch (Exception e)
@@ -69,11 +74,11 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPut]
-        public IActionResult UpdateCustomer(Customer Customer)
+        public async Task<IActionResult> UpdateCustomer(Customer Customer)
         {
             try
             {
-                _CustomerRepository.Update(Customer);
+                await _CustomerRepository.Update(Customer);
                 return Ok();
             }
             catch (Exception e)

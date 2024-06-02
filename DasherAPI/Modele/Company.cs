@@ -13,9 +13,12 @@ namespace DasherAPI.Modele
         public List<Video>? Videos = new List<Video>();
         public List<Follower>? Followers { get; set; } = new List<Follower>();
 
-        public Company() { }
+        public Company() 
+        {
+            this.Role = "Entreprise";
+        }
 
-        public Company(int Id_User, string Name, string Password, string Number, string Email, DateTimeOffset? Birthday, string Photo, string Role, int AddressId_Address, string Description, string Kbis) : base(Id_User, Name, Password, Number, Email, Birthday, Photo, Role, AddressId_Address)
+        public Company(int Id_User, string Name, string Password, string Number, string Email, DateTimeOffset? Birthday, string Photo, string Description, string Kbis) : base(Id_User, Name, Password, Number, Email, Birthday, Photo, "Entreprise")
         {
             this.Description = Description;
             this.Kbis = Kbis;

@@ -20,9 +20,9 @@ namespace DasherAPI.Controllers
 
         [HttpGet]
 
-        public Task<IEnumerable<Company>> getAllCompany()
+        public async Task<IEnumerable<Company>> getAllCompany()
         {
-            return _CompanyRepository.GetAll();
+            return await _CompanyRepository.GetAll();
         }
 
         [HttpGet("{id}")]
@@ -40,12 +40,17 @@ namespace DasherAPI.Controllers
             return Ok(Company);
         }
 
-        [HttpDelete]
-        public IActionResult DeleteCustomer(Company id)
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteCompany(int id)
         {
+            if (id < 0)
+            {
+                return BadRequest();
+            }
+
             try
             {
-                _CompanyRepository.Delete(id);
+                await _CompanyRepository.Delete(id);
                 return Ok();
             }
             catch (Exception e)
@@ -55,25 +60,26 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPost]
-        public IActionResult createCustomer(CompanyDTO Company)
+        public async Task<IActionResult> createCompany(CompanyDTO Company)
         {
             try
             {
-                _CompanyRepository.Create(Company);
+                await _CompanyRepository.Create(Company);
                 return Ok();
             }
             catch (Exception e)
             {
-                return BadRequest(e.Message);
+                // detaille le message d'erreur
+                return BadRequest(new { message = e.Message, innerException = e.InnerException?.Message });
             }
         }
 
         [HttpPut]
-        public IActionResult UpdateCustomer(Company Company)
+        public async Task<IActionResult> UpdateCompany(Company Company)
         {
             try
             {
-                _CompanyRepository.Update(Company);
+                await _CompanyRepository.Update(Company);
                 return Ok();
             }
             catch (Exception e)

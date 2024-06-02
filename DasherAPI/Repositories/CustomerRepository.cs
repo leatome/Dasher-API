@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using System.Xml.Linq;
 using DasherAPI.Interfaces;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace DasherAPI.Repositories
 {
@@ -19,7 +20,7 @@ namespace DasherAPI.Repositories
 
         public async Task Create(CustomerDTO entity)
         {
-            Customer customerDTO = new Customer
+            Customer customer = new Customer
             {
                 Name = entity.Name,
                 Pseudo = entity.Pseudo,
@@ -30,20 +31,22 @@ namespace DasherAPI.Repositories
                 Photo = entity.Photo
             };
 
-            _dbContext.Customers.Add(customerDTO);
+            _dbContext.Customers.Add(customer);
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task Delete(Customer id)
+        public async Task Delete(int id)
         {
-            if (id != null)
+            //cherche l'entité dans la base de données
+            var customer = await _dbContext.Customers.FindAsync(id);
+            if (customer != null)
             {
-                _dbContext.Customers.Remove(id);
+                _dbContext.Customers.Remove(customer);
                 await _dbContext.SaveChangesAsync();
             }
             else
             {
-                Console.WriteLine("Customer not found");
+                Console.WriteLine("Company not found");
             }
         }
 
@@ -64,6 +67,7 @@ namespace DasherAPI.Repositories
             //si l'entité n'existe pas dans la base de données
             if (customer != null)
             {
+                customer.Id_User = entity.Id_User;
                 customer.Name = entity.Name;
                 customer.Pseudo = entity.Pseudo;
                 customer.Password = entity.Password;

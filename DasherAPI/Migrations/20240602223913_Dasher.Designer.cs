@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240530094707_Dasher")]
+    [Migration("20240602223913_Dasher")]
     partial class Dasher
     {
         /// <inheritdoc />

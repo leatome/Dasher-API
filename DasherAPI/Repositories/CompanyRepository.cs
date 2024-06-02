@@ -3,6 +3,7 @@ using DasherAPI.DTO;
 using DasherAPI.Interfaces;
 using DasherAPI.Modele;
 using Microsoft.EntityFrameworkCore;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace DasherAPI.Repositories
 {
@@ -17,27 +18,54 @@ namespace DasherAPI.Repositories
 
         public async Task Create(CompanyDTO entity)
         {
-            Company CompanyDTO = new Company
+            try
             {
-                Name = entity.Name,
-                Password = entity.Password,
-                Number = entity.Number,
-                Email = entity.Email,
-                Birthday = entity.Birthday,
-                Photo = entity.Photo,
-                Description = entity.Description,
-                Kbis = entity.Kbis
-            };
+                Company company = new Company
+                {
+                    Name = entity.Name,
+                    Password = entity.Password,
+                    Number = entity.Number,
+                    Email = entity.Email,
+                    Birthday = entity.Birthday,
+                    Photo = entity.Photo,
+                    Description = entity.Description,
+                    Kbis = entity.Kbis
+                };
 
-            _dbContext.Companies.Add(CompanyDTO);
-            await _dbContext.SaveChangesAsync();
+                _dbContext.Companies.Add(company);
+                await _dbContext.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error creating company: {ex.Message}");
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine($"Inner exception: {ex.InnerException.Message}");
+                }
+                throw;
+            }
         }
 
-        public async Task Delete(Company id)
+        /*public async Task Delete(Company company)
         {
-            if (id != null)
+            if (company != null)
             {
-                _dbContext.Companies.Remove(id);
+                _dbContext.Companies.Remove(company);
+                await _dbContext.SaveChangesAsync();
+            }
+            else
+            {
+                Console.WriteLine("Company not found");
+            }
+        }*/
+
+        public async Task Delete(int id)
+        {
+            //cherche l'entité dans la base de données
+            var company = await _dbContext.Companies.FindAsync(id);
+            if (company != null)
+            {
+                _dbContext.Companies.Remove(company);
                 await _dbContext.SaveChangesAsync();
             }
             else
@@ -63,6 +91,7 @@ namespace DasherAPI.Repositories
             //si l'entité n'existe pas dans la base de données
             if (company != null)
             {
+                company.Id_User = entity.Id_User;
                 company.Name = entity.Name;
                 company.Password = entity.Password;
                 company.Number = entity.Number;

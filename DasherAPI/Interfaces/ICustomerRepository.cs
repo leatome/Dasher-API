@@ -8,6 +8,6 @@ namespace DasherAPI.Interfaces
         Task<IEnumerable<Entity>> GetAll();
         Task Create(CustomerDTO entity);
         Task Update(Entity entity);
-        Task Delete(Entity id);
+        Task Delete(int id);
     }
 }
