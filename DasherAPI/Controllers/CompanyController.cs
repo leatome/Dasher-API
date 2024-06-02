@@ -1,0 +1,91 @@
+﻿using DasherAPI.DTO;
+using DasherAPI.Interfaces;
+using DasherAPI.Modele;
+using DasherAPI.Repositories;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace DasherAPI.Controllers
+{
+    [ApiController]
+    [Route("[Controller]")]
+    public class CompanyController : ControllerBase
+    {
+        private readonly ICompanyRepository<Company> _CompanyRepository;
+
+        public CompanyController(ICompanyRepository<Company> CompanyRepository)
+        {
+            _CompanyRepository = CompanyRepository;
+        }
+
+        [HttpGet]
+
+        public async Task<IEnumerable<Company>> getAllCompany()
+        {
+            return await _CompanyRepository.GetAll();
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> getCompany(int id)
+        {
+            if (id < 0)
+            {
+                return BadRequest();
+            }
+            var Company = await _CompanyRepository.GetById(id);
+            if (Company == null)
+            {
+                return NotFound();
+            }
+            return Ok(Company);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteCompany(int id)
+        {
+            if (id < 0)
+            {
+                return BadRequest();
+            }
+
+            try
+            {
+                await _CompanyRepository.Delete(id);
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> createCompany(CompanyDTO Company)
+        {
+            try
+            {
+                await _CompanyRepository.Create(Company);
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                // detaille le message d'erreur
+                return BadRequest(new { message = e.Message, innerException = e.InnerException?.Message });
+            }
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateCompany(Company Company)
+        {
+            try
+            {
+                await _CompanyRepository.Update(Company);
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+        }
+    }
+}
