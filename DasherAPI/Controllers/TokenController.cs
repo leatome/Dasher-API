@@ -12,9 +12,9 @@ namespace DasherAPI.Controllers
     [Route("[Controller]")]
     public class TokenController : ControllerBase
     {
-        private readonly ITokenService<Token> _TokenController;
+        private readonly ITokenRepository<Token> _TokenController;
 
-        public TokenController(ITokenService<Token> TokenController)
+        public TokenController(ITokenRepository<Token> TokenController)
         {
             _TokenController = TokenController;
         }

@@ -2,7 +2,7 @@
 
 namespace DasherAPI.Interfaces
 {
-    public interface ITokenService<Entity>
+    public interface ITokenRepository<Entity>
     {
         Task<Entity> GetById(int id);
         Task Create(Entity entity);

@@ -1,4 +1,5 @@
 ﻿using DasherAPI.DTO;
+using DasherAPI.Interfaces;
 using DasherAPI.Modele;
 using DasherAPI.Repositories;
 using Microsoft.AspNetCore.Http;
@@ -8,43 +9,43 @@ namespace DasherAPI.Controllers
 {
     [ApiController]
     [Route("[Controller]")]
-    public class UserController : ControllerBase
+    public class CustomerController : ControllerBase
     {
-        private readonly IUserRepository<User> _UserRepository;
+        private readonly ICustomerRepository<Customer> _CustomerRepository;
 
-        public UserController(IUserRepository<User> UserRepository)
+        public CustomerController(ICustomerRepository<Customer> CustomerRepository)
         {
-            _UserRepository = UserRepository;
+            _CustomerRepository = CustomerRepository;
         }
 
         [HttpGet]
 
-        public Task<IEnumerable<User>> getAllUser()
+        public Task<IEnumerable<Customer>> getAllCustomer()
         {
-            return _UserRepository.GetAll();
+            return _CustomerRepository.GetAll();
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> getUser(int id)
+        public async Task<IActionResult> getCustomer(int id)
         {
             if (id < 0)
             {
                 return BadRequest();
             }
-            var User = await _UserRepository.GetById(id);
-            if (User == null)
+            var Customer = await _CustomerRepository.GetById(id);
+            if (Customer == null)
             {
                 return NotFound();
             }
-            return Ok(User);
+            return Ok(Customer);
         }
 
         [HttpDelete]
-        public IActionResult DeleteUser(User id)
+        public IActionResult DeleteCustomer(Customer id)
         {
             try
             {
-                _UserRepository.Delete(id);
+                _CustomerRepository.Delete(id);
                 return Ok();
             }
             catch (Exception e)
@@ -54,11 +55,11 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPost]
-        public IActionResult createUser(UserDTO User)
+        public IActionResult createCustomer(CustomerDTO Customer)
         {
             try
             {
-                _UserRepository.Create(User);
+                _CustomerRepository.Create(Customer);
                 return Ok();
             }
             catch (Exception e)
@@ -68,11 +69,11 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPut]
-        public IActionResult UpdateUser(User User)
+        public IActionResult UpdateCustomer(Customer Customer)
         {
             try
             {
-                _UserRepository.Update(User);
+                _CustomerRepository.Update(Customer);
                 return Ok();
             }
             catch (Exception e)

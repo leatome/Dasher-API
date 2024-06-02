@@ -1,12 +1,12 @@
 ﻿using DasherAPI.DTO;
 
-namespace DasherAPI.Repositories
+namespace DasherAPI.Interfaces
 {
-    public interface IUserRepository<Entity>
+    public interface ICustomerRepository<Entity>
     {
         Task<Entity> GetById(int id);
         Task<IEnumerable<Entity>> GetAll();
-        Task Create(UserDTO entity);
+        Task Create(CustomerDTO entity);
         Task Update(Entity entity);
         Task Delete(Entity id);
     }
