@@ -14,6 +14,7 @@ namespace DasherAPI.Modele
         public DateTimeOffset? Publication_Date { get; set; }
         public int Number_Of_Views { get; set; }
         public int Number_Of_Likes { get; set; }
+        public int Number_of_Dislikes { get; set; }
         public int Number_Of_Registration { get; set; }
 
         // Propriété de clé étrangère

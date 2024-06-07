@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class Dasher : Migration
+    public partial class add_dislike : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -176,6 +176,7 @@ namespace DasherAPI.Migrations
                     Publication_Date = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
                     Number_Of_Views = table.Column<int>(type: "integer", nullable: false),
                     Number_Of_Likes = table.Column<int>(type: "integer", nullable: false),
+                    Number_of_Dislikes = table.Column<int>(type: "integer", nullable: false),
                     Number_Of_Registration = table.Column<int>(type: "integer", nullable: false),
                     CompanyId_User = table.Column<int>(type: "integer", nullable: false),
                     CategoryId_Category = table.Column<int>(type: "integer", nullable: false)
@@ -308,6 +309,32 @@ namespace DasherAPI.Migrations
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Comments_Videos_VideoId_Video",
+                        column: x => x.VideoId_Video,
+                        principalTable: "Videos",
+                        principalColumn: "Id_Video",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Dislike",
+                columns: table => new
+                {
+                    Id_Like = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    VideoId_Video = table.Column<int>(type: "integer", nullable: false),
+                    UserId_User = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Dislike", x => x.Id_Like);
+                    table.ForeignKey(
+                        name: "FK_Dislike_User_UserId_User",
+                        column: x => x.UserId_User,
+                        principalTable: "User",
+                        principalColumn: "Id_User",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Dislike_Videos_VideoId_Video",
                         column: x => x.VideoId_Video,
                         principalTable: "Videos",
                         principalColumn: "Id_Video",
@@ -453,15 +480,15 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.InsertData(
                 table: "Videos",
-                columns: new[] { "Id_Video", "CategoryId_Category", "CompanyId_User", "Description", "Number_Of_Likes", "Number_Of_Registration", "Number_Of_Views", "Publication_Date", "Title", "Url" },
+                columns: new[] { "Id_Video", "CategoryId_Category", "CompanyId_User", "Description", "Number_Of_Likes", "Number_Of_Registration", "Number_Of_Views", "Number_of_Dislikes", "Publication_Date", "Title", "Url" },
                 values: new object[,]
                 {
-                    { 1, 11, 2, "Bon jeu", 25, 11, 245, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "DBD", "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5" },
-                    { 2, 12, 1, "Bientot en rupture de stock", 46, 27, 552, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Gauffre", "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX" },
-                    { 3, 12, 3, "Marque NongShim", 577, 656, 1096, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" },
-                    { 4, 14, 1, "Plante piranha de Mario", 375, 40, 454, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Chausson Piranha", "Video1.mp4" },
-                    { 5, 13, 2, "Savon ayant des effets demelant pour les chiens a poil long", 358, 155, 472, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Savon pour chien", "Video2.mp4" },
-                    { 6, 10, 3, "Bougie d'anniversaire", 1297, 478, 1567, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Bougie jouet", "Video3.mp4" }
+                    { 1, 11, 2, "Bon jeu", 25, 11, 245, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "DBD", "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5" },
+                    { 2, 12, 1, "Bientot en rupture de stock", 46, 27, 552, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Gauffre", "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX" },
+                    { 3, 12, 3, "Marque NongShim", 577, 656, 1096, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" },
+                    { 4, 14, 1, "Plante piranha de Mario", 375, 40, 454, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Chausson Piranha", "/Video/Video1.mp4" },
+                    { 5, 13, 2, "Savon ayant des effets demelant pour les chiens a poil long", 358, 155, 472, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Savon pour chien", "/Video/Video2.mp4" },
+                    { 6, 10, 3, "Bougie d'anniversaire", 1297, 478, 1567, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Bougie jouet", "/Video/Video3.mp4" }
                 });
 
             migrationBuilder.InsertData(
@@ -552,6 +579,16 @@ namespace DasherAPI.Migrations
                 column: "VideoId_Video");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Dislike_UserId_User",
+                table: "Dislike",
+                column: "UserId_User");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Dislike_VideoId_Video",
+                table: "Dislike",
+                column: "VideoId_Video");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Followers_CompanyId_User",
                 table: "Followers",
                 column: "CompanyId_User");
@@ -635,6 +672,9 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.DropTable(
                 name: "Comments");
+
+            migrationBuilder.DropTable(
+                name: "Dislike");
 
             migrationBuilder.DropTable(
                 name: "Followers");

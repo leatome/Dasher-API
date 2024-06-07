@@ -30,5 +30,21 @@ namespace DasherAPI.Repositories
                 .OrderBy(v => Guid.NewGuid()) // vidéos aléatoires
                 .ToListAsync(); // conversion du res en liste asynch
         }
+
+        // Pour ajouter un like à une vidéo elle même liée à un utilisateur
+        public async Task AddLikeAsync(int videoId, int userId)
+        {
+            var video = await _context.Videos.FindAsync(videoId);
+            video.Number_Of_Likes++;
+            await _context.SaveChangesAsync();
+        }
+
+        // Pour ajouter un dislike à une vidéo elle même liée à un utilisateur
+        public async Task AddDislikeAsync(int videoId, int userId)
+        {
+            var video = await _context.Videos.FindAsync(videoId);
+            video.Number_of_Dislikes++;
+            await _context.SaveChangesAsync();
+        }
     }
 }
