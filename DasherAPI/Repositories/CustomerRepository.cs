@@ -18,19 +18,8 @@ namespace DasherAPI.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task Create(CustomerDTO entity)
+        public async Task Create(Customer customer)
         {
-            Customer customer = new Customer
-            {
-                Name = entity.Name,
-                Pseudo = entity.Pseudo,
-                Password = entity.Password,
-                Number = entity.Number,
-                Email = entity.Email,
-                Birthday = entity.Birthday,
-                Photo = entity.Photo
-            };
-
             _dbContext.Customers.Add(customer);
             await _dbContext.SaveChangesAsync();
         }

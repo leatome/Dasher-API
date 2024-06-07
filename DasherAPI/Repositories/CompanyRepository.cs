@@ -16,33 +16,16 @@ namespace DasherAPI.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task Create(CompanyDTO entity)
+        public async Task Create(Company company)
         {
             try
             {
-                Company company = new Company
-                {
-                    Name = entity.Name,
-                    Password = entity.Password,
-                    Number = entity.Number,
-                    Email = entity.Email,
-                    Birthday = entity.Birthday,
-                    Photo = entity.Photo,
-                    Description = entity.Description,
-                    Kbis = entity.Kbis
-                };
-
                 _dbContext.Companies.Add(company);
                 await _dbContext.SaveChangesAsync();
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
-                Console.WriteLine($"Error creating company: {ex.Message}");
-                if (ex.InnerException != null)
-                {
-                    Console.WriteLine($"Inner exception: {ex.InnerException.Message}");
-                }
-                throw;
+                Console.WriteLine(e.Message);
             }
         }
 
@@ -91,7 +74,6 @@ namespace DasherAPI.Repositories
             //si l'entité n'existe pas dans la base de données
             if (company != null)
             {
-                company.Id_User = entity.Id_User;
                 company.Name = entity.Name;
                 company.Password = entity.Password;
                 company.Number = entity.Number;

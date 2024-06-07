@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240602223913_Dasher")]
+    [Migration("20240607151800_Dasher")]
     partial class Dasher
     {
         /// <inheritdoc />
@@ -932,7 +932,7 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_User = 2,
-                            AddressId_Address = 1,
+                            AddressId_Address = 2,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "user2@example.com",
                             Name = "Paris Duck Store",
@@ -946,7 +946,7 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_User = 3,
-                            AddressId_Address = 1,
+                            AddressId_Address = 3,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "user3@example.com",
                             Name = "Gbezenou Ange Eleonore Rebecca",

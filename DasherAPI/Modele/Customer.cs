@@ -9,7 +9,7 @@
             this.Role = "Utilisateur";
         }
 
-        public Customer(int Id_User, string Pseudo, string Name, string Password, string Number, string Email, DateTimeOffset Birthday, string Photo) : base(Id_User, Name, Password, Number, Email, Birthday, Photo, "Utilisateur")
+        public Customer(int Id_User, string Pseudo, string Name, string Password, string Number, string Email, DateTimeOffset Birthday, string Photo, int AddressId_Address) : base(Id_User, Name, Password, Number, Email, Birthday, Photo, "Utilisateur", AddressId_Address)
         {
             this.Pseudo = Pseudo;
         }

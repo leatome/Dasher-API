@@ -2,6 +2,7 @@
 using DasherAPI.Interfaces;
 using DasherAPI.Modele;
 using DasherAPI.Repositories;
+using DasherAPI.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,10 +13,12 @@ namespace DasherAPI.Controllers
     public class CustomerController : ControllerBase
     {
         private readonly ICustomerRepository<Customer> _CustomerRepository;
+        private readonly CustomerService _CustomerService;
 
-        public CustomerController(ICustomerRepository<Customer> CustomerRepository)
+        public CustomerController(ICustomerRepository<Customer> CustomerRepository, CustomerService customerService)
         {
             _CustomerRepository = CustomerRepository;
+            _CustomerService = customerService;
         }
 
         [HttpGet]
@@ -60,10 +63,11 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> createCustomer(CustomerDTO Customer)
+        public async Task<IActionResult> createCustomer(CustomerDTO customerDTO)
         {
             try
             {
+                var Customer = _CustomerService.CustomerMappingService(customerDTO);
                 await _CustomerRepository.Create(Customer);
                 return Ok();
             }
