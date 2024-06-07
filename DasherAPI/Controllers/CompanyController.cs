@@ -2,6 +2,7 @@
 using DasherAPI.Interfaces;
 using DasherAPI.Modele;
 using DasherAPI.Repositories;
+using DasherAPI.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,10 +13,12 @@ namespace DasherAPI.Controllers
     public class CompanyController : ControllerBase
     {
         private readonly ICompanyRepository<Company> _CompanyRepository;
+        private readonly CompanyService _CompanyService;
 
-        public CompanyController(ICompanyRepository<Company> CompanyRepository)
+        public CompanyController(ICompanyRepository<Company> CompanyRepository, CompanyService companyService)
         {
             _CompanyRepository = CompanyRepository;
+            _CompanyService = companyService;
         }
 
         [HttpGet]
@@ -60,17 +63,17 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> createCompany(CompanyDTO Company)
+        public async Task<IActionResult> createCompany(CompanyDTO companyDTO)
         {
             try
             {
+                var Company = _CompanyService.CompanyMappingService(companyDTO);
                 await _CompanyRepository.Create(Company);
                 return Ok();
             }
             catch (Exception e)
             {
-                // detaille le message d'erreur
-                return BadRequest(new { message = e.Message, innerException = e.InnerException?.Message });
+                return BadRequest(e.Message);
             }
         }
 

@@ -412,8 +412,8 @@ namespace DasherAPI.Migrations
                 values: new object[,]
                 {
                     { 1, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de grossistes", "Company", "user1@example.com", "kbis3", "Loyal-ZD", "0900000000", "123", "user1.png", "Entreprise" },
-                    { 2, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de canard", "Company", "user2@example.com", "kbis3", "Paris Duck Store", "0611111111", "1234", "user2.png", "Entreprise" },
-                    { 3, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Influenceuse de renommé", "Company", "user3@example.com", "kbis3", "Gbezenou Ange Eleonore Rebecca", "0122222222", "12345", "user3.png", "Influenceur" }
+                    { 2, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de canard", "Company", "user2@example.com", "kbis3", "Paris Duck Store", "0611111111", "1234", "user2.png", "Entreprise" },
+                    { 3, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Influenceuse de renommé", "Company", "user3@example.com", "kbis3", "Gbezenou Ange Eleonore Rebecca", "0122222222", "12345", "user3.png", "Influenceur" }
                 });
 
             migrationBuilder.InsertData(
