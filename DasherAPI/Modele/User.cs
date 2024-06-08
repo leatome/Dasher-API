@@ -23,7 +23,7 @@ namespace DasherAPI.Modele
         //un utilisateur peut avoir un adresse enregistré seulement => relation One-To-Many
         [ForeignKey("AddressId_Address")]
         public int? AddressId_Address { get; set; }
-        public Address? Address { get; set; }
+        public Address Address { get; set; }
 
         //pour la navigation
         public List<Order>? Orders = new List<Order>();
