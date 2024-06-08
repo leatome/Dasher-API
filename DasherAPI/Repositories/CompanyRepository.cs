@@ -82,6 +82,7 @@ namespace DasherAPI.Repositories
                 company.Photo = entity.Photo;
                 company.Description = entity.Description;
                 company.Kbis = entity.Kbis;
+                company.Address = null;
 
                 await _dbContext.SaveChangesAsync();
             }
