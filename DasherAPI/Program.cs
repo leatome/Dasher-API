@@ -4,6 +4,7 @@ using DasherAPI.Modele;
 using DasherAPI.Repositories;
 using Microsoft.Extensions.FileProviders;
 using System.IO;
+using DasherAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,6 +30,9 @@ builder.Services.AddCors(options =>
 builder.Services.AddScoped<IVideoService, VideoRepository>();
 builder.Services.AddScoped<ICustomerRepository<Customer>, CustomerRepository>();
 builder.Services.AddScoped<ICompanyRepository<Company>, CompanyRepository>();
+builder.Services.AddScoped<CompanyService>();
+builder.Services.AddScoped<CustomerService>();
+
 
 var app = builder.Build();
 

@@ -23,7 +23,7 @@ namespace DasherAPI.Modele
         //un utilisateur peut avoir un adresse enregistré seulement => relation One-To-Many
         [ForeignKey("AddressId_Address")]
         public int? AddressId_Address { get; set; }
-        public Address? Address { get; set; }
+        public Address Address { get; set; }
 
         //pour la navigation
         public List<Order>? Orders = new List<Order>();
@@ -32,7 +32,7 @@ namespace DasherAPI.Modele
         public List<Registration>? Registrations { get; set; } = new List<Registration>();
 
         //Constructeur
-        public User(int Id_User, string Name, string Password, string Number, string Email, DateTimeOffset? Birthday, string Photo, string Role)
+        public User(int Id_User, string Name, string Password, string Number, string Email, DateTimeOffset? Birthday, string Photo, string Role, int AddressId_Address)
         {
             this.Id_User = Id_User;
             this.Name = Name;
@@ -42,6 +42,7 @@ namespace DasherAPI.Modele
             this.Birthday = Birthday;
             this.Photo = Photo;
             this.Role = Role;
+            this.AddressId_Address = AddressId_Address;
         }
 
         public User() { }

@@ -1,4 +1,5 @@
 ﻿using DasherAPI.DTO;
+using DasherAPI.Modele;
 
 namespace DasherAPI.Interfaces
 {
@@ -6,7 +7,7 @@ namespace DasherAPI.Interfaces
     {
         Task<Entity> GetById(int id);
         Task<IEnumerable<Entity>> GetAll();
-        Task Create(CompanyDTO entity);
+        Task Create(Company entity);
         Task Update(Entity entity);
         Task Delete(int id);
     }
