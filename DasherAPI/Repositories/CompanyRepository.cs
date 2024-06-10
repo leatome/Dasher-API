@@ -20,6 +20,24 @@ namespace DasherAPI.Repositories
         {
             try
             {
+                //verifie si l'entité existe déjà dans la base de données
+                var mail = await _dbContext.Companies.FirstOrDefaultAsync(s => s.Email == company.Email);
+
+                if (mail != null)
+                {
+                    Console.WriteLine("Mail already exist");
+                    return;
+                }
+
+                //verifie si le nom est deja pris
+                var name = await _dbContext.Companies.FirstOrDefaultAsync(s => s.Name == company.Name);
+
+                if (name != null)
+                {
+                    Console.WriteLine("Name already exist");
+                    return;
+                }
+
                 _dbContext.Companies.Add(company);
                 await _dbContext.SaveChangesAsync();
             }

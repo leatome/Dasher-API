@@ -20,8 +20,33 @@ namespace DasherAPI.Repositories
 
         public async Task Create(Customer customer)
         {
-            _dbContext.Customers.Add(customer);
-            await _dbContext.SaveChangesAsync();
+            try
+            {
+                //verifie si l'entité existe déjà dans la base de données
+                var mail = await _dbContext.Customers.FirstOrDefaultAsync(s => s.Email == customer.Email);
+
+                if (mail != null)
+                {
+                    Console.WriteLine("Mail already exist");
+                    return;
+                }
+
+                //verifie si le pseudo est deja pris
+                var pseudo = await _dbContext.Customers.FirstOrDefaultAsync(s => s.Pseudo == customer.Pseudo);
+
+                if (pseudo != null)
+                {
+                    Console.WriteLine("Pseudo already exist");
+                    return;
+                }
+
+                _dbContext.Customers.Add(customer);
+                await _dbContext.SaveChangesAsync();
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
         }
 
         public async Task Delete(int id)
