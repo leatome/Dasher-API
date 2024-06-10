@@ -12,6 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<< HEAD:DasherAPI/Migrations/20240607122539_add_dislike.Designer.cs
 <<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
     [Migration("20240607154406_Dasher")]
     partial class Dasher
@@ -19,6 +20,10 @@ namespace DasherAPI.Migrations
     [Migration("20240607122539_add_dislike")]
     partial class add_dislike
 >>>>>>>> 2cde37d (add_like and dislike to bdd, repo and controller):DasherAPI/Migrations/20240607122539_add_dislike.Designer.cs
+=======
+    [Migration("20240610182015_dislike")]
+    partial class dislike
+>>>>>>> db32155 (feat like and dislike):DasherAPI/Migrations/20240610182015_dislike.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -362,11 +367,11 @@ namespace DasherAPI.Migrations
 
             modelBuilder.Entity("DasherAPI.Modele.Dislike", b =>
                 {
-                    b.Property<int>("Id_Like")
+                    b.Property<int>("Id_Dislike")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Like"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Dislike"));
 
                     b.Property<int>("UserId_User")
                         .HasColumnType("integer");
@@ -374,13 +379,13 @@ namespace DasherAPI.Migrations
                     b.Property<int>("VideoId_Video")
                         .HasColumnType("integer");
 
-                    b.HasKey("Id_Like");
+                    b.HasKey("Id_Dislike");
 
                     b.HasIndex("UserId_User");
 
                     b.HasIndex("VideoId_Video");
 
-                    b.ToTable("Dislike");
+                    b.ToTable("Dislikes");
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.Follower", b =>
@@ -725,7 +730,7 @@ namespace DasherAPI.Migrations
 
                     b.HasIndex("AddressId_Address");
 
-                    b.ToTable("User");
+                    b.ToTable("Users");
 
                     b.HasDiscriminator<string>("Discriminator").HasValue("User");
 

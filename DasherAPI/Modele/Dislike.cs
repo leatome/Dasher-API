@@ -7,7 +7,7 @@ namespace DasherAPI.Modele
     {
         [Key]
 
-        public int Id_Like { get; set; }
+        public int Id_Dislike { get; set; }
 
         // Propriété de clé étrangère
         [ForeignKey("VideoId_Video")]

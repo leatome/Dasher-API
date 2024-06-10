@@ -33,7 +33,6 @@ builder.Services.AddScoped<ICompanyRepository<Company>, CompanyRepository>();
 builder.Services.AddScoped<CompanyService>();
 builder.Services.AddScoped<CustomerService>();
 
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

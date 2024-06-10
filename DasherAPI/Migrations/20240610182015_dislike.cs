@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class add_dislike : Migration
+    public partial class dislike : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -45,7 +45,7 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "User",
+                name: "Users",
                 columns: table => new
                 {
                     Id_User = table.Column<int>(type: "integer", nullable: false)
@@ -65,9 +65,9 @@ namespace DasherAPI.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_User", x => x.Id_User);
+                    table.PrimaryKey("PK_Users", x => x.Id_User);
                     table.ForeignKey(
-                        name: "FK_User_Address_AddressId_Address",
+                        name: "FK_Users_Address_AddressId_Address",
                         column: x => x.AddressId_Address,
                         principalTable: "Address",
                         principalColumn: "Id_Address");
@@ -86,9 +86,9 @@ namespace DasherAPI.Migrations
                 {
                     table.PrimaryKey("PK_Carts", x => x.Id_Cart);
                     table.ForeignKey(
-                        name: "FK_Carts_User_UserId_User",
+                        name: "FK_Carts_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -106,15 +106,15 @@ namespace DasherAPI.Migrations
                 {
                     table.PrimaryKey("PK_Followers", x => x.Id_Follower);
                     table.ForeignKey(
-                        name: "FK_Followers_User_CompanyId_User",
+                        name: "FK_Followers_Users_CompanyId_User",
                         column: x => x.CompanyId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Followers_User_UserId_User",
+                        name: "FK_Followers_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -135,9 +135,9 @@ namespace DasherAPI.Migrations
                 {
                     table.PrimaryKey("PK_Products", x => x.Id_Product);
                     table.ForeignKey(
-                        name: "FK_Products_User_CompanyId_User",
+                        name: "FK_Products_Users_CompanyId_User",
                         column: x => x.CompanyId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -157,9 +157,9 @@ namespace DasherAPI.Migrations
                 {
                     table.PrimaryKey("PK_Tokens", x => x.Id_Token);
                     table.ForeignKey(
-                        name: "FK_Tokens_User_UserId_User",
+                        name: "FK_Tokens_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -191,9 +191,9 @@ namespace DasherAPI.Migrations
                         principalColumn: "Id_Category",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Videos_User_CompanyId_User",
+                        name: "FK_Videos_Users_CompanyId_User",
                         column: x => x.CompanyId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -215,9 +215,9 @@ namespace DasherAPI.Migrations
                 {
                     table.PrimaryKey("PK_Wallets", x => x.Id_Wallet);
                     table.ForeignKey(
-                        name: "FK_Wallets_User_UserId_User",
+                        name: "FK_Wallets_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -252,9 +252,9 @@ namespace DasherAPI.Migrations
                         principalColumn: "Id_Cart",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Orders_User_UserId_User",
+                        name: "FK_Orders_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -302,9 +302,9 @@ namespace DasherAPI.Migrations
                 {
                     table.PrimaryKey("PK_Comments", x => x.Id_Comment);
                     table.ForeignKey(
-                        name: "FK_Comments_User_UserId_User",
+                        name: "FK_Comments_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -316,25 +316,25 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Dislike",
+                name: "Dislikes",
                 columns: table => new
                 {
-                    Id_Like = table.Column<int>(type: "integer", nullable: false)
+                    Id_Dislike = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     VideoId_Video = table.Column<int>(type: "integer", nullable: false),
                     UserId_User = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Dislike", x => x.Id_Like);
+                    table.PrimaryKey("PK_Dislikes", x => x.Id_Dislike);
                     table.ForeignKey(
-                        name: "FK_Dislike_User_UserId_User",
+                        name: "FK_Dislikes_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Dislike_Videos_VideoId_Video",
+                        name: "FK_Dislikes_Videos_VideoId_Video",
                         column: x => x.VideoId_Video,
                         principalTable: "Videos",
                         principalColumn: "Id_Video",
@@ -354,9 +354,9 @@ namespace DasherAPI.Migrations
                 {
                     table.PrimaryKey("PK_Likes", x => x.Id_Like);
                     table.ForeignKey(
-                        name: "FK_Likes_User_UserId_User",
+                        name: "FK_Likes_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -380,9 +380,9 @@ namespace DasherAPI.Migrations
                 {
                     table.PrimaryKey("PK_Registrations", x => x.Id_Registration);
                     table.ForeignKey(
-                        name: "FK_Registrations_User_UserId_User",
+                        name: "FK_Registrations_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "User",
+                        principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -425,7 +425,7 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "User",
+                table: "Users",
                 columns: new[] { "Id_User", "AddressId_Address", "Birthday", "Discriminator", "Email", "Name", "Number", "Password", "Photo", "Pseudo", "Role" },
                 values: new object[,]
                 {
@@ -434,7 +434,7 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "User",
+                table: "Users",
                 columns: new[] { "Id_User", "AddressId_Address", "Birthday", "Description", "Discriminator", "Email", "Kbis", "Name", "Number", "Password", "Photo", "Role" },
                 values: new object[,]
                 {
@@ -579,13 +579,13 @@ namespace DasherAPI.Migrations
                 column: "VideoId_Video");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Dislike_UserId_User",
-                table: "Dislike",
+                name: "IX_Dislikes_UserId_User",
+                table: "Dislikes",
                 column: "UserId_User");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Dislike_VideoId_Video",
-                table: "Dislike",
+                name: "IX_Dislikes_VideoId_Video",
+                table: "Dislikes",
                 column: "VideoId_Video");
 
             migrationBuilder.CreateIndex(
@@ -644,8 +644,8 @@ namespace DasherAPI.Migrations
                 column: "UserId_User");
 
             migrationBuilder.CreateIndex(
-                name: "IX_User_AddressId_Address",
-                table: "User",
+                name: "IX_Users_AddressId_Address",
+                table: "Users",
                 column: "AddressId_Address");
 
             migrationBuilder.CreateIndex(
@@ -674,7 +674,7 @@ namespace DasherAPI.Migrations
                 name: "Comments");
 
             migrationBuilder.DropTable(
-                name: "Dislike");
+                name: "Dislikes");
 
             migrationBuilder.DropTable(
                 name: "Followers");
@@ -707,7 +707,7 @@ namespace DasherAPI.Migrations
                 name: "Categories");
 
             migrationBuilder.DropTable(
-                name: "User");
+                name: "Users");
 
             migrationBuilder.DropTable(
                 name: "Address");

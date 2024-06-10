@@ -354,11 +354,11 @@ namespace DasherAPI.Migrations
 
             modelBuilder.Entity("DasherAPI.Modele.Dislike", b =>
                 {
-                    b.Property<int>("Id_Like")
+                    b.Property<int>("Id_Dislike")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Like"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Dislike"));
 
                     b.Property<int>("UserId_User")
                         .HasColumnType("integer");
@@ -366,13 +366,13 @@ namespace DasherAPI.Migrations
                     b.Property<int>("VideoId_Video")
                         .HasColumnType("integer");
 
-                    b.HasKey("Id_Like");
+                    b.HasKey("Id_Dislike");
 
                     b.HasIndex("UserId_User");
 
                     b.HasIndex("VideoId_Video");
 
-                    b.ToTable("Dislike");
+                    b.ToTable("Dislikes");
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.Follower", b =>
@@ -717,7 +717,7 @@ namespace DasherAPI.Migrations
 
                     b.HasIndex("AddressId_Address");
 
-                    b.ToTable("User");
+                    b.ToTable("Users");
 
                     b.HasDiscriminator<string>("Discriminator").HasValue("User");
 

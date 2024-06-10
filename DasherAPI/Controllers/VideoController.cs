@@ -11,9 +11,9 @@ namespace DasherAPI.Controllers
     [ApiController]
     public class VideosController : ControllerBase
     {
-        private readonly IVideoService<Video> _videoService;
+        private readonly IVideoService _videoService;
 
-        public VideosController(IVideoService<Video> videoService)
+        public VideosController(IVideoService videoService)
         {
             _videoService = videoService;
         }
