@@ -2,11 +2,12 @@ using DasherAPI.Data;
 using DasherAPI.Interfaces;
 using DasherAPI.Modele;
 using DasherAPI.Repositories;
+using Microsoft.Extensions.FileProviders;
+using System.IO;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -19,9 +20,9 @@ builder.Services.AddCors(options =>
                          .AllowAnyMethod()
                          .AllowAnyHeader()
                          .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                     .WithExposedHeaders("content-disposition") 
-                     .SetIsOriginAllowedToAllowWildcardSubdomains()  // Autorisez les sous-domaines
-                     .AllowCredentials()
+                         .WithExposedHeaders("content-disposition")
+                         .SetIsOriginAllowedToAllowWildcardSubdomains()
+                         .AllowCredentials()
         );
 });
 
@@ -41,6 +42,21 @@ if (app.Environment.IsDevelopment())
 app.UseCors("corspolicy");
 
 app.UseHttpsRedirection();
+
+// Configure static files to serve video files
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, "Video")),
+    RequestPath = "/Video",
+    OnPrepareResponse = ctx =>
+    {
+        if (ctx.File.Name.EndsWith(".mp4"))
+        {
+            ctx.Context.Response.ContentType = "video/mp4";
+        }
+    }
+});
 
 app.UseAuthorization();
 
