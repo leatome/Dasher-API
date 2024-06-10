@@ -23,20 +23,22 @@ namespace DasherAPI.Data
 
         //Table
         public DbSet<Address> Address { get; set; }
+        public DbSet<CartProduct> CartProducts { get; set; }
         public DbSet<Carts> Carts { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Company> Companies { get; set; }
         public DbSet<Customer> Customers { get; set; }
+        public DbSet<Dislike> Dislikes { get; set; }
         public DbSet<Follower> Followers { get; set; }
         public DbSet<Like> Likes { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Registration> Registrations { get; set; }
+        public DbSet<Token> Tokens { get; set; }
+        public DbSet<User> Users { get; set; }
         public DbSet<Video> Videos { get; set; }
         public DbSet<Wallet> Wallets { get; set; }
-        public DbSet<CartProduct> CartProducts { get; set; }
-        public DbSet<Token> Tokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

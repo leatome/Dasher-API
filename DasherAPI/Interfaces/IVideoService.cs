@@ -4,10 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DasherAPI.Interfaces
 {
-    public interface IVideoService<Entity>
+    public interface IVideoService
     {
-        Task<List<Entity>> GetRandomVideosAsync();
+        Task<List<Video>> GetRandomVideosAsync();
         Task AddLikeAsync(int videoId, int userId);
         Task AddDislikeAsync(int videoId, int userId);
     }
+
 }
