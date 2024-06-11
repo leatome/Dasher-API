@@ -26,13 +26,23 @@ namespace DasherAPI.Repositories
                 .ToListAsync(); // conversion du res en liste asynch
         }
 
-        // Pour ajouter un like à une vidéo elle même liée à un utilisateur
+        // Gère les likes
         public async Task AddLikeAsync(int videoId, int userId)
         {
             // Vérifie si l'utilisateur a déjà liké la vidéo
             var existingLike = await _context.Likes.FirstOrDefaultAsync(like => like.VideoId_Video == videoId && like.UserId_User == userId);
 
-            if (existingLike == null)
+            if (existingLike != null)
+            {
+                // Supprime le like existant
+                _context.Likes.Remove(existingLike);
+                var videoWithLike = await _context.Videos.FindAsync(videoId);
+                if (videoWithLike != null)
+                {
+                    videoWithLike.Number_Of_Likes--;
+                }
+            }
+            else
             {
                 // Vérifie si l'utilisateur a déjà disliké la vidéo
                 var existingDislike = await _context.Dislikes.FirstOrDefaultAsync(dislike => dislike.VideoId_Video == videoId && dislike.UserId_User == userId);
@@ -61,18 +71,29 @@ namespace DasherAPI.Repositories
                 {
                     video.Number_Of_Likes++;
                 }
-
-                await _context.SaveChangesAsync();
             }
+
+            await _context.SaveChangesAsync();
         }
 
-        // Pour ajouter un dislike à une vidéo elle même liée à un utilisateur
+
+        // Gère les dislikes
         public async Task AddDislikeAsync(int videoId, int userId)
         {
             // Vérifie si l'utilisateur a déjà disliké la vidéo
             var existingDislike = await _context.Dislikes.FirstOrDefaultAsync(dislike => dislike.VideoId_Video == videoId && dislike.UserId_User == userId);
 
-            if (existingDislike == null)
+            if (existingDislike != null)
+            {
+                // Supprime le dislike existant
+                _context.Dislikes.Remove(existingDislike);
+                var videoWithDislike = await _context.Videos.FindAsync(videoId);
+                if (videoWithDislike != null)
+                {
+                    videoWithDislike.Number_of_Dislikes--;
+                }
+            }
+            else
             {
                 // Vérifie si l'utilisateur a déjà liké la vidéo
                 var existingLike = await _context.Likes.FirstOrDefaultAsync(like => like.VideoId_Video == videoId && like.UserId_User == userId);
@@ -101,9 +122,10 @@ namespace DasherAPI.Repositories
                 {
                     video.Number_of_Dislikes++;
                 }
-
-                await _context.SaveChangesAsync();
             }
+
+            await _context.SaveChangesAsync();
         }
+
     }
 }
