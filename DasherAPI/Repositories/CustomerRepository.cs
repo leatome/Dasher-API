@@ -74,6 +74,26 @@ namespace DasherAPI.Repositories
             return await _dbContext.Customers.FirstOrDefaultAsync(s => s.Id_User == id);
         }
 
+        public async Task<Customer> GetByMailAndPassword(string mail, string password)
+        {
+            var customer = await _dbContext.Customers.FirstOrDefaultAsync(s => s.Email == mail);
+
+            if (customer == null) 
+            { 
+                Console.WriteLine("Le compte n'existe pas");
+                return null;
+            }
+
+            bool isPasswordCorrect = BCrypt.Net.BCrypt.Verify(password, customer.Password);
+
+            if (!isPasswordCorrect)
+            {
+                return null;
+            }
+
+            return customer;
+        }
+
         public async Task Update(Customer entity)
         {
             var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == entity.Id_User);
