@@ -12,8 +12,18 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
     [Migration("20240607154406_Dasher")]
     partial class Dasher
+========
+    [Migration("20240607122539_add_dislike")]
+    partial class add_dislike
+>>>>>>>> 2cde37d (add_like and dislike to bdd, repo and controller):DasherAPI/Migrations/20240607122539_add_dislike.Designer.cs
+========
+    [Migration("20240610182015_dislike")]
+    partial class dislike
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -353,6 +363,45 @@ namespace DasherAPI.Migrations
                             UserId_User = 2,
                             VideoId_Video = 2
                         });
+                });
+
+            modelBuilder.Entity("DasherAPI.Modele.Dislike", b =>
+                {
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
+                    b.Property<int>("Id_Like")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Like"));
+========
+                    b.Property<int>("Id_Dislike")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Dislike"));
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.Designer.cs
+
+                    b.Property<int>("UserId_User")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VideoId_Video")
+                        .HasColumnType("integer");
+
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
+                    b.HasKey("Id_Like");
+========
+                    b.HasKey("Id_Dislike");
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.Designer.cs
+
+                    b.HasIndex("UserId_User");
+
+                    b.HasIndex("VideoId_Video");
+
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
+                    b.ToTable("Dislike");
+========
+                    b.ToTable("Dislikes");
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.Designer.cs
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.Follower", b =>
@@ -697,7 +746,7 @@ namespace DasherAPI.Migrations
 
                     b.HasIndex("AddressId_Address");
 
-                    b.ToTable("User");
+                    b.ToTable("Users");
 
                     b.HasDiscriminator<string>("Discriminator").HasValue("User");
 
@@ -731,6 +780,9 @@ namespace DasherAPI.Migrations
                     b.Property<int>("Number_Of_Views")
                         .HasColumnType("integer");
 
+                    b.Property<int>("Number_of_Dislikes")
+                        .HasColumnType("integer");
+
                     b.Property<DateTimeOffset?>("Publication_Date")
                         .HasColumnType("timestamp with time zone");
 
@@ -760,6 +812,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Likes = 25,
                             Number_Of_Registration = 11,
                             Number_Of_Views = 245,
+                            Number_of_Dislikes = 0,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "DBD",
                             Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5"
@@ -773,6 +826,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Likes = 46,
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
+                            Number_of_Dislikes = 0,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Gauffre",
                             Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX"
@@ -786,6 +840,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Likes = 577,
                             Number_Of_Registration = 656,
                             Number_Of_Views = 1096,
+                            Number_of_Dislikes = 0,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Nouilles instantanée",
                             Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY"
@@ -799,9 +854,10 @@ namespace DasherAPI.Migrations
                             Number_Of_Likes = 375,
                             Number_Of_Registration = 40,
                             Number_Of_Views = 454,
+                            Number_of_Dislikes = 0,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Chausson Piranha",
-                            Url = "Video1.mp4"
+                            Url = "/Video/Video1.mp4"
                         },
                         new
                         {
@@ -812,9 +868,10 @@ namespace DasherAPI.Migrations
                             Number_Of_Likes = 358,
                             Number_Of_Registration = 155,
                             Number_Of_Views = 472,
+                            Number_of_Dislikes = 0,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Savon pour chien",
-                            Url = "Video2.mp4"
+                            Url = "/Video/Video2.mp4"
                         },
                         new
                         {
@@ -825,9 +882,10 @@ namespace DasherAPI.Migrations
                             Number_Of_Likes = 1297,
                             Number_Of_Registration = 478,
                             Number_Of_Views = 1567,
+                            Number_of_Dislikes = 0,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Bougie jouet",
-                            Url = "Video3.mp4"
+                            Url = "/Video/Video3.mp4"
                         });
                 });
 
@@ -1045,6 +1103,25 @@ namespace DasherAPI.Migrations
                     b.Navigation("Video");
                 });
 
+            modelBuilder.Entity("DasherAPI.Modele.Dislike", b =>
+                {
+                    b.HasOne("DasherAPI.Modele.User", "User")
+                        .WithMany("Dislikes")
+                        .HasForeignKey("UserId_User")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DasherAPI.Modele.Video", "Video")
+                        .WithMany()
+                        .HasForeignKey("VideoId_Video")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("Video");
+                });
+
             modelBuilder.Entity("DasherAPI.Modele.Follower", b =>
                 {
                     b.HasOne("DasherAPI.Modele.Company", "Company")
@@ -1197,6 +1274,8 @@ namespace DasherAPI.Migrations
 
             modelBuilder.Entity("DasherAPI.Modele.User", b =>
                 {
+                    b.Navigation("Dislikes");
+
                     b.Navigation("Likes");
 
                     b.Navigation("Registrations");

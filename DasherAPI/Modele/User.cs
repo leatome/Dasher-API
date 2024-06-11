@@ -29,6 +29,7 @@ namespace DasherAPI.Modele
         public List<Order>? Orders = new List<Order>();
         public List<Wallet>? Wallets = new List<Wallet>();
         public List<Like>? Likes { get; set; } = new List<Like>();
+        public List<Dislike>? Dislikes { get; set; } = new List<Dislike>();
         public List<Registration>? Registrations { get; set; } = new List<Registration>();
 
         //Constructeur

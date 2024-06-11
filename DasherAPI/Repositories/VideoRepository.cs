@@ -5,15 +5,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using DasherAPI.Data;
+using DasherAPI.Interfaces;
 
 namespace DasherAPI.Repositories
 {
-    public interface IVideoService
-    {
-        // Pour récup une liste de vidéos aléatoires
-        Task<List<Video>> GetRandomVideosAsync();
-    }
-
     public class VideoRepository : IVideoService
     {
         private readonly AppDbContext _context;
@@ -30,5 +25,107 @@ namespace DasherAPI.Repositories
                 .OrderBy(v => Guid.NewGuid()) // vidéos aléatoires
                 .ToListAsync(); // conversion du res en liste asynch
         }
+
+        // Gère les likes
+        public async Task AddLikeAsync(int videoId, int userId)
+        {
+            // Vérifie si l'utilisateur a déjà liké la vidéo
+            var existingLike = await _context.Likes.FirstOrDefaultAsync(like => like.VideoId_Video == videoId && like.UserId_User == userId);
+
+            if (existingLike != null)
+            {
+                // Supprime le like existant
+                _context.Likes.Remove(existingLike);
+                var videoWithLike = await _context.Videos.FindAsync(videoId);
+                if (videoWithLike != null)
+                {
+                    videoWithLike.Number_Of_Likes--;
+                }
+            }
+            else
+            {
+                // Vérifie si l'utilisateur a déjà disliké la vidéo
+                var existingDislike = await _context.Dislikes.FirstOrDefaultAsync(dislike => dislike.VideoId_Video == videoId && dislike.UserId_User == userId);
+
+                if (existingDislike != null)
+                {
+                    _context.Dislikes.Remove(existingDislike);
+                    var videoWithDislike = await _context.Videos.FindAsync(videoId);
+                    if (videoWithDislike != null)
+                    {
+                        videoWithDislike.Number_of_Dislikes--;
+                    }
+                }
+
+                // Ajoute le like
+                var newLike = new Like
+                {
+                    VideoId_Video = videoId,
+                    UserId_User = userId
+                };
+                _context.Likes.Add(newLike);
+
+                // Récupère la vidéo et met à jour le nb de likes
+                var video = await _context.Videos.FindAsync(videoId);
+                if (video != null)
+                {
+                    video.Number_Of_Likes++;
+                }
+            }
+
+            await _context.SaveChangesAsync();
+        }
+
+
+        // Gère les dislikes
+        public async Task AddDislikeAsync(int videoId, int userId)
+        {
+            // Vérifie si l'utilisateur a déjà disliké la vidéo
+            var existingDislike = await _context.Dislikes.FirstOrDefaultAsync(dislike => dislike.VideoId_Video == videoId && dislike.UserId_User == userId);
+
+            if (existingDislike != null)
+            {
+                // Supprime le dislike existant
+                _context.Dislikes.Remove(existingDislike);
+                var videoWithDislike = await _context.Videos.FindAsync(videoId);
+                if (videoWithDislike != null)
+                {
+                    videoWithDislike.Number_of_Dislikes--;
+                }
+            }
+            else
+            {
+                // Vérifie si l'utilisateur a déjà liké la vidéo
+                var existingLike = await _context.Likes.FirstOrDefaultAsync(like => like.VideoId_Video == videoId && like.UserId_User == userId);
+
+                if (existingLike != null)
+                {
+                    _context.Likes.Remove(existingLike);
+                    var videoWithLike = await _context.Videos.FindAsync(videoId);
+                    if (videoWithLike != null)
+                    {
+                        videoWithLike.Number_Of_Likes--;
+                    }
+                }
+
+                // Ajoute le dislike
+                var newDislike = new Dislike
+                {
+                    VideoId_Video = videoId,
+                    UserId_User = userId
+                };
+                _context.Dislikes.Add(newDislike);
+
+                // Récupère la vidéo et met à jour le nb de dislikes
+                var video = await _context.Videos.FindAsync(videoId);
+                if (video != null)
+                {
+                    video.Number_of_Dislikes++;
+                }
+            }
+
+            await _context.SaveChangesAsync();
+        }
+
     }
 }
