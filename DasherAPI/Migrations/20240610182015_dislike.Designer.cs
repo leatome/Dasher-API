@@ -12,7 +12,11 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<< HEAD
 <<<<<<< HEAD:DasherAPI/Migrations/20240607122539_add_dislike.Designer.cs
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
 <<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
     [Migration("20240607154406_Dasher")]
     partial class Dasher
@@ -20,10 +24,17 @@ namespace DasherAPI.Migrations
     [Migration("20240607122539_add_dislike")]
     partial class add_dislike
 >>>>>>>> 2cde37d (add_like and dislike to bdd, repo and controller):DasherAPI/Migrations/20240607122539_add_dislike.Designer.cs
+<<<<<<< HEAD
 =======
     [Migration("20240610182015_dislike")]
     partial class dislike
 >>>>>>> db32155 (feat like and dislike):DasherAPI/Migrations/20240610182015_dislike.Designer.cs
+=======
+========
+    [Migration("20240610182015_dislike")]
+    partial class dislike
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.Designer.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -367,11 +378,25 @@ namespace DasherAPI.Migrations
 
             modelBuilder.Entity("DasherAPI.Modele.Dislike", b =>
                 {
+<<<<<<< HEAD
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
+                    b.Property<int>("Id_Like")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Like"));
+========
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
                     b.Property<int>("Id_Dislike")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id_Dislike"));
+<<<<<<< HEAD
+=======
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.Designer.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
 
                     b.Property<int>("UserId_User")
                         .HasColumnType("integer");
@@ -379,13 +404,29 @@ namespace DasherAPI.Migrations
                     b.Property<int>("VideoId_Video")
                         .HasColumnType("integer");
 
+<<<<<<< HEAD
                     b.HasKey("Id_Dislike");
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
+                    b.HasKey("Id_Like");
+========
+                    b.HasKey("Id_Dislike");
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.Designer.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
 
                     b.HasIndex("UserId_User");
 
                     b.HasIndex("VideoId_Video");
 
+<<<<<<< HEAD
                     b.ToTable("Dislikes");
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.Designer.cs
+                    b.ToTable("Dislike");
+========
+                    b.ToTable("Dislikes");
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.Designer.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.Follower", b =>

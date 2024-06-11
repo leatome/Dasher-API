@@ -9,7 +9,15 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     /// <inheritdoc />
+<<<<<<< HEAD
     public partial class dislike : Migration
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.cs
+    public partial class add_dislike : Migration
+========
+    public partial class dislike : Migration
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -316,16 +324,43 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
+<<<<<<< HEAD
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.cs
+                name: "Dislike",
+                columns: table => new
+                {
+                    Id_Like = table.Column<int>(type: "integer", nullable: false)
+========
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
                 name: "Dislikes",
                 columns: table => new
                 {
                     Id_Dislike = table.Column<int>(type: "integer", nullable: false)
+<<<<<<< HEAD
+=======
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     VideoId_Video = table.Column<int>(type: "integer", nullable: false),
                     UserId_User = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
+<<<<<<< HEAD
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.cs
+                    table.PrimaryKey("PK_Dislike", x => x.Id_Like);
+                    table.ForeignKey(
+                        name: "FK_Dislike_User_UserId_User",
+                        column: x => x.UserId_User,
+                        principalTable: "User",
+                        principalColumn: "Id_User",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Dislike_Videos_VideoId_Video",
+========
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
                     table.PrimaryKey("PK_Dislikes", x => x.Id_Dislike);
                     table.ForeignKey(
                         name: "FK_Dislikes_Users_UserId_User",
@@ -335,6 +370,10 @@ namespace DasherAPI.Migrations
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Dislikes_Videos_VideoId_Video",
+<<<<<<< HEAD
+=======
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
                         column: x => x.VideoId_Video,
                         principalTable: "Videos",
                         principalColumn: "Id_Video",
@@ -579,6 +618,18 @@ namespace DasherAPI.Migrations
                 column: "VideoId_Video");
 
             migrationBuilder.CreateIndex(
+<<<<<<< HEAD
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.cs
+                name: "IX_Dislike_UserId_User",
+                table: "Dislike",
+                column: "UserId_User");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Dislike_VideoId_Video",
+                table: "Dislike",
+========
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
                 name: "IX_Dislikes_UserId_User",
                 table: "Dislikes",
                 column: "UserId_User");
@@ -586,6 +637,10 @@ namespace DasherAPI.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_Dislikes_VideoId_Video",
                 table: "Dislikes",
+<<<<<<< HEAD
+=======
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
                 column: "VideoId_Video");
 
             migrationBuilder.CreateIndex(
@@ -674,7 +729,15 @@ namespace DasherAPI.Migrations
                 name: "Comments");
 
             migrationBuilder.DropTable(
+<<<<<<< HEAD
                 name: "Dislikes");
+=======
+<<<<<<<< HEAD:DasherAPI/Migrations/20240607154406_Dasher.cs
+                name: "Dislike");
+========
+                name: "Dislikes");
+>>>>>>>> 57e41c8d289de08ca98515241850062116fc3358:DasherAPI/Migrations/20240610182015_dislike.cs
+>>>>>>> 57e41c8d289de08ca98515241850062116fc3358
 
             migrationBuilder.DropTable(
                 name: "Followers");
