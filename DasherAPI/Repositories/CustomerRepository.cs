@@ -27,8 +27,7 @@ namespace DasherAPI.Repositories
 
                 if (mail != null)
                 {
-                    Console.WriteLine("Mail already exist");
-                    return;
+                    throw new Exception("Le mail existe déjà");
                 }
 
                 //verifie si le pseudo est deja pris
@@ -36,8 +35,7 @@ namespace DasherAPI.Repositories
 
                 if (pseudo != null)
                 {
-                    Console.WriteLine("Pseudo already exist");
-                    return;
+                    throw new Exception("Le pseudo est déjà pris");
                 }
 
                 _dbContext.Customers.Add(customer);
@@ -60,7 +58,7 @@ namespace DasherAPI.Repositories
             }
             else
             {
-                Console.WriteLine("Company not found");
+                throw new Exception("L'utilisateur n'existe pas");
             }
         }
 
@@ -94,7 +92,7 @@ namespace DasherAPI.Repositories
             }
             else
             {
-                Console.WriteLine("Customer not found");
+                throw new Exception("L'utilisateur n'existe pas");
             }
         }
     }

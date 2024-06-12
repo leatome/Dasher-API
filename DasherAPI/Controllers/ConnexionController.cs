@@ -18,19 +18,21 @@ namespace DasherAPI.Controllers
         [HttpPost("{mail}&{password}")]
         public async Task<IActionResult> getConnexion(string mail, string password)
         {
-            if (string.IsNullOrEmpty(mail) || string.IsNullOrEmpty(password))
+            try
             {
-                Console.WriteLine("Veuillez rentrer un email et mot de passe");
-                return BadRequest();
-            }
+                if (string.IsNullOrEmpty(mail) || string.IsNullOrEmpty(password))
+                {
+                    Console.WriteLine("Veuillez rentrer un email et mot de passe");
+                    return BadRequest();
+                }
 
-            var Customer = await _ConnexionRepository.GetByMailAndPassword(mail, password);
-            
-            if (Customer == null)
-            {
-                return NotFound();
+                var Customer = await _ConnexionRepository.GetByMailAndPassword(mail, password);
+                return Ok(Customer);
             }
-            return Ok(Customer);
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
         }
     }
 }
