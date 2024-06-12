@@ -32,6 +32,7 @@ builder.Services.AddScoped<ICustomerRepository<Customer>, CustomerRepository>();
 builder.Services.AddScoped<ICompanyRepository<Company>, CompanyRepository>();
 builder.Services.AddScoped<CompanyService>();
 builder.Services.AddScoped<CustomerService>();
+builder.Services.AddScoped<IConnexionRepository<User>, ConnexionRepository>();
 
 var app = builder.Build();
 
