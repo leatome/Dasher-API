@@ -1,5 +1,6 @@
 ﻿using DasherAPI.Modele;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,25 +11,54 @@ namespace DasherAPI.Repositories
 {
     public interface IVideoService
     {
-        // Pour récup une liste de vidéos aléatoires
+        // Pour récupérer une liste de vidéos aléatoires
         Task<List<Video>> GetRandomVideosAsync();
+        Task AddVideo(Video video);
     }
 
     public class VideoRepository : IVideoService
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<VideoRepository> _logger;
 
-        public VideoRepository(AppDbContext context)
+        public VideoRepository(AppDbContext context, ILogger<VideoRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
-        // Pour récup des vidéos aléatoires
+        // Pour récupérer des vidéos aléatoires
         public async Task<List<Video>> GetRandomVideosAsync()
         {
-            return await _context.Videos
-                .OrderBy(v => Guid.NewGuid()) // vidéos aléatoires
-                .ToListAsync(); // conversion du res en liste asynch
+            try
+            {
+                var videos = await _context.Videos
+                    .OrderBy(v => Guid.NewGuid()) // vidéos aléatoires
+                    .ToListAsync(); // conversion du résultat en liste asynchrone
+
+                _logger.LogInformation("Successfully retrieved random videos.");
+                return videos;
+            }
+            catch (Exception e)
+            {
+                _logger.LogError($"Error retrieving random videos: {e.Message}");
+                throw;
+            }
+        }
+
+        public async Task AddVideo(Video video)
+        {
+            try
+            {
+                _context.Videos.Add(video);
+                await _context.SaveChangesAsync();
+                _logger.LogInformation($"Video {video.Title} added successfully.");
+            }
+            catch (Exception e)
+            {
+                _logger.LogError($"Error adding video {video.Title}: {e.Message}");
+                throw;
+            }
         }
     }
 }
