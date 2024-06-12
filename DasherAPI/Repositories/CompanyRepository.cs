@@ -21,7 +21,7 @@ namespace DasherAPI.Repositories
             try
             {
                 //verifie si l'entité existe déjà dans la base de données
-                var mail = await _dbContext.Companies.FirstOrDefaultAsync(s => s.Email == company.Email);
+                var mail = await _dbContext.Users.FirstOrDefaultAsync(s => s.Email == company.Email);
 
                 if (mail != null)
                 {
