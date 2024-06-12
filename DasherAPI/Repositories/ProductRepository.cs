@@ -6,15 +6,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using DasherAPI.Data;
+using DasherAPI.Interfaces;
 
 namespace DasherAPI.Repositories
 {
-    public interface IProductService
-    {
-        Task AddProduct(Product Product);
-        Task<List<Product>> GetProducts();
-    }
-
     public class ProductRepository : IProductService
     {
         private readonly AppDbContext _context;

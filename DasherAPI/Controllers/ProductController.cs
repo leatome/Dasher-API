@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using DasherAPI.Repositories;
+using DasherAPI.Interfaces;
 using DasherAPI.Modele;
 
 namespace DasherAPI.Controllers
