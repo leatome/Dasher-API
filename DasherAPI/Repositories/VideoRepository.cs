@@ -24,9 +24,35 @@ namespace DasherAPI.Repositories
         // Pour récupérer des vidéos aléatoires
         public async Task<List<Video>> GetRandomVideosAsync()
         {
-            return await _context.Videos
-                .OrderBy(v => Guid.NewGuid()) // vidéos aléatoires
-                .ToListAsync(); // conversion du res en liste asynch
+            try
+            {
+                var videos = await _context.Videos
+                    .OrderBy(v => Guid.NewGuid()) // vidéos aléatoires
+                    .ToListAsync(); // conversion du résultat en liste asynchrone
+
+                _logger.LogInformation("Successfully retrieved random videos.");
+                return videos;
+            }
+            catch (Exception e)
+            {
+                _logger.LogError($"Error retrieving random videos: {e.Message}");
+                throw;
+            }
+        }
+
+        public async Task AddVideo(Video video)
+        {
+            try
+            {
+                _context.Videos.Add(video);
+                await _context.SaveChangesAsync();
+                _logger.LogInformation($"Video {video.Title} added successfully.");
+            }
+            catch (Exception e)
+            {
+                _logger.LogError($"Error adding video {video.Title}: {e.Message}");
+                throw;
+            }
         }
 
         // Gère les likes
