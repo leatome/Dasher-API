@@ -17,7 +17,7 @@ builder.Services.AddDbContext<AppDbContext>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("corspolicy",
-        builder => builder.WithOrigins("http://localhost:7119", "http://localhost:3000")
+        builder => builder.WithOrigins("http://localhost:7119", "http://localhost:3000", "http://localhost:3000")
                          .AllowAnyMethod()
                          .AllowAnyHeader()
                          .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
@@ -29,6 +29,7 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddScoped<IVideoService, VideoRepository>();
 builder.Services.AddScoped<IRegistration, RegistrationRepository>();
+builder.Services.AddScoped<IProductService, ProductRepository>();
 builder.Services.AddScoped<ICustomerRepository<Customer>, CustomerRepository>();
 builder.Services.AddScoped<ICompanyRepository<Company>, CompanyRepository>();
 builder.Services.AddScoped<CompanyService>();

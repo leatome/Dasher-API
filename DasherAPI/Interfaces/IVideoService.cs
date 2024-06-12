@@ -9,6 +9,7 @@ namespace DasherAPI.Interfaces
         Task<List<Video>> GetRandomVideosAsync();
         Task AddLikeAsync(int videoId, int userId);
         Task AddDislikeAsync(int videoId, int userId);
+        Task AddVideo(Video video);
     }
 
 }
