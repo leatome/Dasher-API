@@ -1,5 +1,6 @@
 ﻿using DasherAPI.Modele;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,13 +13,15 @@ namespace DasherAPI.Repositories
     public class VideoRepository : IVideoService
     {
         private readonly AppDbContext _context;
+        private readonly ILogger<VideoRepository> _logger;
 
-        public VideoRepository(AppDbContext context)
+        public VideoRepository(AppDbContext context, ILogger<VideoRepository> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
-        // Pour récup des vidéos aléatoires
+        // Pour récupérer des vidéos aléatoires
         public async Task<List<Video>> GetRandomVideosAsync()
         {
             return await _context.Videos
