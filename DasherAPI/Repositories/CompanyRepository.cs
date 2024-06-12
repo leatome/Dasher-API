@@ -25,8 +25,7 @@ namespace DasherAPI.Repositories
 
                 if (mail != null)
                 {
-                    Console.WriteLine("Mail already exist");
-                    return;
+                    throw new Exception("Le mail existe déjà");
                 }
 
                 //verifie si le nom est deja pris
@@ -34,8 +33,7 @@ namespace DasherAPI.Repositories
 
                 if (name != null)
                 {
-                    Console.WriteLine("Name already exist");
-                    return;
+                    throw new Exception("Le nom est déjà pris");
                 }
 
                 _dbContext.Companies.Add(company);
@@ -71,7 +69,7 @@ namespace DasherAPI.Repositories
             }
             else
             {
-                Console.WriteLine("Company not found");
+                throw new Exception("L'entreprise n'existe pas");
             }
         }
 
@@ -106,7 +104,7 @@ namespace DasherAPI.Repositories
             }
             else
             {
-                Console.WriteLine("Company not found");
+                throw new Exception("L'entreprise n'existe pas");
             }
         }
     }
