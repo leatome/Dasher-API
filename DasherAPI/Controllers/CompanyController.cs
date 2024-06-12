@@ -43,24 +43,6 @@ namespace DasherAPI.Controllers
             return Ok(Company);
         }
 
-        [HttpPost("{mail}&{password}")]
-        public async Task<IActionResult> getCompanyConnexion(string mail, string password)
-        {
-            if (string.IsNullOrEmpty(mail) || string.IsNullOrEmpty(password))
-            {
-                Console.WriteLine("Veuillez rentrer un email et mot de passe");
-                return BadRequest();
-            }
-
-            var Customer = await _CompanyRepository.GetByMailAndPassword(mail, password);
-
-            if (Customer == null)
-            {
-                return NotFound();
-            }
-            return Ok(Customer);
-        }
-
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCompany(int id)
         {

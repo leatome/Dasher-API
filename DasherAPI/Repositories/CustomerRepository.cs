@@ -23,7 +23,7 @@ namespace DasherAPI.Repositories
             try
             {
                 //verifie si l'entité existe déjà dans la base de données
-                var mail = await _dbContext.Customers.FirstOrDefaultAsync(s => s.Email == customer.Email);
+                var mail = await _dbContext.Users.FirstOrDefaultAsync(s => s.Email == customer.Email);
 
                 if (mail != null)
                 {
@@ -72,26 +72,6 @@ namespace DasherAPI.Repositories
         public async Task<Customer> GetById(int id)
         {
             return await _dbContext.Customers.FirstOrDefaultAsync(s => s.Id_User == id);
-        }
-
-        public async Task<Customer> GetByMailAndPassword(string mail, string password)
-        {
-            var customer = await _dbContext.Customers.FirstOrDefaultAsync(s => s.Email == mail);
-
-            if (customer == null) 
-            { 
-                Console.WriteLine("Le compte n'existe pas");
-                return null;
-            }
-
-            bool isPasswordCorrect = BCrypt.Net.BCrypt.Verify(password, customer.Password);
-
-            if (!isPasswordCorrect)
-            {
-                return null;
-            }
-
-            return customer;
         }
 
         public async Task Update(Customer entity)
