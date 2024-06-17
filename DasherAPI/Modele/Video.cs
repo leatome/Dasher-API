@@ -27,6 +27,11 @@ namespace DasherAPI.Modele
         public int CategoryId_Category { get; set; }
         public Category Category { get; set; }
 
+        [ForeignKey("ProductId_Product")]
+        public int ProductId_Product { get; set; }
+        public Product Product { get; set; }
+
         public List<Comment>? Comments = new List<Comment>();
+
     }
 }
