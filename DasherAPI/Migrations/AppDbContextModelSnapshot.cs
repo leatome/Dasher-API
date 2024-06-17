@@ -553,12 +553,21 @@ namespace DasherAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Dislikes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Likes")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
+
+                    b.Property<int>("Sold")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Stock_Available")
                         .HasColumnType("integer");
@@ -575,8 +584,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 1,
                             CompanyId_User = 3,
                             Description = "Couleur rouge",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Rouge a lèvre",
                             Price = 5.49m,
+                            Sold = 0,
                             Stock_Available = 20
                         },
                         new
@@ -584,8 +596,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 2,
                             CompanyId_User = 2,
                             Description = "20cm",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Lampe canard",
                             Price = 25.99m,
+                            Sold = 0,
                             Stock_Available = 10
                         },
                         new
@@ -593,8 +608,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 3,
                             CompanyId_User = 3,
                             Description = "Iphone, 2m",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Chargeur",
                             Price = 9.99m,
+                            Sold = 0,
                             Stock_Available = 15
                         });
                 });
