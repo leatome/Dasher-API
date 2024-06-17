@@ -553,12 +553,21 @@ namespace DasherAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Dislikes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Likes")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
+
+                    b.Property<int>("Sold")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Stock_Available")
                         .HasColumnType("integer");
@@ -577,6 +586,7 @@ namespace DasherAPI.Migrations
                             Description = "Garniture matcha",
                             Name = "Gauffre",
                             Price = 5.49m,
+                            Sold = 0,
                             Stock_Available = 20
                         },
                         new
@@ -586,6 +596,7 @@ namespace DasherAPI.Migrations
                             Description = "Pomme",
                             Name = "Savon pour chien",
                             Price = 25.99m,
+                            Sold = 0,
                             Stock_Available = 10
                         },
                         new
@@ -595,6 +606,7 @@ namespace DasherAPI.Migrations
                             Description = "240g",
                             Name = "Nouilles instantanée",
                             Price = 9.99m,
+                            Sold = 0,
                             Stock_Available = 15
                         },
                         new
