@@ -14,6 +14,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<AppDbContext>();
 
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("corspolicy",
@@ -35,7 +36,7 @@ builder.Services.AddScoped<ICompanyRepository<Company>, CompanyRepository>();
 builder.Services.AddScoped<CompanyService>();
 builder.Services.AddScoped<CustomerService>();
 builder.Services.AddScoped<IConnexionRepository<User>, ConnexionRepository>();
-
+builder.Services.AddScoped<IProdRepository, ProdRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
