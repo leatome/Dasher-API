@@ -77,12 +77,12 @@ namespace DasherAPI.Controllers
             }
         }
 
-        [HttpPut("All")]
-        public async Task<IActionResult> UpdateCustomer(Customer Customer)
+        [HttpPut("{id}&{password}")]
+        public async Task<IActionResult> UpdateCustomer(int id, string password)
         {
             try
             {
-                await _CustomerRepository.Update(Customer);
+                await _CustomerRepository.UpdatePassword(id, password);
                 return Ok();
             }
             catch (Exception e)

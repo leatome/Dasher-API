@@ -83,22 +83,17 @@ namespace DasherAPI.Repositories
             return await _dbContext.Companies.FirstOrDefaultAsync(s => s.Id_User == id);
         }
 
-        public async Task Update(Company entity)
+        public async Task UpdatePassword(int id, string password)
         {
-            var company = _dbContext.Companies.FirstOrDefault(s => s.Id_User == entity.Id_User);
+            var company = _dbContext.Companies.FirstOrDefault(s => s.Id_User == id);
+
+            string salt = BCrypt.Net.BCrypt.GenerateSalt(15);
+            password = BCrypt.Net.BCrypt.HashPassword(password, salt);
 
             //si l'entité n'existe pas dans la base de données
             if (company != null)
             {
-                company.Name = entity.Name;
-                company.Password = entity.Password;
-                company.Number = entity.Number;
-                company.Email = entity.Email;
-                company.Birthday = entity.Birthday;
-                company.Photo = entity.Photo;
-                company.Description = entity.Description;
-                company.Kbis = entity.Kbis;
-
+                company.Password = password;
                 await _dbContext.SaveChangesAsync();
             }
             else
