@@ -79,10 +79,31 @@ namespace DasherAPI.Repositories
             //si l'entité n'existe pas dans la base de données
             if (customer != null)
             {
-                customer.Id_User = entity.Id_User;
                 customer.Name = entity.Name;
                 customer.Pseudo = entity.Pseudo;
                 customer.Password = entity.Password;
+                customer.Number = entity.Number;
+                customer.Email = entity.Email;
+                customer.Birthday = entity.Birthday;
+                customer.Photo = entity.Photo;
+
+                await _dbContext.SaveChangesAsync();
+            }
+            else
+            {
+                throw new Exception("L'utilisateur n'existe pas");
+            }
+        }
+
+        public async Task UpdateWithoutPassword(Customer entity)
+        {
+            var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == entity.Id_User);
+
+            //si l'entité n'existe pas dans la base de données
+            if (customer != null)
+            {
+                customer.Name = entity.Name;
+                customer.Pseudo = entity.Pseudo;
                 customer.Number = entity.Number;
                 customer.Email = entity.Email;
                 customer.Birthday = entity.Birthday;
