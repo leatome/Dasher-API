@@ -10,5 +10,6 @@ namespace DasherAPI.Interfaces
         Task Create(Company entity);
         Task Update(Entity entity);
         Task Delete(int id);
+        Task UpdateWithoutPassword(Company company);
     }
 }

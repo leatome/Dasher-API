@@ -119,9 +119,11 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Product>().HasData(
-                new Product { Id_Product = 1, Name = "Rouge a lèvre", Description = "Couleur rouge", Price = 5.49m, Stock_Available = 20, CompanyId_User = 3 },
-                new Product { Id_Product = 2, Name = "Lampe canard", Description = "20cm", Price = 25.99m, Stock_Available = 10, CompanyId_User = 2 },
-                new Product { Id_Product = 3, Name = "Chargeur", Description = "Iphone, 2m", Price = 9.99m, Stock_Available = 15, CompanyId_User = 3 }
+                new Product { Id_Product = 1, Name = "Gauffre", Description = "Garniture matcha", Price = 5.49m, Stock_Available = 20, CompanyId_User = 3 },
+                new Product { Id_Product = 2, Name = "Savon pour chien", Description = "Pomme", Price = 25.99m, Stock_Available = 10, CompanyId_User = 1 },
+                new Product { Id_Product = 3, Name = "Nouilles instantanée", Description = "240g", Price = 9.99m, Stock_Available = 15, CompanyId_User = 3 },
+                new Product { Id_Product = 4, Name = "Dead By Daylight", Description = "Jeu vidéo", Price = 5.49m, Stock_Available = 20, CompanyId_User = 1 },
+                new Product { Id_Product = 5, Name = "Chausson Piranha", Description = "Taille 40-43", Price = 25.99m, Stock_Available = 10, CompanyId_User = 2 }
             );
 
             modelBuilder.Entity<Registration>().HasData(
@@ -131,12 +133,11 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Video>().HasData(
-                new Video { Id_Video = 1, Title = "DBD", Description = "Bon jeu", Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 2, CategoryId_Category = 11 },
-                new Video { Id_Video = 2, Title = "Gauffre", Description = "Bientot en rupture de stock", Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 1, CategoryId_Category = 12 },
-                new Video { Id_Video = 3, Title = "Nouilles instantanée", Description = "Marque NongShim", Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 3, CategoryId_Category = 12 },
-                new Video { Id_Video = 4, Title = "Chausson Piranha", Description = "Plante piranha de Mario", Url = "/Video/Video1.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 454, Number_Of_Likes = 375, Number_Of_Registration = 40, CompanyId_User = 1, CategoryId_Category = 14 },
-                new Video { Id_Video = 5, Title = "Savon pour chien", Description = "Savon ayant des effets demelant pour les chiens a poil long", Url = "/Video/Video2.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 472, Number_Of_Likes = 358, Number_Of_Registration = 155, CompanyId_User = 2, CategoryId_Category = 13 },
-                new Video { Id_Video = 6, Title = "Bougie jouet", Description = "Bougie d'anniversaire", Url = "/Video/Video3.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1567, Number_Of_Likes = 1297, Number_Of_Registration = 478, CompanyId_User = 3, CategoryId_Category = 10 }
+                new Video { Id_Video = 1, Title = "DBD", Description = "Bon jeu", Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 2, CategoryId_Category = 11, ProductId_Product = 4 },
+                new Video { Id_Video = 2, Title = "Gauffre", Description = "Bientot en rupture de stock", Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 1, CategoryId_Category = 12, ProductId_Product = 1 },
+                new Video { Id_Video = 3, Title = "Nouilles instantanée", Description = "Marque NongShim", Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 3, CategoryId_Category = 12, ProductId_Product = 3 },
+                new Video { Id_Video = 4, Title = "Chausson Piranha", Description = "Plante piranha de Mario", Url = "/Video/Video1.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 454, Number_Of_Likes = 375, Number_Of_Registration = 40, CompanyId_User = 1, CategoryId_Category = 14, ProductId_Product = 5 },
+                new Video { Id_Video = 5, Title = "Savon pour chien", Description = "Savon ayant des effets demelant pour les chiens a poil long", Url = "/Video/Video2.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 472, Number_Of_Likes = 358, Number_Of_Registration = 155, CompanyId_User = 2, CategoryId_Category = 13, ProductId_Product = 2}
             );
 
             modelBuilder.Entity<Wallet>().HasData(
