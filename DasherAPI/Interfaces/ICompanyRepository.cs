@@ -8,7 +8,8 @@ namespace DasherAPI.Interfaces
         Task<Entity> GetById(int id);
         Task<IEnumerable<Entity>> GetAll();
         Task Create(Company entity);
-        Task Update(Entity entity);
+        Task UpdatePassword(int id, string password);
         Task Delete(int id);
+        Task UpdateWithoutPassword(Company company);
     }
 }

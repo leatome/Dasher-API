@@ -553,12 +553,21 @@ namespace DasherAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Dislikes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Likes")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
+
+                    b.Property<int>("Sold")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Stock_Available")
                         .HasColumnType("integer");
@@ -574,28 +583,61 @@ namespace DasherAPI.Migrations
                         {
                             Id_Product = 1,
                             CompanyId_User = 3,
-                            Description = "Couleur rouge",
-                            Name = "Rouge a lèvre",
+                            Description = "Garniture matcha",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Gauffre",
                             Price = 5.49m,
+                            Sold = 0,
                             Stock_Available = 20
                         },
                         new
                         {
                             Id_Product = 2,
-                            CompanyId_User = 2,
-                            Description = "20cm",
-                            Name = "Lampe canard",
+                            CompanyId_User = 1,
+                            Description = "Pomme",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Savon pour chien",
                             Price = 25.99m,
+                            Sold = 0,
                             Stock_Available = 10
                         },
                         new
                         {
                             Id_Product = 3,
                             CompanyId_User = 3,
-                            Description = "Iphone, 2m",
-                            Name = "Chargeur",
+                            Description = "240g",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Nouilles instantanée",
                             Price = 9.99m,
+                            Sold = 0,
                             Stock_Available = 15
+                        },
+                        new
+                        {
+                            Id_Product = 4,
+                            CompanyId_User = 1,
+                            Description = "Jeu vidéo",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Dead By Daylight",
+                            Price = 5.49m,
+                            Sold = 0,
+                            Stock_Available = 20
+                        },
+                        new
+                        {
+                            Id_Product = 5,
+                            CompanyId_User = 2,
+                            Description = "Taille 40-43",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Chausson Piranha",
+                            Price = 25.99m,
+                            Sold = 0,
+                            Stock_Available = 10
                         });
                 });
 
@@ -754,6 +796,9 @@ namespace DasherAPI.Migrations
                     b.Property<int>("Number_of_Dislikes")
                         .HasColumnType("integer");
 
+                    b.Property<int>("ProductId_Product")
+                        .HasColumnType("integer");
+
                     b.Property<DateTimeOffset?>("Publication_Date")
                         .HasColumnType("timestamp with time zone");
 
@@ -771,6 +816,8 @@ namespace DasherAPI.Migrations
 
                     b.HasIndex("CompanyId_User");
 
+                    b.HasIndex("ProductId_Product");
+
                     b.ToTable("Videos");
 
                     b.HasData(
@@ -784,6 +831,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 11,
                             Number_Of_Views = 245,
                             Number_of_Dislikes = 0,
+                            ProductId_Product = 4,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "DBD",
                             Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5"
@@ -798,6 +846,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
                             Number_of_Dislikes = 0,
+                            ProductId_Product = 1,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Gauffre",
                             Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX"
@@ -812,6 +861,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 656,
                             Number_Of_Views = 1096,
                             Number_of_Dislikes = 0,
+                            ProductId_Product = 3,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Nouilles instantanée",
                             Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY"
@@ -826,6 +876,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 40,
                             Number_Of_Views = 454,
                             Number_of_Dislikes = 0,
+                            ProductId_Product = 5,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Chausson Piranha",
                             Url = "/Video/Video1.mp4"
@@ -840,23 +891,10 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 155,
                             Number_Of_Views = 472,
                             Number_of_Dislikes = 0,
+                            ProductId_Product = 2,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Savon pour chien",
                             Url = "/Video/Video2.mp4"
-                        },
-                        new
-                        {
-                            Id_Video = 6,
-                            CategoryId_Category = 10,
-                            CompanyId_User = 3,
-                            Description = "Bougie d'anniversaire",
-                            Number_Of_Likes = 1297,
-                            Number_Of_Registration = 478,
-                            Number_Of_Views = 1567,
-                            Number_of_Dislikes = 0,
-                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Title = "Bougie jouet",
-                            Url = "/Video/Video3.mp4"
                         });
                 });
 
@@ -1222,9 +1260,17 @@ namespace DasherAPI.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("DasherAPI.Modele.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId_Product")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Category");
 
                     b.Navigation("Company");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("DasherAPI.Modele.Wallet", b =>

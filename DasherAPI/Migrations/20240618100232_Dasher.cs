@@ -129,6 +129,9 @@ namespace DasherAPI.Migrations
                     Description = table.Column<string>(type: "text", nullable: false),
                     Price = table.Column<decimal>(type: "numeric", nullable: false),
                     Stock_Available = table.Column<int>(type: "integer", nullable: false),
+                    Likes = table.Column<int>(type: "integer", nullable: false),
+                    Dislikes = table.Column<int>(type: "integer", nullable: false),
+                    Sold = table.Column<int>(type: "integer", nullable: false),
                     CompanyId_User = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
@@ -159,40 +162,6 @@ namespace DasherAPI.Migrations
                     table.ForeignKey(
                         name: "FK_Tokens_Users_UserId_User",
                         column: x => x.UserId_User,
-                        principalTable: "Users",
-                        principalColumn: "Id_User",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Videos",
-                columns: table => new
-                {
-                    Id_Video = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Title = table.Column<string>(type: "text", nullable: false),
-                    Description = table.Column<string>(type: "text", nullable: false),
-                    Url = table.Column<string>(type: "text", nullable: false),
-                    Publication_Date = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
-                    Number_Of_Views = table.Column<int>(type: "integer", nullable: false),
-                    Number_Of_Likes = table.Column<int>(type: "integer", nullable: false),
-                    Number_of_Dislikes = table.Column<int>(type: "integer", nullable: false),
-                    Number_Of_Registration = table.Column<int>(type: "integer", nullable: false),
-                    CompanyId_User = table.Column<int>(type: "integer", nullable: false),
-                    CategoryId_Category = table.Column<int>(type: "integer", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Videos", x => x.Id_Video);
-                    table.ForeignKey(
-                        name: "FK_Videos_Categories_CategoryId_Category",
-                        column: x => x.CategoryId_Category,
-                        principalTable: "Categories",
-                        principalColumn: "Id_Category",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Videos_Users_CompanyId_User",
-                        column: x => x.CompanyId_User,
                         principalTable: "Users",
                         principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
@@ -284,6 +253,47 @@ namespace DasherAPI.Migrations
                         column: x => x.ProductId_Product,
                         principalTable: "Products",
                         principalColumn: "Id_Product",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Videos",
+                columns: table => new
+                {
+                    Id_Video = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Title = table.Column<string>(type: "text", nullable: false),
+                    Description = table.Column<string>(type: "text", nullable: false),
+                    Url = table.Column<string>(type: "text", nullable: false),
+                    Publication_Date = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
+                    Number_Of_Views = table.Column<int>(type: "integer", nullable: false),
+                    Number_Of_Likes = table.Column<int>(type: "integer", nullable: false),
+                    Number_of_Dislikes = table.Column<int>(type: "integer", nullable: false),
+                    Number_Of_Registration = table.Column<int>(type: "integer", nullable: false),
+                    CompanyId_User = table.Column<int>(type: "integer", nullable: false),
+                    CategoryId_Category = table.Column<int>(type: "integer", nullable: false),
+                    ProductId_Product = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Videos", x => x.Id_Video);
+                    table.ForeignKey(
+                        name: "FK_Videos_Categories_CategoryId_Category",
+                        column: x => x.CategoryId_Category,
+                        principalTable: "Categories",
+                        principalColumn: "Id_Category",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Videos_Products_ProductId_Product",
+                        column: x => x.ProductId_Product,
+                        principalTable: "Products",
+                        principalColumn: "Id_Product",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Videos_Users_CompanyId_User",
+                        column: x => x.CompanyId_User,
+                        principalTable: "Users",
+                        principalColumn: "Id_User",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -470,25 +480,14 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.InsertData(
                 table: "Products",
-                columns: new[] { "Id_Product", "CompanyId_User", "Description", "Name", "Price", "Stock_Available" },
+                columns: new[] { "Id_Product", "CompanyId_User", "Description", "Dislikes", "Likes", "Name", "Price", "Sold", "Stock_Available" },
                 values: new object[,]
                 {
-                    { 1, 3, "Couleur rouge", "Rouge a lèvre", 5.49m, 20 },
-                    { 2, 2, "20cm", "Lampe canard", 25.99m, 10 },
-                    { 3, 3, "Iphone, 2m", "Chargeur", 9.99m, 15 }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Videos",
-                columns: new[] { "Id_Video", "CategoryId_Category", "CompanyId_User", "Description", "Number_Of_Likes", "Number_Of_Registration", "Number_Of_Views", "Number_of_Dislikes", "Publication_Date", "Title", "Url" },
-                values: new object[,]
-                {
-                    { 1, 11, 2, "Bon jeu", 25, 11, 245, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "DBD", "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5" },
-                    { 2, 12, 1, "Bientot en rupture de stock", 46, 27, 552, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Gauffre", "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX" },
-                    { 3, 12, 3, "Marque NongShim", 577, 656, 1096, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" },
-                    { 4, 14, 1, "Plante piranha de Mario", 375, 40, 454, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Chausson Piranha", "/Video/Video1.mp4" },
-                    { 5, 13, 2, "Savon ayant des effets demelant pour les chiens a poil long", 358, 155, 472, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Savon pour chien", "/Video/Video2.mp4" },
-                    { 6, 10, 3, "Bougie d'anniversaire", 1297, 478, 1567, 0, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Bougie jouet", "/Video/Video3.mp4" }
+                    { 1, 3, "Garniture matcha", 0, 0, "Gauffre", 5.49m, 0, 20 },
+                    { 2, 1, "Pomme", 0, 0, "Savon pour chien", 25.99m, 0, 10 },
+                    { 3, 3, "240g", 0, 0, "Nouilles instantanée", 9.99m, 0, 15 },
+                    { 4, 1, "Jeu vidéo", 0, 0, "Dead By Daylight", 5.49m, 0, 20 },
+                    { 5, 2, "Taille 40-43", 0, 0, "Chausson Piranha", 25.99m, 0, 10 }
                 });
 
             migrationBuilder.InsertData(
@@ -514,6 +513,28 @@ namespace DasherAPI.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "Orders",
+                columns: new[] { "Id_Order", "AddressId_Address", "CartsId_Cart", "Date", "Payment_Method", "Status_order", "Total", "UserId_User" },
+                values: new object[,]
+                {
+                    { 1, 1, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "En cours", 75.43m, 1 },
+                    { 2, 2, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "En livraison", 74.62m, 2 },
+                    { 3, 3, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "Terminé", 259.9m, 3 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Videos",
+                columns: new[] { "Id_Video", "CategoryId_Category", "CompanyId_User", "Description", "Number_Of_Likes", "Number_Of_Registration", "Number_Of_Views", "Number_of_Dislikes", "ProductId_Product", "Publication_Date", "Title", "Url" },
+                values: new object[,]
+                {
+                    { 1, 11, 2, "Bon jeu", 25, 11, 245, 0, 4, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "DBD", "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5" },
+                    { 2, 12, 1, "Bientot en rupture de stock", 46, 27, 552, 0, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Gauffre", "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX" },
+                    { 3, 12, 3, "Marque NongShim", 577, 656, 1096, 0, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" },
+                    { 4, 14, 1, "Plante piranha de Mario", 375, 40, 454, 0, 5, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Chausson Piranha", "/Video/Video1.mp4" },
+                    { 5, 13, 2, "Savon ayant des effets demelant pour les chiens a poil long", 358, 155, 472, 0, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Savon pour chien", "/Video/Video2.mp4" }
+                });
+
+            migrationBuilder.InsertData(
                 table: "Comments",
                 columns: new[] { "Id_Comment", "Contents", "Publication_Date", "UserId_User", "VideoId_Video" },
                 values: new object[,]
@@ -531,16 +552,6 @@ namespace DasherAPI.Migrations
                     { 1, 2, 1 },
                     { 2, 3, 2 },
                     { 3, 3, 3 }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Orders",
-                columns: new[] { "Id_Order", "AddressId_Address", "CartsId_Cart", "Date", "Payment_Method", "Status_order", "Total", "UserId_User" },
-                values: new object[,]
-                {
-                    { 1, 1, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "En cours", 75.43m, 1 },
-                    { 2, 2, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "En livraison", 74.62m, 2 },
-                    { 3, 3, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "CB", "Terminé", 259.9m, 3 }
                 });
 
             migrationBuilder.InsertData(
@@ -659,6 +670,11 @@ namespace DasherAPI.Migrations
                 column: "CompanyId_User");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Videos_ProductId_Product",
+                table: "Videos",
+                column: "ProductId_Product");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Wallets_UserId_User",
                 table: "Wallets",
                 column: "UserId_User");
@@ -695,9 +711,6 @@ namespace DasherAPI.Migrations
                 name: "Wallets");
 
             migrationBuilder.DropTable(
-                name: "Products");
-
-            migrationBuilder.DropTable(
                 name: "Carts");
 
             migrationBuilder.DropTable(
@@ -705,6 +718,9 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.DropTable(
                 name: "Categories");
+
+            migrationBuilder.DropTable(
+                name: "Products");
 
             migrationBuilder.DropTable(
                 name: "Users");

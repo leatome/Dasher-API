@@ -77,12 +77,26 @@ namespace DasherAPI.Controllers
             }
         }
 
-        [HttpPut]
-        public async Task<IActionResult> UpdateCompany(Company Company)
+        [HttpPut("{id}&{password}")]
+        public async Task<IActionResult> UpdateCompany(int id, string password)
         {
             try
             {
-                await _CompanyRepository.Update(Company);
+                await _CompanyRepository.UpdatePassword(id, password);
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateCompanyWithoutPassword(Company Company)
+        {
+            try
+            {
+                await _CompanyRepository.UpdateWithoutPassword(Company);
                 return Ok();
             }
             catch (Exception e)
