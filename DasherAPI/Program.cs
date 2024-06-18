@@ -29,6 +29,7 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddScoped<IVideoService, VideoRepository>();
+builder.Services.AddScoped<ICartProductRepository, CartProductRepository>();
 builder.Services.AddScoped<IRegistration, RegistrationRepository>();
 builder.Services.AddScoped<IProductService, ProductRepository>();
 builder.Services.AddScoped<ICustomerRepository<Customer>, CustomerRepository>();

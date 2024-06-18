@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DasherAPI.Repositories
 {
-    public class CartProductRepository
+    public class CartProductRepository : ICartProductRepository
     {
         private readonly AppDbContext _context;
 

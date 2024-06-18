@@ -1,4 +1,6 @@
-﻿namespace DasherAPI.Interfaces
+﻿using DasherAPI.Modele;
+
+namespace DasherAPI.Interfaces
 {
     public interface ICartProductRepository
     {
