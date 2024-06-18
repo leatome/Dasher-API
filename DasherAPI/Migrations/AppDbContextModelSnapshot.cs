@@ -584,6 +584,8 @@ namespace DasherAPI.Migrations
                             Id_Product = 1,
                             CompanyId_User = 3,
                             Description = "Garniture matcha",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Gauffre",
                             Price = 5.49m,
                             Sold = 0,
@@ -594,6 +596,8 @@ namespace DasherAPI.Migrations
                             Id_Product = 2,
                             CompanyId_User = 1,
                             Description = "Pomme",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Savon pour chien",
                             Price = 25.99m,
                             Sold = 0,
@@ -604,6 +608,8 @@ namespace DasherAPI.Migrations
                             Id_Product = 3,
                             CompanyId_User = 3,
                             Description = "240g",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Nouilles instantanée",
                             Price = 9.99m,
                             Sold = 0,
@@ -614,8 +620,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 4,
                             CompanyId_User = 1,
                             Description = "Jeu vidéo",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Dead By Daylight",
                             Price = 5.49m,
+                            Sold = 0,
                             Stock_Available = 20
                         },
                         new
@@ -623,8 +632,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 5,
                             CompanyId_User = 2,
                             Description = "Taille 40-43",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Chausson Piranha",
                             Price = 25.99m,
+                            Sold = 0,
                             Stock_Available = 10
                         });
                 });
