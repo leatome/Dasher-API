@@ -129,6 +129,9 @@ namespace DasherAPI.Migrations
                     Description = table.Column<string>(type: "text", nullable: false),
                     Price = table.Column<decimal>(type: "numeric", nullable: false),
                     Stock_Available = table.Column<int>(type: "integer", nullable: false),
+                    Likes = table.Column<int>(type: "integer", nullable: false),
+                    Dislikes = table.Column<int>(type: "integer", nullable: false),
+                    Sold = table.Column<int>(type: "integer", nullable: false),
                     CompanyId_User = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
@@ -477,14 +480,14 @@ namespace DasherAPI.Migrations
 
             migrationBuilder.InsertData(
                 table: "Products",
-                columns: new[] { "Id_Product", "CompanyId_User", "Description", "Name", "Price", "Stock_Available" },
+                columns: new[] { "Id_Product", "CompanyId_User", "Description", "Dislikes", "Likes", "Name", "Price", "Sold", "Stock_Available" },
                 values: new object[,]
                 {
-                    { 1, 3, "Garniture matcha", "Gauffre", 5.49m, 20 },
-                    { 2, 1, "Pomme", "Savon pour chien", 25.99m, 10 },
-                    { 3, 3, "240g", "Nouilles instantanée", 9.99m, 15 },
-                    { 4, 1, "Jeu vidéo", "Dead By Daylight", 5.49m, 20 },
-                    { 5, 2, "Taille 40-43", "Chausson Piranha", 25.99m, 10 }
+                    { 1, 3, "Garniture matcha", 0, 0, "Gauffre", 5.49m, 0, 20 },
+                    { 2, 1, "Pomme", 0, 0, "Savon pour chien", 25.99m, 0, 10 },
+                    { 3, 3, "240g", 0, 0, "Nouilles instantanée", 9.99m, 0, 15 },
+                    { 4, 1, "Jeu vidéo", 0, 0, "Dead By Daylight", 5.49m, 0, 20 },
+                    { 5, 2, "Taille 40-43", 0, 0, "Chausson Piranha", 25.99m, 0, 10 }
                 });
 
             migrationBuilder.InsertData(

@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240617144513_Dasher")]
+    [Migration("20240618100232_Dasher")]
     partial class Dasher
     {
         /// <inheritdoc />
@@ -556,12 +556,21 @@ namespace DasherAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Dislikes")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Likes")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("numeric");
+
+                    b.Property<int>("Sold")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Stock_Available")
                         .HasColumnType("integer");
@@ -578,8 +587,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 1,
                             CompanyId_User = 3,
                             Description = "Garniture matcha",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Gauffre",
                             Price = 5.49m,
+                            Sold = 0,
                             Stock_Available = 20
                         },
                         new
@@ -587,8 +599,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 2,
                             CompanyId_User = 1,
                             Description = "Pomme",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Savon pour chien",
                             Price = 25.99m,
+                            Sold = 0,
                             Stock_Available = 10
                         },
                         new
@@ -596,8 +611,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 3,
                             CompanyId_User = 3,
                             Description = "240g",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Nouilles instantanée",
                             Price = 9.99m,
+                            Sold = 0,
                             Stock_Available = 15
                         },
                         new
@@ -605,8 +623,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 4,
                             CompanyId_User = 1,
                             Description = "Jeu vidéo",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Dead By Daylight",
                             Price = 5.49m,
+                            Sold = 0,
                             Stock_Available = 20
                         },
                         new
@@ -614,8 +635,11 @@ namespace DasherAPI.Migrations
                             Id_Product = 5,
                             CompanyId_User = 2,
                             Description = "Taille 40-43",
+                            Dislikes = 0,
+                            Likes = 0,
                             Name = "Chausson Piranha",
                             Price = 25.99m,
+                            Sold = 0,
                             Stock_Available = 10
                         });
                 });
