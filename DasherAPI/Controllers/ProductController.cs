@@ -25,6 +25,18 @@ namespace DasherAPI.Controllers
             var products = await _ProductService.GetProducts();
             return Ok(products);
         }
+
+        [HttpGet("{videoId}")]
+        public async Task<ActionResult> GetProductByVideoId(int videoId)
+        {
+            var product = await _ProductService.GetProductByVideoIdAsync(videoId);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            return Ok(product);
+        }
+
         [HttpPost("add")]
         public async Task<IActionResult> AddProduct([FromForm] ProductCreateModel model)
         {
@@ -76,9 +88,7 @@ namespace DasherAPI.Controllers
             {
                 return BadRequest(e.Message);
             }
-
         }
-
     }
 }
 

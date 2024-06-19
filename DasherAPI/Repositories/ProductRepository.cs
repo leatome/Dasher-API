@@ -40,5 +40,20 @@ namespace DasherAPI.Repositories
                 .OrderBy(v => v.Name)
                 .ToListAsync();
         }
+
+        public async Task<Product> GetProductByVideoIdAsync(int videoId)
+        {
+            // pour trouver l'id du produit dans la table Video
+            var video = await _context.Videos.FirstOrDefaultAsync(v => v.Id_Video == videoId);
+            if (video == null)
+            {
+                return null;
+            }
+
+            // utilise l'id du produit trouvé pour rechercher le produit dans la table Product
+            var product = await _context.Products.FirstOrDefaultAsync(p => p.Id_Product == video.ProductId_Product);
+            return product;
+        }
+
     }
 }

@@ -6,5 +6,6 @@ namespace DasherAPI.Interfaces
     {
         Task AddProduct(Product Product);
         Task<List<Product>> GetProducts();
+        Task<Product> GetProductByVideoIdAsync(int videoId);
     }
 }
