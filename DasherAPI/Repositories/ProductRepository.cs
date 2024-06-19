@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using DasherAPI.Data;
 using DasherAPI.Interfaces;
+using DasherAPI.Controllers;
 
 namespace DasherAPI.Repositories
 {
@@ -34,6 +35,7 @@ namespace DasherAPI.Repositories
                 _logger.LogError(e, "An error occurred while adding the product.");
             }
         }
+
         public async Task<List<Product>> GetProducts()
         {
             return await _context.Products
