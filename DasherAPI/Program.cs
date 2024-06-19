@@ -28,6 +28,7 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddScoped<IVideoService, VideoRepository>();
+builder.Services.AddScoped<ICartProductRepository, CartProductRepository>();
 builder.Services.AddScoped<IComment, CommentRepository>();
 builder.Services.AddScoped<IRegistration, RegistrationRepository>();
 builder.Services.AddScoped<IProductService, ProductRepository>();
@@ -37,6 +38,8 @@ builder.Services.AddScoped<CompanyService>();
 builder.Services.AddScoped<CustomerService>();
 builder.Services.AddScoped<IConnexionRepository<User>, ConnexionRepository>();
 builder.Services.AddScoped<IProdRepository, ProdRepository>();
+builder.Services.AddScoped<CartProductRepository>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
