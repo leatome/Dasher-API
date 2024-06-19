@@ -1,4 +1,5 @@
 ﻿using DasherAPI.Modele;
+using Microsoft.AspNetCore.Mvc;
 
 namespace DasherAPI.Interfaces
 {
@@ -6,5 +7,7 @@ namespace DasherAPI.Interfaces
     {
         Task AddProduct(Product Product);
         Task<List<Product>> GetProducts();
+        Task<Product> GetProductByVideoIdAsync(int videoId);
+
     }
 }

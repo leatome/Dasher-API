@@ -15,7 +15,7 @@ namespace DasherAPI.Modele
         public int Likes { get; set; }
         public int Dislikes { get; set; }
         public int Sold { get; set; }
-
+        public List<Video> Videos { get; set; } // Assuming a product can have multiple videos
         // Propriété de clé étrangère
         //plusieurs produits peuvent etre associé à une seule entreprise => relation Many-To-One
         [ForeignKey("CompanyId_User")]
