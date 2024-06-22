@@ -113,7 +113,7 @@ namespace DasherAPI.Repositories
                 company.Number = entity.Number;
                 company.Email = entity.Email;
                 company.Birthday = entity.Birthday;
-                company.Photo = entity.Photo;
+                company.Photo = Path.GetFileName(entity.Photo);
                 company.Description = entity.Description;
                 company.Kbis = entity.Kbis;
 

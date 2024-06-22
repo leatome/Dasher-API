@@ -20,9 +20,9 @@ namespace DasherAPI.Services
                 Number = companyDTO.Number,
                 Email = companyDTO.Email,
                 Birthday = companyDTO.Birthday,
-                Photo = companyDTO.Photo,
+                Photo = Path.GetFileName(companyDTO.Photo),
                 Description = companyDTO.Description,
-                Kbis = companyDTO.Kbis
+                Kbis = Path.GetFileName(companyDTO.Kbis)
             };
         }
     }

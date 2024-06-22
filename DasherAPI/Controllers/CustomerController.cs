@@ -92,11 +92,12 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateCustomerWithoutPassword(Customer Customer)
+        public async Task<IActionResult> UpdateCustomerWithoutPassword(Customer customer)
         {
             try
             {
-                await _CustomerRepository.UpdateWithoutPassword(Customer);
+                //var Customer = await _CustomerService.CustomerMappingService(CustomerDTO);
+                await _CustomerRepository.UpdateWithoutPassword(customer);
                 return Ok();
             }
             catch (Exception e)
