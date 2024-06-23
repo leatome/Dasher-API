@@ -1,4 +1,5 @@
 ﻿using DasherAPI.DTO;
+using DasherAPI.Interfaces;
 using DasherAPI.Modele;
 
 namespace DasherAPI.Services
@@ -12,10 +13,20 @@ namespace DasherAPI.Services
             string salt = BCrypt.Net.BCrypt.GenerateSalt(15);
             password = BCrypt.Net.BCrypt.HashPassword(password, salt);
 
-            var DirectoryPath = Path.Combine("/Images");
+            //Directory.GetCurrentDirectory() retourne le chemin du dossier de l'application -> C:\...\DasherAPI\DasherAPI
+            //ajout Images au chemin -> C:\...\DasherAPI\DasherAPI\Images
+            var DirectoryPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
 
+            //si le dossier existe ou non, s'il n'existe pas, on le crée
+            if (!Directory.Exists(DirectoryPath))
+            {
+                Directory.CreateDirectory(DirectoryPath);
+            }
+
+            //ajoute le nom du fichier -> C:\...\DasherAPI\DasherAPI\Images\fileName
             string filePath = Path.Combine(DirectoryPath, customerDTO.Photo.FileName);
 
+            //crée un fichier à l'emplacement filePath et copie le contenu du fichier photo
             var stream = new FileStream(filePath, FileMode.Create);
             customerDTO.Photo.CopyTo(stream);
 
