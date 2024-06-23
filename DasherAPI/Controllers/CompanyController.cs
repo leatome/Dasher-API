@@ -62,7 +62,7 @@ namespace DasherAPI.Controllers
             }
         }
 
-        [HttpPost]
+        [HttpPost("{Name}&{Password}&{Number}&{Email}&{Birthday}&{Description}")]
         public async Task<IActionResult> createCompany(CompanyDTO companyDTO)
         {
             try
