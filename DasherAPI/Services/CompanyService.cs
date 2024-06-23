@@ -13,6 +13,31 @@ namespace DasherAPI.Services
             string salt = BCrypt.Net.BCrypt.GenerateSalt(15);
             password = BCrypt.Net.BCrypt.HashPassword(password, salt);
 
+            var DirectoryPhotoPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+
+            if (!Directory.Exists(DirectoryPhotoPath))
+            {
+                Directory.CreateDirectory(DirectoryPhotoPath);
+            }
+
+            string photoPath = Path.Combine(DirectoryPhotoPath, companyDTO.Photo.FileName);
+
+            var streamPhoto = new FileStream(photoPath, FileMode.Create);
+            companyDTO.Photo.CopyTo(streamPhoto);
+
+
+            var DirectoryKbisPath = Path.Combine(Directory.GetCurrentDirectory(), "Kbis");
+
+            if (!Directory.Exists(DirectoryKbisPath))
+            {
+                Directory.CreateDirectory(DirectoryKbisPath);
+            }
+
+            string KbisPath = Path.Combine(DirectoryPhotoPath, companyDTO.Kbis.FileName);
+
+            var streamKbis = new FileStream(KbisPath, FileMode.Create);
+            companyDTO.Photo.CopyTo(streamKbis);
+
             return new Company
             {
                 Name = companyDTO.Name,
@@ -20,9 +45,9 @@ namespace DasherAPI.Services
                 Number = companyDTO.Number,
                 Email = companyDTO.Email,
                 Birthday = companyDTO.Birthday,
-                Photo = Path.GetFileName(companyDTO.Photo),
+                Photo = photoPath,
                 Description = companyDTO.Description,
-                Kbis = Path.GetFileName(companyDTO.Kbis)
+                Kbis = KbisPath
             };
         }
     }
