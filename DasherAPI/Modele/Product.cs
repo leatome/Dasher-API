@@ -12,6 +12,9 @@ namespace DasherAPI.Modele
         public string Description { get; set; }
         public decimal Price { get; set; }
         public int Stock_Available { get; set; }
+        public int Likes { get; set; }
+        public int Dislikes { get; set; }
+        public int Sold { get; set; }
         // Propriété de clé étrangère
         //plusieurs produits peuvent etre associé à une seule entreprise => relation Many-To-One
         [ForeignKey("CompanyId_User")]
