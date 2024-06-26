@@ -2,6 +2,7 @@
 {
     public class CustomerUpdateDTO
     {
+        public int Id { get; set; }
         public string Name { get; set; }
         public string Pseudo { get; set; }
         public string Number { get; set; }

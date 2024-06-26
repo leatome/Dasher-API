@@ -53,9 +53,9 @@ namespace DasherAPI.Services
             };
         }
 
-        public Customer UpdateMappingService(CustomerUpdateDTO customerDTO, int id)
+        public Customer UpdateMappingService(CustomerUpdateDTO customerDTO)
         {
-            var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == id);
+            var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == customerDTO.Id);
 
             string filePath = customerDTO.Photo.FileName;
             string PathDB = Path.Combine("Images", filePath);
@@ -77,7 +77,7 @@ namespace DasherAPI.Services
 
             return new Customer
             {
-                Id_User = id,
+                Id_User = customerDTO.Id,
                 Name = customerDTO.Name,
                 Pseudo = customerDTO.Pseudo,
                 Number = customerDTO.Number,

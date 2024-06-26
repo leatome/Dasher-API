@@ -91,12 +91,12 @@ namespace DasherAPI.Controllers
             }
         }
 
-        [HttpPut("/UpdateCompany/{Id}&{Name}&{Number}&{Email}&{Birthday}&{Description}")]
-        public async Task<IActionResult> UpdateCompanyWithoutPassword(int Id, CompanyUpdateDTO companyDTO)
+        [HttpPut("/UpdateCompany/")]
+        public async Task<IActionResult> UpdateCompanyWithoutPassword([FromForm] CompanyUpdateDTO companyDTO)
         {
             try
             {
-                var Company = _CompanyService.UpdateMappingService(Id, companyDTO);
+                var Company = _CompanyService.UpdateMappingService(companyDTO);
                 await _CompanyRepository.UpdateWithoutPassword(Company);
                 return Ok();
             }
