@@ -22,6 +22,8 @@ namespace DasherAPI.Services
             string salt = BCrypt.Net.BCrypt.GenerateSalt(15);
             password = BCrypt.Net.BCrypt.HashPassword(password, salt);
 
+            string pathDBphoto = Path.Combine("Images", customerDTO.Photo.FileName);
+
             //Directory.GetCurrentDirectory() retourne le chemin du dossier de l'application -> C:\...\DasherAPI\DasherAPI
             //ajout Images au chemin -> C:\...\DasherAPI\DasherAPI\Images
             var DirectoryPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
@@ -47,7 +49,7 @@ namespace DasherAPI.Services
                 Number = customerDTO.Number,
                 Email = customerDTO.Email,
                 Birthday = customerDTO.Birthday,
-                Photo = filePath
+                Photo = pathDBphoto
             };
         }
 
@@ -56,6 +58,7 @@ namespace DasherAPI.Services
             var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == id);
 
             string filePath = customerDTO.Photo.FileName;
+            string PathDB = Path.Combine("Images", filePath);
 
             if (customerDTO.Photo != null)
             {
@@ -80,7 +83,7 @@ namespace DasherAPI.Services
                 Number = customerDTO.Number,
                 Email = customerDTO.Email,
                 Birthday = customerDTO.Birthday,
-                Photo = filePath
+                Photo = PathDB
             };
         }
     }

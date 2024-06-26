@@ -22,6 +22,9 @@ namespace DasherAPI.Services
             string salt = BCrypt.Net.BCrypt.GenerateSalt(15);
             password = BCrypt.Net.BCrypt.HashPassword(password, salt);
 
+            string pathDBphoto = Path.Combine("Images", companyDTO.Photo.FileName);
+            string pathDBKbis = Path.Combine("Kbis", companyDTO.Kbis.FileName);
+
             //Dossier imgages
             var DirectoryPhotoPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
 
@@ -56,9 +59,9 @@ namespace DasherAPI.Services
                 Number = companyDTO.Number,
                 Email = companyDTO.Email,
                 Birthday = companyDTO.Birthday,
-                Photo = photoPath,
+                Photo = pathDBphoto,
                 Description = companyDTO.Description,
-                Kbis = KbisPath
+                Kbis = pathDBKbis
             };
         }
 
@@ -67,6 +70,7 @@ namespace DasherAPI.Services
             var company = _dbContext.Companies.FirstOrDefault(s => s.Id_User == id);
 
             string photoPath = companyDTO.Photo.FileName;
+            string PathDB = Path.Combine("Images", photoPath);
 
             //Dossier imgages
             if (companyDTO.Photo != null)
@@ -91,7 +95,7 @@ namespace DasherAPI.Services
                 Number = companyDTO.Number,
                 Email = companyDTO.Email,
                 Birthday = companyDTO.Birthday,
-                Photo = photoPath,
+                Photo = PathDB,
                 Description = companyDTO.Description,
             };
         }
