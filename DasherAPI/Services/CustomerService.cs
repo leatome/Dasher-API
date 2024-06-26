@@ -51,7 +51,7 @@ namespace DasherAPI.Services
             };
         }
 
-        public Customer UpdateMappingService(CustomerDTO customerDTO, int id)
+        public Customer UpdateMappingService(CustomerUpdateDTO customerDTO, int id)
         {
             var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == id);
 

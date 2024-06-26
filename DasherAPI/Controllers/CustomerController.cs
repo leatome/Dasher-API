@@ -92,7 +92,7 @@ namespace DasherAPI.Controllers
         }
 
         [HttpPut("/UpdateCustomer/{Id}&{Name}&{Pseudo}&{Number}&{Email}&{Birthday}")]
-        public async Task<IActionResult> UpdateCustomerWithoutPassword(int Id, CustomerDTO customerDTO)
+        public async Task<IActionResult> UpdateCustomerWithoutPassword(int Id, CustomerUpdateDTO customerDTO)
         {
             try
             {
