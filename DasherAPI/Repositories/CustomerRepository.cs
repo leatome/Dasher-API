@@ -94,8 +94,7 @@ namespace DasherAPI.Repositories
         public async Task UpdateWithoutPassword(Customer entity)
         {
             var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == entity.Id_User);
-
-            //si l'entité n'existe pas dans la base de données
+            
             if (customer != null)
             {
                 customer.Name = entity.Name;

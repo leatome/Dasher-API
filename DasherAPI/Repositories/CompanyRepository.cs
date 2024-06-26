@@ -45,19 +45,6 @@ namespace DasherAPI.Repositories
             }
         }
 
-        /*public async Task Delete(Company company)
-        {
-            if (company != null)
-            {
-                _dbContext.Companies.Remove(company);
-                await _dbContext.SaveChangesAsync();
-            }
-            else
-            {
-                Console.WriteLine("Company not found");
-            }
-        }*/
-
         public async Task Delete(int id)
         {
             //cherche l'entité dans la base de données
@@ -115,7 +102,6 @@ namespace DasherAPI.Repositories
                 company.Birthday = entity.Birthday;
                 company.Photo = entity.Photo;
                 company.Description = entity.Description;
-                company.Kbis = entity.Kbis;
 
                 await _dbContext.SaveChangesAsync();
             }

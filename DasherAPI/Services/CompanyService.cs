@@ -1,10 +1,19 @@
-﻿using DasherAPI.DTO;
+﻿using DasherAPI.Data;
+using DasherAPI.DTO;
 using DasherAPI.Modele;
+using Microsoft.EntityFrameworkCore;
 
 namespace DasherAPI.Services
 {
     public class CompanyService
     {
+        private readonly AppDbContext _dbContext;
+
+        public CompanyService(AppDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
+
 
         public Company CompanyMappingService(CompanyDTO companyDTO)
         {
@@ -13,6 +22,36 @@ namespace DasherAPI.Services
             string salt = BCrypt.Net.BCrypt.GenerateSalt(15);
             password = BCrypt.Net.BCrypt.HashPassword(password, salt);
 
+            string pathDBphoto = Path.Combine("Images", companyDTO.Photo.FileName);
+            string pathDBKbis = Path.Combine("Kbis", companyDTO.Kbis.FileName);
+
+            //Dossier imgages
+            var DirectoryPhotoPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+
+            if (!Directory.Exists(DirectoryPhotoPath))
+            {
+                Directory.CreateDirectory(DirectoryPhotoPath);
+            }
+
+            string photoPath = Path.Combine(DirectoryPhotoPath, companyDTO.Photo.FileName);
+
+            var streamPhoto = new FileStream(photoPath, FileMode.Create);
+            companyDTO.Photo.CopyTo(streamPhoto);
+
+
+            //Dossier Kbis
+            var DirectoryKbisPath = Path.Combine(Directory.GetCurrentDirectory(), "Kbis");
+
+            if (!Directory.Exists(DirectoryKbisPath))
+            {
+                Directory.CreateDirectory(DirectoryKbisPath);
+            }
+
+            string KbisPath = Path.Combine(DirectoryKbisPath, companyDTO.Kbis.FileName);
+
+            var streamKbis = new FileStream(KbisPath, FileMode.Create);
+            companyDTO.Kbis.CopyTo(streamKbis);
+
             return new Company
             {
                 Name = companyDTO.Name,
@@ -20,9 +59,44 @@ namespace DasherAPI.Services
                 Number = companyDTO.Number,
                 Email = companyDTO.Email,
                 Birthday = companyDTO.Birthday,
-                Photo = companyDTO.Photo,
+                Photo = pathDBphoto,
                 Description = companyDTO.Description,
-                Kbis = companyDTO.Kbis
+                Kbis = pathDBKbis
+            };
+        }
+
+        public Company UpdateMappingService(CompanyUpdateDTO companyDTO)
+        {
+            var company = _dbContext.Companies.FirstOrDefault(s => s.Id_User == companyDTO.Id);
+
+            string photoPath = companyDTO.Photo.FileName;
+            string PathDB = Path.Combine("Images", photoPath);
+
+            //Dossier imgages
+            if (companyDTO.Photo != null)
+            {
+                var DirectoryPhotoPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+
+                if (!Directory.Exists(DirectoryPhotoPath))
+                {
+                    Directory.CreateDirectory(DirectoryPhotoPath);
+                }
+
+                photoPath = Path.Combine(DirectoryPhotoPath, photoPath);
+
+                var streamPhoto = new FileStream(photoPath, FileMode.Create);
+                companyDTO.Photo.CopyTo(streamPhoto);
+            }
+
+            return new Company
+            {
+                Id_User = companyDTO.Id,
+                Name = companyDTO.Name,
+                Number = companyDTO.Number,
+                Email = companyDTO.Email,
+                Birthday = companyDTO.Birthday,
+                Photo = PathDB,
+                Description = companyDTO.Description,
             };
         }
     }
