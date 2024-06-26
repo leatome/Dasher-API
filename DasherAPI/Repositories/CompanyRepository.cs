@@ -100,9 +100,8 @@ namespace DasherAPI.Repositories
                 company.Number = entity.Number;
                 company.Email = entity.Email;
                 company.Birthday = entity.Birthday;
-                company.Photo = Path.GetFileName(entity.Photo);
+                company.Photo = entity.Photo;
                 company.Description = entity.Description;
-                company.Kbis = entity.Kbis;
 
                 await _dbContext.SaveChangesAsync();
             }

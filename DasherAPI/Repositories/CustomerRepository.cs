@@ -94,13 +94,6 @@ namespace DasherAPI.Repositories
         public async Task UpdateWithoutPassword(Customer entity)
         {
             var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == entity.Id_User);
-            /*string FolderPath = @"\Images\";
-            string photoPath = Path.Combine(FolderPath, photo);
-
-            var stream = new FileStream(photoPath, FileMode.Create);
-            File.Copy(photo, photoPath, true);
-            */
-
             
             if (customer != null)
             {

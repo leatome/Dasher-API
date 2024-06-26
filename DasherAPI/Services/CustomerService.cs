@@ -1,11 +1,20 @@
-﻿using DasherAPI.DTO;
+﻿using DasherAPI.Data;
+using DasherAPI.DTO;
 using DasherAPI.Interfaces;
 using DasherAPI.Modele;
+using Microsoft.EntityFrameworkCore;
 
 namespace DasherAPI.Services
 {
     public class CustomerService
     {
+        private readonly AppDbContext _dbContext;
+
+        public CustomerService(AppDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
+
         public Customer CustomerMappingService(CustomerDTO customerDTO)
         {
             string password = customerDTO.Password;
@@ -35,6 +44,39 @@ namespace DasherAPI.Services
                 Name = customerDTO.Name,
                 Pseudo = customerDTO.Pseudo,
                 Password = password,
+                Number = customerDTO.Number,
+                Email = customerDTO.Email,
+                Birthday = customerDTO.Birthday,
+                Photo = filePath
+            };
+        }
+
+        public Customer UpdateMappingService(CustomerDTO customerDTO, int id)
+        {
+            var customer = _dbContext.Customers.FirstOrDefault(s => s.Id_User == id);
+
+            string filePath = customerDTO.Photo.FileName;
+
+            if (customerDTO.Photo != null)
+            {
+                var DirectoryPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+
+                if (!Directory.Exists(DirectoryPath))
+                {
+                    Directory.CreateDirectory(DirectoryPath);
+                }
+
+                filePath = Path.Combine(DirectoryPath, filePath);
+
+                var stream = new FileStream(filePath, FileMode.Create);
+                customerDTO.Photo.CopyTo(stream);
+            }
+
+            return new Customer
+            {
+                Id_User = id,
+                Name = customerDTO.Name,
+                Pseudo = customerDTO.Pseudo,
                 Number = customerDTO.Number,
                 Email = customerDTO.Email,
                 Birthday = customerDTO.Birthday,
