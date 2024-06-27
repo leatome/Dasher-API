@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240627203411_Dasher")]
+    [Migration("20240627225538_Dasher")]
     partial class Dasher
     {
         /// <inheritdoc />
@@ -1042,7 +1042,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 11,
                             Number_Of_Views = 245,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 4,
+                            ProductId_Product = 1,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Valise",
                             Url = "/Video/valise.mp4"
@@ -1057,7 +1057,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 1,
+                            ProductId_Product = 2,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Albarimis",
                             Url = "/Video/voitureAlbarimi.mp4"
@@ -1102,7 +1102,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 155,
                             Number_Of_Views = 472,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 2,
+                            ProductId_Product = 4,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Savon pour chien",
                             Url = "/Video/Video2.mp4"
@@ -1117,7 +1117,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 11,
                             Number_Of_Views = 245,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 4,
+                            ProductId_Product = 6,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Unboxing nouvelle collection Hermes",
                             Url = "/Video/valise.mp4"
@@ -1132,7 +1132,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 1,
+                            ProductId_Product = 7,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Nouvelle parfum Dior",
                             Url = "/Video/valise.mp4"
@@ -1147,7 +1147,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 656,
                             Number_Of_Views = 1096,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 3,
+                            ProductId_Product = 8,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Enceinte bluetooth",
                             Url = "/Video/Enceinte.mp4"
@@ -1162,7 +1162,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 40,
                             Number_Of_Views = 454,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 5,
+                            ProductId_Product = 9,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Lampe pour enfant",
                             Url = "/Video/Lampe.mp4"
@@ -1177,7 +1177,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 155,
                             Number_Of_Views = 472,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 2,
+                            ProductId_Product = 10,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Lampe koala",
                             Url = "/Video/LampeKoala.mp4"
@@ -1192,7 +1192,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 11,
                             Number_Of_Views = 245,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 4,
+                            ProductId_Product = 11,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Lampe solaire ",
                             Url = "/Video/LampeSolaire.mp4"
@@ -1207,7 +1207,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 1,
+                            ProductId_Product = 12,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Stylo anti-stress",
                             Url = "/Video/StyloAntistress.mp4"
@@ -1222,7 +1222,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 656,
                             Number_Of_Views = 1096,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 3,
+                            ProductId_Product = 13,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Ventilateur portable",
                             Url = "/Video/Ventilo6mode.mp4"
@@ -1237,7 +1237,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 40,
                             Number_Of_Views = 454,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 5,
+                            ProductId_Product = 14,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Ventilateur de cou",
                             Url = "/Video/VentiloCou.mp4"
@@ -1252,7 +1252,7 @@ namespace DasherAPI.Migrations
                             Number_Of_Registration = 155,
                             Number_Of_Views = 472,
                             Number_of_Dislikes = 0,
-                            ProductId_Product = 2,
+                            ProductId_Product = 15,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Mini ventilateur portable",
                             Url = "/Video/VentiloExplication.mp4"
