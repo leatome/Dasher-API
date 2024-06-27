@@ -74,6 +74,22 @@ namespace DasherAPI.Migrations
                             Country = "France",
                             Postal_Code = "94200",
                             Street = "74 bis Av. Maurice Thorez"
+                        },
+                        new
+                        {
+                            Id_Address = 4,
+                            City = "x",
+                            Country = "France",
+                            Postal_Code = "75001",
+                            Street = "x"
+                        },
+                        new
+                        {
+                            Id_Address = 5,
+                            City = "xx",
+                            Country = "France",
+                            Postal_Code = "94200",
+                            Street = "xx"
                         });
                 });
 
@@ -293,6 +309,30 @@ namespace DasherAPI.Migrations
                             Id_Category = 14,
                             Description = "Basket, Talon, chaussons...",
                             Name = "Chaussure"
+                        },
+                        new
+                        {
+                            Id_Category = 15,
+                            Description = "Homme, femme, enfant,...",
+                            Name = "Sac"
+                        },
+                        new
+                        {
+                            Id_Category = 16,
+                            Description = "Valise...",
+                            Name = "Autre"
+                        },
+                        new
+                        {
+                            Id_Category = 17,
+                            Description = "Couleur, taille, forme...",
+                            Name = "Voiture"
+                        },
+                        new
+                        {
+                            Id_Category = 18,
+                            Description = "Grande marque...",
+                            Name = "Parfum"
                         });
                 });
 
@@ -349,6 +389,54 @@ namespace DasherAPI.Migrations
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             UserId_User = 2,
                             VideoId_Video = 2
+                        },
+                        new
+                        {
+                            Id_Comment = 4,
+                            Contents = "Je suis fan de cette marque",
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 3,
+                            VideoId_Video = 3
+                        },
+                        new
+                        {
+                            Id_Comment = 5,
+                            Contents = "Bonne idée de cadeau",
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 3,
+                            VideoId_Video = 4
+                        },
+                        new
+                        {
+                            Id_Comment = 6,
+                            Contents = "Incroyable !!",
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 1,
+                            VideoId_Video = 5
+                        },
+                        new
+                        {
+                            Id_Comment = 7,
+                            Contents = "J'en veux aussi !'",
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 4,
+                            VideoId_Video = 6
+                        },
+                        new
+                        {
+                            Id_Comment = 8,
+                            Contents = "Dasher est vraiment la meilleur application !",
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 1,
+                            VideoId_Video = 7
+                        },
+                        new
+                        {
+                            Id_Comment = 9,
+                            Contents = "Je suis d'accord !",
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            UserId_User = 2,
+                            VideoId_Video = 7
                         });
                 });
 
@@ -582,59 +670,179 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Product = 1,
-                            CompanyId_User = 3,
-                            Description = "Garniture matcha",
+                            CompanyId_User = 1,
+                            Description = "De toute taille",
                             Dislikes = 0,
                             Likes = 0,
-                            Name = "Gauffre",
-                            Price = 5.49m,
+                            Name = "Valise",
+                            Price = 50m,
                             Sold = 0,
-                            Stock_Available = 20
+                            Stock_Available = 250
                         },
                         new
                         {
                             Id_Product = 2,
-                            CompanyId_User = 1,
-                            Description = "Pomme",
+                            CompanyId_User = 4,
+                            Description = "Voiture couleur bleue",
                             Dislikes = 0,
                             Likes = 0,
-                            Name = "Savon pour chien",
-                            Price = 25.99m,
+                            Name = "Albarimis",
+                            Price = 74599m,
                             Sold = 0,
                             Stock_Available = 10
                         },
                         new
                         {
                             Id_Product = 3,
-                            CompanyId_User = 3,
-                            Description = "240g",
+                            CompanyId_User = 2,
+                            Description = "Nouvelle collection",
                             Dislikes = 0,
                             Likes = 0,
-                            Name = "Nouilles instantanée",
-                            Price = 9.99m,
-                            Sold = 0,
-                            Stock_Available = 15
-                        },
-                        new
-                        {
-                            Id_Product = 4,
-                            CompanyId_User = 1,
-                            Description = "Jeu vidéo",
-                            Dislikes = 0,
-                            Likes = 0,
-                            Name = "Dead By Daylight",
-                            Price = 5.49m,
+                            Name = "Sac Dior",
+                            Price = 349m,
                             Sold = 0,
                             Stock_Available = 20
                         },
                         new
                         {
+                            Id_Product = 4,
+                            CompanyId_User = 5,
+                            Description = "Du magasin truffaut",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Savon pour chien",
+                            Price = 9.99m,
+                            Sold = 0,
+                            Stock_Available = 50
+                        },
+                        new
+                        {
                             Id_Product = 5,
-                            CompanyId_User = 2,
+                            CompanyId_User = 1,
                             Description = "Taille 40-43",
                             Dislikes = 0,
                             Likes = 0,
                             Name = "Chausson Piranha",
+                            Price = 25.99m,
+                            Sold = 0,
+                            Stock_Available = 100
+                        },
+                        new
+                        {
+                            Id_Product = 6,
+                            CompanyId_User = 3,
+                            Description = "Existe en couleur noir, rose et bleu",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "HK7",
+                            Price = 299m,
+                            Sold = 0,
+                            Stock_Available = 30
+                        },
+                        new
+                        {
+                            Id_Product = 7,
+                            CompanyId_User = 2,
+                            Description = "Elégant et mature",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Parfum Dior",
+                            Price = 249m,
+                            Sold = 0,
+                            Stock_Available = 30
+                        },
+                        new
+                        {
+                            Id_Product = 8,
+                            CompanyId_User = 1,
+                            Description = "Serie DC06",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Enceinte bluetooth",
+                            Price = 25.99m,
+                            Sold = 0,
+                            Stock_Available = 40
+                        },
+                        new
+                        {
+                            Id_Product = 9,
+                            CompanyId_User = 1,
+                            Description = "4 pièces",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Lampe animaux",
+                            Price = 10m,
+                            Sold = 0,
+                            Stock_Available = 20
+                        },
+                        new
+                        {
+                            Id_Product = 10,
+                            CompanyId_User = 1,
+                            Description = "Taille de 13cm",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Lampe koala",
+                            Price = 15.99m,
+                            Sold = 0,
+                            Stock_Available = 15
+                        },
+                        new
+                        {
+                            Id_Product = 11,
+                            CompanyId_User = 1,
+                            Description = "Peut s'allumer de deux manières",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Lampe solaire",
+                            Price = 25.99m,
+                            Sold = 0,
+                            Stock_Available = 45
+                        },
+                        new
+                        {
+                            Id_Product = 12,
+                            CompanyId_User = 1,
+                            Description = "4 pièces",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Stylo anti-stress",
+                            Price = 5.99m,
+                            Sold = 0,
+                            Stock_Available = 120
+                        },
+                        new
+                        {
+                            Id_Product = 13,
+                            CompanyId_User = 1,
+                            Description = "Taille 15cm",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Ventilateur portable",
+                            Price = 16m,
+                            Sold = 0,
+                            Stock_Available = 200
+                        },
+                        new
+                        {
+                            Id_Product = 14,
+                            CompanyId_User = 1,
+                            Description = "Ressemble a un casque",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Ventilateur de cou",
+                            Price = 22m,
+                            Sold = 0,
+                            Stock_Available = 150
+                        },
+                        new
+                        {
+                            Id_Product = 15,
+                            CompanyId_User = 1,
+                            Description = "5x5cm en étant plié",
+                            Dislikes = 0,
+                            Likes = 0,
+                            Name = "Mini ventilateur portable",
                             Price = 25.99m,
                             Sold = 0,
                             Stock_Available = 10
@@ -824,47 +1032,47 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Video = 1,
-                            CategoryId_Category = 11,
-                            CompanyId_User = 2,
-                            Description = "Bon jeu",
+                            CategoryId_Category = 16,
+                            CompanyId_User = 1,
+                            Description = "Valise de toutes tailles et couleurs. Lien de mon insta en commentaire",
                             Number_Of_Likes = 25,
                             Number_Of_Registration = 11,
                             Number_Of_Views = 245,
                             Number_of_Dislikes = 0,
                             ProductId_Product = 4,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Title = "DBD",
-                            Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5"
+                            Title = "Valise",
+                            Url = "/Video/valise.mp4"
                         },
                         new
                         {
                             Id_Video = 2,
-                            CategoryId_Category = 12,
-                            CompanyId_User = 1,
-                            Description = "Bientot en rupture de stock",
+                            CategoryId_Category = 17,
+                            CompanyId_User = 4,
+                            Description = "Nouvelle collection de voiture Albarimis",
                             Number_Of_Likes = 46,
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
                             Number_of_Dislikes = 0,
                             ProductId_Product = 1,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Title = "Gauffre",
-                            Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX"
+                            Title = "Albarimis",
+                            Url = "/Video/voitureAlbarimi.mp4"
                         },
                         new
                         {
                             Id_Video = 3,
-                            CategoryId_Category = 12,
-                            CompanyId_User = 3,
-                            Description = "Marque NongShim",
+                            CategoryId_Category = 15,
+                            CompanyId_User = 2,
+                            Description = "Avec ce tuto, plus aucun contrefacon Dior ne vous echappera !",
                             Number_Of_Likes = 577,
                             Number_Of_Registration = 656,
                             Number_Of_Views = 1096,
                             Number_of_Dislikes = 0,
                             ProductId_Product = 3,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Title = "Nouilles instantanée",
-                            Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY"
+                            Title = "Sac Dior authentique",
+                            Url = "/Video/sacDior.mp4"
                         },
                         new
                         {
@@ -885,7 +1093,7 @@ namespace DasherAPI.Migrations
                         {
                             Id_Video = 5,
                             CategoryId_Category = 13,
-                            CompanyId_User = 2,
+                            CompanyId_User = 5,
                             Description = "Savon ayant des effets demelant pour les chiens a poil long",
                             Number_Of_Likes = 358,
                             Number_Of_Registration = 155,
@@ -895,6 +1103,156 @@ namespace DasherAPI.Migrations
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Title = "Savon pour chien",
                             Url = "/Video/Video2.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 6,
+                            CategoryId_Category = 14,
+                            CompanyId_User = 3,
+                            Description = "Taille allant de 37 à 45",
+                            Number_Of_Likes = 25,
+                            Number_Of_Registration = 11,
+                            Number_Of_Views = 245,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 4,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Unboxing nouvelle collection Hermes",
+                            Url = "/Video/valise.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 7,
+                            CategoryId_Category = 18,
+                            CompanyId_User = 2,
+                            Description = "Parfum a l'extrait de rose",
+                            Number_Of_Likes = 46,
+                            Number_Of_Registration = 27,
+                            Number_Of_Views = 552,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 1,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Nouvelle parfum Dior",
+                            Url = "/Video/valise.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 8,
+                            CategoryId_Category = 1,
+                            CompanyId_User = 1,
+                            Description = "Marque Denmen",
+                            Number_Of_Likes = 577,
+                            Number_Of_Registration = 656,
+                            Number_Of_Views = 1096,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 3,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Enceinte bluetooth",
+                            Url = "/Video/Enceinte.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 9,
+                            CategoryId_Category = 5,
+                            CompanyId_User = 1,
+                            Description = "Petite lampe decorative pour enfant",
+                            Number_Of_Likes = 375,
+                            Number_Of_Registration = 40,
+                            Number_Of_Views = 454,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 5,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Lampe pour enfant",
+                            Url = "/Video/Lampe.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 10,
+                            CategoryId_Category = 5,
+                            CompanyId_User = 1,
+                            Description = "Lampe en silicone avec télécommande",
+                            Number_Of_Likes = 358,
+                            Number_Of_Registration = 155,
+                            Number_Of_Views = 472,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 2,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Lampe koala",
+                            Url = "/Video/LampeKoala.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 11,
+                            CategoryId_Category = 4,
+                            CompanyId_User = 1,
+                            Description = "Deux couleurs disponible !",
+                            Number_Of_Likes = 25,
+                            Number_Of_Registration = 11,
+                            Number_Of_Views = 245,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 4,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Lampe solaire ",
+                            Url = "/Video/LampeSolaire.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 12,
+                            CategoryId_Category = 10,
+                            CompanyId_User = 1,
+                            Description = "Un paquet de 4 stylos anti-stress pour un prix de seulement 5 euros !",
+                            Number_Of_Likes = 46,
+                            Number_Of_Registration = 27,
+                            Number_Of_Views = 552,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 1,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Stylo anti-stress",
+                            Url = "/Video/StyloAntistress.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 13,
+                            CategoryId_Category = 4,
+                            CompanyId_User = 1,
+                            Description = "Contient 6 modes de vitesse. Ventilateur ni trop grand, ni trop petit",
+                            Number_Of_Likes = 577,
+                            Number_Of_Registration = 656,
+                            Number_Of_Views = 1096,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 3,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Ventilateur portable",
+                            Url = "/Video/Ventilo6mode.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 14,
+                            CategoryId_Category = 4,
+                            CompanyId_User = 1,
+                            Description = "Avec notre ventilateur de cou, plus besoin de tenir un mini ventilateur",
+                            Number_Of_Likes = 375,
+                            Number_Of_Registration = 40,
+                            Number_Of_Views = 454,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 5,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Ventilateur de cou",
+                            Url = "/Video/VentiloCou.mp4"
+                        },
+                        new
+                        {
+                            Id_Video = 15,
+                            CategoryId_Category = 4,
+                            CompanyId_User = 1,
+                            Description = "Contient 3 modes et facile a transporter",
+                            Number_Of_Likes = 358,
+                            Number_Of_Registration = 155,
+                            Number_Of_Views = 472,
+                            Number_of_Dislikes = 0,
+                            ProductId_Product = 2,
+                            Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Title = "Mini ventilateur portable",
+                            Url = "/Video/VentiloExplication.mp4"
                         });
                 });
 
@@ -942,7 +1300,7 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_Wallet = 2,
-                            Name = "Duck Store",
+                            Name = "Dior",
                             Rib = "FR 0261 8544 2149 1220 1569",
                             UserId_User = 2
                         },
@@ -951,7 +1309,7 @@ namespace DasherAPI.Migrations
                             Id_Wallet = 3,
                             Cvc = 123,
                             Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Name = "Ange",
+                            Name = "Hermes",
                             Num_Wallet = "3000 3000 3000 3000",
                             Rib = "FR 0261 8544 2149 1220 1569",
                             UserId_User = 3
@@ -1002,7 +1360,7 @@ namespace DasherAPI.Migrations
                             AddressId_Address = 2,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "user2@example.com",
-                            Name = "Paris Duck Store",
+                            Name = "Dior",
                             Number = "0611111111",
                             Password = "1234",
                             Photo = "user2.png",
@@ -1016,11 +1374,39 @@ namespace DasherAPI.Migrations
                             AddressId_Address = 3,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "user3@example.com",
-                            Name = "Gbezenou Ange Eleonore Rebecca",
+                            Name = "Hermes",
                             Number = "0122222222",
                             Password = "12345",
                             Photo = "user3.png",
-                            Role = "Influenceur",
+                            Role = "Entreprise",
+                            Description = "Influenceuse de renommé",
+                            Kbis = "kbis3"
+                        },
+                        new
+                        {
+                            Id_User = 4,
+                            AddressId_Address = 2,
+                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Email = "user2@example.com",
+                            Name = "Albarimis",
+                            Number = "0611111111",
+                            Password = "1234",
+                            Photo = "user2.png",
+                            Role = "Entreprise",
+                            Description = "Boutique de canard",
+                            Kbis = "kbis3"
+                        },
+                        new
+                        {
+                            Id_User = 5,
+                            AddressId_Address = 3,
+                            Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
+                            Email = "user3@example.com",
+                            Name = "Truffaut",
+                            Number = "0122222222",
+                            Password = "12345",
+                            Photo = "user3.png",
+                            Role = "Entreprise",
                             Description = "Influenceuse de renommé",
                             Kbis = "kbis3"
                         });
@@ -1039,7 +1425,7 @@ namespace DasherAPI.Migrations
                     b.HasData(
                         new
                         {
-                            Id_User = 4,
+                            Id_User = 6,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "user4@example.com",
                             Name = "Baboye",
@@ -1051,7 +1437,7 @@ namespace DasherAPI.Migrations
                         },
                         new
                         {
-                            Id_User = 5,
+                            Id_User = 7,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
                             Email = "admin@example.com",
                             Name = "Admin",

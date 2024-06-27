@@ -48,18 +48,22 @@ namespace DasherAPI.Data
             modelBuilder.Entity<Address>().HasData(
                 new Address { Id_Address = 1, Street = "3 rue de la Haie Coq", City = "Aubervilliers", Postal_Code = "93300", Country = "France" },
                 new Address { Id_Address = 2, Street = "6 Rue Yvonne le Tac", City = "Paris", Postal_Code = "75003", Country = "France" },
-                new Address { Id_Address = 3, Street = "74 bis Av. Maurice Thorez", City = "Ivry-sur-Seine", Postal_Code = "94200", Country = "France" }
+                new Address { Id_Address = 3, Street = "74 bis Av. Maurice Thorez", City = "Ivry-sur-Seine", Postal_Code = "94200", Country = "France" },
+                new Address { Id_Address = 4, Street = "x", City = "x", Postal_Code = "75001", Country = "France" },
+                new Address { Id_Address = 5, Street = "xx", City = "xx", Postal_Code = "94200", Country = "France" }
             );
 
             modelBuilder.Entity<Company>().HasData(
                 new Company { Id_User = 1, Name = "Loyal-ZD", Password = "123", Number = "0900000000", Email = "user1@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user1.png", Role = "Entreprise", AddressId_Address = 1, Description = "Boutique de grossistes", Kbis = "kbis3" },
-                new Company { Id_User = 2, Name = "Paris Duck Store", Password = "1234", Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Boutique de canard", Kbis = "kbis3" },
-                new Company { Id_User = 3, Name = "Gbezenou Ange Eleonore Rebecca", Password = "12345", Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Influenceur", AddressId_Address = 3, Description = "Influenceuse de renommé", Kbis = "kbis3" }
+                new Company { Id_User = 2, Name = "Dior", Password = "1234", Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Boutique de canard", Kbis = "kbis3" },
+                new Company { Id_User = 3, Name = "Hermes", Password = "12345", Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Influenceuse de renommé", Kbis = "kbis3" },
+                new Company { Id_User = 4, Name = "Albarimis", Password = "1234", Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Boutique de canard", Kbis = "kbis3" },
+                new Company { Id_User = 5, Name = "Truffaut", Password = "12345", Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Influenceuse de renommé", Kbis = "kbis3" }
             );
 
             modelBuilder.Entity<Customer>().HasData(
-                new Customer { Id_User = 4, Name = "Baboye", Password = "123456", Number = "0123456789", Email = "user4@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user4.png", Role = "Utilisateur", Pseudo = "Baba" },
-                new Customer { Id_User = 5, Name = "Admin", Password = "1234567", Number = "0122222222", Email = "admin@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "admin.png", Role = "Admin", Pseudo = "Admin" }
+                new Customer { Id_User = 6, Name = "Baboye", Password = "123456", Number = "0123456789", Email = "user4@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user4.png", Role = "Utilisateur", Pseudo = "Baba" },
+                new Customer { Id_User = 7, Name = "Admin", Password = "1234567", Number = "0122222222", Email = "admin@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "admin.png", Role = "Admin", Pseudo = "Admin" }
             );
 
             modelBuilder.Entity<Category>().HasData(
@@ -76,14 +80,24 @@ namespace DasherAPI.Data
                 new Category { Id_Category = 11, Name = "Jeux", Description = "Jeux vidéo, jeux de société..." },
                 new Category { Id_Category = 12, Name = "Alimentaire", Description = "Dessert, plat, entrée, conserve..." },
                 new Category { Id_Category = 13, Name = "Soin", Description = "Savon, gel douche, shampooing, savon pour chien/chat..." },
-                new Category { Id_Category = 14, Name = "Chaussure", Description = "Basket, Talon, chaussons..." }
+                new Category { Id_Category = 14, Name = "Chaussure", Description = "Basket, Talon, chaussons..." },
+                new Category { Id_Category = 15, Name = "Sac", Description = "Homme, femme, enfant,..." },
+                new Category { Id_Category = 16, Name = "Autre", Description = "Valise..." },
+                new Category { Id_Category = 17, Name = "Voiture", Description = "Couleur, taille, forme..." },
+                new Category { Id_Category = 18, Name = "Parfum", Description = "Grande marque..." }
 
             );
 
             modelBuilder.Entity<Comment>().HasData(
                 new Comment { Id_Comment = 1, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Excellent !!", VideoId_Video = 1, UserId_User = 1},
                 new Comment { Id_Comment = 2, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Je vais commander tout de suite", VideoId_Video = 1, UserId_User = 2 },
-                new Comment {Id_Comment = 3, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Très utile dans la vie quotidienne, je le recommande", VideoId_Video = 2, UserId_User = 2 }
+                new Comment {Id_Comment = 3, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Très utile dans la vie quotidienne, je le recommande", VideoId_Video = 2, UserId_User = 2 },
+                new Comment { Id_Comment = 4, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Je suis fan de cette marque", VideoId_Video = 3, UserId_User = 3 },
+                new Comment { Id_Comment = 5, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Bonne idée de cadeau", VideoId_Video = 4, UserId_User = 3 },
+                new Comment { Id_Comment = 6, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Incroyable !!", VideoId_Video = 5, UserId_User = 1 },
+                new Comment { Id_Comment = 7, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "J'en veux aussi !'", VideoId_Video = 6, UserId_User = 4 },
+                new Comment { Id_Comment = 8, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Dasher est vraiment la meilleur application !", VideoId_Video = 7, UserId_User = 1 },
+                new Comment { Id_Comment = 9, Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Contents = "Je suis d'accord !", VideoId_Video = 7, UserId_User = 2 }
             );
 
             modelBuilder.Entity<Follower>().HasData(
@@ -119,11 +133,21 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Product>().HasData(
-                new Product { Id_Product = 1, Name = "Gauffre", Description = "Garniture matcha", Price = 5.49m, Stock_Available = 20, CompanyId_User = 3 },
-                new Product { Id_Product = 2, Name = "Savon pour chien", Description = "Pomme", Price = 25.99m, Stock_Available = 10, CompanyId_User = 1 },
-                new Product { Id_Product = 3, Name = "Nouilles instantanée", Description = "240g", Price = 9.99m, Stock_Available = 15, CompanyId_User = 3 },
-                new Product { Id_Product = 4, Name = "Dead By Daylight", Description = "Jeu vidéo", Price = 5.49m, Stock_Available = 20, CompanyId_User = 1 },
-                new Product { Id_Product = 5, Name = "Chausson Piranha", Description = "Taille 40-43", Price = 25.99m, Stock_Available = 10, CompanyId_User = 2 }
+                new Product { Id_Product = 1, Name = "Valise", Description = "De toute taille", Price = 50m, Stock_Available = 250, CompanyId_User = 1 },
+                new Product { Id_Product = 2, Name = "Albarimis", Description = "Voiture couleur bleue", Price = 74599m, Stock_Available = 10, CompanyId_User = 4 },
+                new Product { Id_Product = 3, Name = "Sac Dior", Description = "Nouvelle collection", Price = 349m, Stock_Available = 20, CompanyId_User = 2 },
+                new Product { Id_Product = 4, Name = "Savon pour chien", Description = "Du magasin truffaut", Price = 9.99m, Stock_Available = 50, CompanyId_User = 5 },
+                new Product { Id_Product = 5, Name = "Chausson Piranha", Description = "Taille 40-43", Price = 25.99m, Stock_Available = 100, CompanyId_User = 1 },
+                new Product { Id_Product = 6, Name = "HK7", Description = "Existe en couleur noir, rose et bleu", Price = 299m, Stock_Available = 30, CompanyId_User = 3 },
+                new Product { Id_Product = 7, Name = "Parfum Dior", Description = "Elégant et mature", Price = 249m, Stock_Available = 30, CompanyId_User = 2 },
+                new Product { Id_Product = 8, Name = "Enceinte bluetooth", Description = "Serie DC06", Price = 25.99m, Stock_Available = 40, CompanyId_User = 1 },
+                new Product { Id_Product = 9, Name = "Lampe animaux", Description = "4 pièces", Price = 10m, Stock_Available = 20, CompanyId_User = 1 },
+                new Product { Id_Product = 10, Name = "Lampe koala", Description = "Taille de 13cm", Price = 15.99m, Stock_Available = 15, CompanyId_User = 1 },
+                new Product { Id_Product = 11, Name = "Lampe solaire", Description = "Peut s'allumer de deux manières", Price = 25.99m, Stock_Available = 45, CompanyId_User = 1 },
+                new Product { Id_Product = 12, Name = "Stylo anti-stress", Description = "4 pièces", Price = 5.99m, Stock_Available = 120, CompanyId_User = 1 },
+                new Product { Id_Product = 13, Name = "Ventilateur portable", Description = "Taille 15cm", Price = 16m, Stock_Available = 200, CompanyId_User = 1 },
+                new Product { Id_Product = 14, Name = "Ventilateur de cou", Description = "Ressemble a un casque", Price = 22m, Stock_Available = 150, CompanyId_User = 1 },
+                new Product { Id_Product = 15, Name = "Mini ventilateur portable", Description = "5x5cm en étant plié", Price = 25.99m, Stock_Available = 10, CompanyId_User = 1 }
             );
 
             modelBuilder.Entity<Registration>().HasData(
@@ -133,17 +157,27 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Video>().HasData(
-                new Video { Id_Video = 1, Title = "DBD", Description = "Bon jeu", Url = "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 2, CategoryId_Category = 11, ProductId_Product = 4 },
-                new Video { Id_Video = 2, Title = "Gauffre", Description = "Bientot en rupture de stock", Url = "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 1, CategoryId_Category = 12, ProductId_Product = 1 },
-                new Video { Id_Video = 3, Title = "Nouilles instantanée", Description = "Marque NongShim", Url = "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 3, CategoryId_Category = 12, ProductId_Product = 3 },
+                new Video { Id_Video = 1, Title = "Valise", Description = "Valise de toutes tailles et couleurs. Lien de mon insta en commentaire", Url = "/Video/valise.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 1, CategoryId_Category = 16, ProductId_Product = 4 },
+                new Video { Id_Video = 2, Title = "Albarimis", Description = "Nouvelle collection de voiture Albarimis", Url = "/Video/voitureAlbarimi.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 4, CategoryId_Category = 17, ProductId_Product = 1 },
+                new Video { Id_Video = 3, Title = "Sac Dior authentique", Description = "Avec ce tuto, plus aucun contrefacon Dior ne vous echappera !", Url = "/Video/sacDior.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 2, CategoryId_Category = 15, ProductId_Product = 3 },
                 new Video { Id_Video = 4, Title = "Chausson Piranha", Description = "Plante piranha de Mario", Url = "/Video/Video1.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 454, Number_Of_Likes = 375, Number_Of_Registration = 40, CompanyId_User = 1, CategoryId_Category = 14, ProductId_Product = 5 },
-                new Video { Id_Video = 5, Title = "Savon pour chien", Description = "Savon ayant des effets demelant pour les chiens a poil long", Url = "/Video/Video2.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 472, Number_Of_Likes = 358, Number_Of_Registration = 155, CompanyId_User = 2, CategoryId_Category = 13, ProductId_Product = 2}
+                new Video { Id_Video = 5, Title = "Savon pour chien", Description = "Savon ayant des effets demelant pour les chiens a poil long", Url = "/Video/Video2.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 472, Number_Of_Likes = 358, Number_Of_Registration = 155, CompanyId_User = 5, CategoryId_Category = 13, ProductId_Product = 2},
+                new Video { Id_Video = 6, Title = "Unboxing nouvelle collection Hermes", Description = "Taille allant de 37 à 45", Url = "/Video/valise.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 3, CategoryId_Category = 14, ProductId_Product = 4 },
+                new Video { Id_Video = 7, Title = "Nouvelle parfum Dior", Description = "Parfum a l'extrait de rose", Url = "/Video/valise.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 2, CategoryId_Category = 18, ProductId_Product = 1 },
+                new Video { Id_Video = 8, Title = "Enceinte bluetooth", Description = "Marque Denmen", Url = "/Video/Enceinte.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 1, CategoryId_Category = 1, ProductId_Product = 3 },
+                new Video { Id_Video = 9, Title = "Lampe pour enfant", Description = "Petite lampe decorative pour enfant", Url = "/Video/Lampe.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 454, Number_Of_Likes = 375, Number_Of_Registration = 40, CompanyId_User = 1, CategoryId_Category = 5, ProductId_Product = 5 },
+                new Video { Id_Video = 10, Title = "Lampe koala", Description = "Lampe en silicone avec télécommande", Url = "/Video/LampeKoala.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 472, Number_Of_Likes = 358, Number_Of_Registration = 155, CompanyId_User = 1, CategoryId_Category = 5, ProductId_Product = 2 },
+                new Video { Id_Video = 11, Title = "Lampe solaire ", Description = "Deux couleurs disponible !", Url = "/Video/LampeSolaire.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 1, CategoryId_Category = 4, ProductId_Product = 4 },
+                new Video { Id_Video = 12, Title = "Stylo anti-stress", Description = "Un paquet de 4 stylos anti-stress pour un prix de seulement 5 euros !", Url = "/Video/StyloAntistress.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 1, CategoryId_Category = 10, ProductId_Product = 1 },
+                new Video { Id_Video = 13, Title = "Ventilateur portable", Description = "Contient 6 modes de vitesse. Ventilateur ni trop grand, ni trop petit", Url = "/Video/Ventilo6mode.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 1, CategoryId_Category = 4, ProductId_Product = 3 },
+                new Video { Id_Video = 14, Title = "Ventilateur de cou", Description = "Avec notre ventilateur de cou, plus besoin de tenir un mini ventilateur", Url = "/Video/VentiloCou.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 454, Number_Of_Likes = 375, Number_Of_Registration = 40, CompanyId_User = 1, CategoryId_Category = 4, ProductId_Product = 5 },
+                new Video { Id_Video = 15, Title = "Mini ventilateur portable", Description = "Contient 3 modes et facile a transporter", Url = "/Video/VentiloExplication.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 472, Number_Of_Likes = 358, Number_Of_Registration = 155, CompanyId_User = 1, CategoryId_Category = 4, ProductId_Product = 2 }
             );
 
             modelBuilder.Entity<Wallet>().HasData(
                 new Wallet { Id_Wallet = 1, Name = "Loyal-ZD", Rib = "FR 0261 8544 2149 1220 1569", UserId_User = 1  },
-                new Wallet { Id_Wallet = 2, Name = "Duck Store", Rib = "FR 0261 8544 2149 1220 1569", UserId_User = 2 },
-                new Wallet { Id_Wallet = 3, Name = "Ange", Rib = "FR 0261 8544 2149 1220 1569", Num_Wallet = "3000 3000 3000 3000", Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20)), Cvc = 123, UserId_User = 3 },
+                new Wallet { Id_Wallet = 2, Name = "Dior", Rib = "FR 0261 8544 2149 1220 1569", UserId_User = 2 },
+                new Wallet { Id_Wallet = 3, Name = "Hermes", Rib = "FR 0261 8544 2149 1220 1569", Num_Wallet = "3000 3000 3000 3000", Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20)), Cvc = 123, UserId_User = 3 },
                 new Wallet { Id_Wallet = 4, Name = "Baboye", Num_Wallet = "4000 4000 4000 4000", Expiration_date = new DateTimeOffset(new DateTime(2024, 5, 20)), Cvc = 124, UserId_User = 4 }
             );
         }

@@ -410,7 +410,9 @@ namespace DasherAPI.Migrations
                 {
                     { 1, "Aubervilliers", "France", "93300", "3 rue de la Haie Coq" },
                     { 2, "Paris", "France", "75003", "6 Rue Yvonne le Tac" },
-                    { 3, "Ivry-sur-Seine", "France", "94200", "74 bis Av. Maurice Thorez" }
+                    { 3, "Ivry-sur-Seine", "France", "94200", "74 bis Av. Maurice Thorez" },
+                    { 4, "x", "France", "75001", "x" },
+                    { 5, "xx", "France", "94200", "xx" }
                 });
 
             migrationBuilder.InsertData(
@@ -431,7 +433,11 @@ namespace DasherAPI.Migrations
                     { 11, "Jeux vidéo, jeux de société...", "Jeux" },
                     { 12, "Dessert, plat, entrée, conserve...", "Alimentaire" },
                     { 13, "Savon, gel douche, shampooing, savon pour chien/chat...", "Soin" },
-                    { 14, "Basket, Talon, chaussons...", "Chaussure" }
+                    { 14, "Basket, Talon, chaussons...", "Chaussure" },
+                    { 15, "Homme, femme, enfant,...", "Sac" },
+                    { 16, "Valise...", "Autre" },
+                    { 17, "Couleur, taille, forme...", "Voiture" },
+                    { 18, "Grande marque...", "Parfum" }
                 });
 
             migrationBuilder.InsertData(
@@ -439,8 +445,8 @@ namespace DasherAPI.Migrations
                 columns: new[] { "Id_User", "AddressId_Address", "Birthday", "Discriminator", "Email", "Name", "Number", "Password", "Photo", "Pseudo", "Role" },
                 values: new object[,]
                 {
-                    { 4, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Customer", "user4@example.com", "Baboye", "0123456789", "123456", "user4.png", "Baba", "Utilisateur" },
-                    { 5, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Customer", "admin@example.com", "Admin", "0122222222", "1234567", "admin.png", "Admin", "Admin" }
+                    { 6, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Customer", "user4@example.com", "Baboye", "0123456789", "123456", "user4.png", "Baba", "Utilisateur" },
+                    { 7, null, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Customer", "admin@example.com", "Admin", "0122222222", "1234567", "admin.png", "Admin", "Admin" }
                 });
 
             migrationBuilder.InsertData(
@@ -449,14 +455,11 @@ namespace DasherAPI.Migrations
                 values: new object[,]
                 {
                     { 1, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de grossistes", "Company", "user1@example.com", "kbis3", "Loyal-ZD", "0900000000", "123", "user1.png", "Entreprise" },
-                    { 2, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de canard", "Company", "user2@example.com", "kbis3", "Paris Duck Store", "0611111111", "1234", "user2.png", "Entreprise" },
-                    { 3, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Influenceuse de renommé", "Company", "user3@example.com", "kbis3", "Gbezenou Ange Eleonore Rebecca", "0122222222", "12345", "user3.png", "Influenceur" }
+                    { 2, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de canard", "Company", "user2@example.com", "kbis3", "Dior", "0611111111", "1234", "user2.png", "Entreprise" },
+                    { 3, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Influenceuse de renommé", "Company", "user3@example.com", "kbis3", "Hermes", "0122222222", "12345", "user3.png", "Entreprise" },
+                    { 4, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Boutique de canard", "Company", "user2@example.com", "kbis3", "Albarimis", "0611111111", "1234", "user2.png", "Entreprise" },
+                    { 5, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Influenceuse de renommé", "Company", "user3@example.com", "kbis3", "Truffaut", "0122222222", "12345", "user3.png", "Entreprise" }
                 });
-
-            migrationBuilder.InsertData(
-                table: "Wallets",
-                columns: new[] { "Id_Wallet", "Cvc", "Expiration_date", "Name", "Num_Wallet", "Rib", "UserId_User" },
-                values: new object[] { 4, 124, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Baboye", "4000 4000 4000 4000", null, 4 });
 
             migrationBuilder.InsertData(
                 table: "Carts",
@@ -483,11 +486,21 @@ namespace DasherAPI.Migrations
                 columns: new[] { "Id_Product", "CompanyId_User", "Description", "Dislikes", "Likes", "Name", "Price", "Sold", "Stock_Available" },
                 values: new object[,]
                 {
-                    { 1, 3, "Garniture matcha", 0, 0, "Gauffre", 5.49m, 0, 20 },
-                    { 2, 1, "Pomme", 0, 0, "Savon pour chien", 25.99m, 0, 10 },
-                    { 3, 3, "240g", 0, 0, "Nouilles instantanée", 9.99m, 0, 15 },
-                    { 4, 1, "Jeu vidéo", 0, 0, "Dead By Daylight", 5.49m, 0, 20 },
-                    { 5, 2, "Taille 40-43", 0, 0, "Chausson Piranha", 25.99m, 0, 10 }
+                    { 1, 1, "De toute taille", 0, 0, "Valise", 50m, 0, 250 },
+                    { 2, 4, "Voiture couleur bleue", 0, 0, "Albarimis", 74599m, 0, 10 },
+                    { 3, 2, "Nouvelle collection", 0, 0, "Sac Dior", 349m, 0, 20 },
+                    { 4, 5, "Du magasin truffaut", 0, 0, "Savon pour chien", 9.99m, 0, 50 },
+                    { 5, 1, "Taille 40-43", 0, 0, "Chausson Piranha", 25.99m, 0, 100 },
+                    { 6, 3, "Existe en couleur noir, rose et bleu", 0, 0, "HK7", 299m, 0, 30 },
+                    { 7, 2, "Elégant et mature", 0, 0, "Parfum Dior", 249m, 0, 30 },
+                    { 8, 1, "Serie DC06", 0, 0, "Enceinte bluetooth", 25.99m, 0, 40 },
+                    { 9, 1, "4 pièces", 0, 0, "Lampe animaux", 10m, 0, 20 },
+                    { 10, 1, "Taille de 13cm", 0, 0, "Lampe koala", 15.99m, 0, 15 },
+                    { 11, 1, "Peut s'allumer de deux manières", 0, 0, "Lampe solaire", 25.99m, 0, 45 },
+                    { 12, 1, "4 pièces", 0, 0, "Stylo anti-stress", 5.99m, 0, 120 },
+                    { 13, 1, "Taille 15cm", 0, 0, "Ventilateur portable", 16m, 0, 200 },
+                    { 14, 1, "Ressemble a un casque", 0, 0, "Ventilateur de cou", 22m, 0, 150 },
+                    { 15, 1, "5x5cm en étant plié", 0, 0, "Mini ventilateur portable", 25.99m, 0, 10 }
                 });
 
             migrationBuilder.InsertData(
@@ -496,8 +509,9 @@ namespace DasherAPI.Migrations
                 values: new object[,]
                 {
                     { 1, null, null, "Loyal-ZD", null, "FR 0261 8544 2149 1220 1569", 1 },
-                    { 2, null, null, "Duck Store", null, "FR 0261 8544 2149 1220 1569", 2 },
-                    { 3, 123, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Ange", "3000 3000 3000 3000", "FR 0261 8544 2149 1220 1569", 3 }
+                    { 2, null, null, "Dior", null, "FR 0261 8544 2149 1220 1569", 2 },
+                    { 3, 123, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Hermes", "3000 3000 3000 3000", "FR 0261 8544 2149 1220 1569", 3 },
+                    { 4, 124, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Baboye", "4000 4000 4000 4000", null, 4 }
                 });
 
             migrationBuilder.InsertData(
@@ -527,11 +541,21 @@ namespace DasherAPI.Migrations
                 columns: new[] { "Id_Video", "CategoryId_Category", "CompanyId_User", "Description", "Number_Of_Likes", "Number_Of_Registration", "Number_Of_Views", "Number_of_Dislikes", "ProductId_Product", "Publication_Date", "Title", "Url" },
                 values: new object[,]
                 {
-                    { 1, 11, 2, "Bon jeu", 25, 11, 245, 0, 4, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "DBD", "https://youtube.com/shorts/tLIiP7bBPR4?si=9-105FnFswVZJVG5" },
-                    { 2, 12, 1, "Bientot en rupture de stock", 46, 27, 552, 0, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Gauffre", "https://youtube.com/shorts/SAq-EKGDOSA?si=eQpfynYpcTvML9vX" },
-                    { 3, 12, 3, "Marque NongShim", 577, 656, 1096, 0, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouilles instantanée", "https://youtube.com/shorts/Q3Qei5-UOps?si=eJT-zoA-YKPUSQAY" },
+                    { 1, 16, 1, "Valise de toutes tailles et couleurs. Lien de mon insta en commentaire", 25, 11, 245, 0, 4, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Valise", "/Video/valise.mp4" },
+                    { 2, 17, 4, "Nouvelle collection de voiture Albarimis", 46, 27, 552, 0, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Albarimis", "/Video/voitureAlbarimi.mp4" },
+                    { 3, 15, 2, "Avec ce tuto, plus aucun contrefacon Dior ne vous echappera !", 577, 656, 1096, 0, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Sac Dior authentique", "/Video/sacDior.mp4" },
                     { 4, 14, 1, "Plante piranha de Mario", 375, 40, 454, 0, 5, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Chausson Piranha", "/Video/Video1.mp4" },
-                    { 5, 13, 2, "Savon ayant des effets demelant pour les chiens a poil long", 358, 155, 472, 0, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Savon pour chien", "/Video/Video2.mp4" }
+                    { 5, 13, 5, "Savon ayant des effets demelant pour les chiens a poil long", 358, 155, 472, 0, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Savon pour chien", "/Video/Video2.mp4" },
+                    { 6, 14, 3, "Taille allant de 37 à 45", 25, 11, 245, 0, 4, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Unboxing nouvelle collection Hermes", "/Video/valise.mp4" },
+                    { 7, 18, 2, "Parfum a l'extrait de rose", 46, 27, 552, 0, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Nouvelle parfum Dior", "/Video/valise.mp4" },
+                    { 8, 1, 1, "Marque Denmen", 577, 656, 1096, 0, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Enceinte bluetooth", "/Video/Enceinte.mp4" },
+                    { 9, 5, 1, "Petite lampe decorative pour enfant", 375, 40, 454, 0, 5, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Lampe pour enfant", "/Video/Lampe.mp4" },
+                    { 10, 5, 1, "Lampe en silicone avec télécommande", 358, 155, 472, 0, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Lampe koala", "/Video/LampeKoala.mp4" },
+                    { 11, 4, 1, "Deux couleurs disponible !", 25, 11, 245, 0, 4, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Lampe solaire ", "/Video/LampeSolaire.mp4" },
+                    { 12, 10, 1, "Un paquet de 4 stylos anti-stress pour un prix de seulement 5 euros !", 46, 27, 552, 0, 1, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Stylo anti-stress", "/Video/StyloAntistress.mp4" },
+                    { 13, 4, 1, "Contient 6 modes de vitesse. Ventilateur ni trop grand, ni trop petit", 577, 656, 1096, 0, 3, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Ventilateur portable", "/Video/Ventilo6mode.mp4" },
+                    { 14, 4, 1, "Avec notre ventilateur de cou, plus besoin de tenir un mini ventilateur", 375, 40, 454, 0, 5, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Ventilateur de cou", "/Video/VentiloCou.mp4" },
+                    { 15, 4, 1, "Contient 3 modes et facile a transporter", 358, 155, 472, 0, 2, new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), "Mini ventilateur portable", "/Video/VentiloExplication.mp4" }
                 });
 
             migrationBuilder.InsertData(
@@ -541,7 +565,13 @@ namespace DasherAPI.Migrations
                 {
                     { 1, "Excellent !!", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 1, 1 },
                     { 2, "Je vais commander tout de suite", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 2, 1 },
-                    { 3, "Très utile dans la vie quotidienne, je le recommande", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 2, 2 }
+                    { 3, "Très utile dans la vie quotidienne, je le recommande", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 2, 2 },
+                    { 4, "Je suis fan de cette marque", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 3, 3 },
+                    { 5, "Bonne idée de cadeau", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 3, 4 },
+                    { 6, "Incroyable !!", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 1, 5 },
+                    { 7, "J'en veux aussi !'", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 4, 6 },
+                    { 8, "Dasher est vraiment la meilleur application !", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 1, 7 },
+                    { 9, "Je suis d'accord !", new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)), 2, 7 }
                 });
 
             migrationBuilder.InsertData(
