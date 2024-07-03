@@ -40,6 +40,7 @@ builder.Services.AddScoped<IConnexionRepository<User>, ConnexionRepository>();
 builder.Services.AddScoped<IProdRepository, ProdRepository>();
 builder.Services.AddScoped<CartProductRepository>();
 builder.Services.AddScoped<CartService>();
+builder.Services.AddScoped<ISearchRepository, SearchRepository>();
 
 var app = builder.Build();
 
