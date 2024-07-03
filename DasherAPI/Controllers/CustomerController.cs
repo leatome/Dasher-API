@@ -91,8 +91,8 @@ namespace DasherAPI.Controllers
             }
         }
 
-        [HttpPut("/UpdateCustomer/")]
-        public async Task<IActionResult> UpdateCustomerWithoutPassword([FromForm] CustomerUpdateDTO customerDTO)
+        [HttpPut("/UpdateCustomer/{Id}&{Name}&{Pseudo}&{Number}&{Email}&{Birthday}")]
+        public async Task<IActionResult> UpdateCustomerWithoutPassword(CustomerUpdateDTO customerDTO)
         {
             try
             {
