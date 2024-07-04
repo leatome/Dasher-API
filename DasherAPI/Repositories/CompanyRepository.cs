@@ -89,18 +89,32 @@ namespace DasherAPI.Repositories
             }
         }
 
-        public async Task UpdateWithoutPassword(Company entity)
+        public async Task UpdatePhoto(Company entity)
         {
             var company = _dbContext.Companies.FirstOrDefault(s => s.Id_User == entity.Id_User);
 
-            //si l'entité n'existe pas dans la base de données
+            if (company != null)
+            {
+                company.Photo = entity.Photo;
+
+                await _dbContext.SaveChangesAsync();
+            }
+            else
+            {
+                throw new Exception("L'entreprise n'existe pas");
+            }
+        }
+
+        public async Task UpdateWithoutPasswordPhoto(Company entity)
+        {
+            var company = _dbContext.Companies.FirstOrDefault(s => s.Id_User == entity.Id_User);
+
             if (company != null)
             {
                 company.Name = entity.Name;
                 company.Number = entity.Number;
                 company.Email = entity.Email;
                 company.Birthday = entity.Birthday;
-                company.Photo = entity.Photo;
                 company.Description = entity.Description;
 
                 await _dbContext.SaveChangesAsync();

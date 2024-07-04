@@ -65,9 +65,9 @@ namespace DasherAPI.Services
             };
         }
 
-        public Company UpdateMappingService(CompanyUpdateDTO companyDTO)
+        public Company UpdatePhotoMappingService(CompanyUpdatePhotoDTO companyDTO)
         {
-            var company = _dbContext.Companies.FirstOrDefault(s => s.Id_User == companyDTO.Id);
+            var company = _dbContext.Companies.FirstOrDefault(s => s.Id_User == companyDTO.id_User);
 
             string photoPath = companyDTO.Photo.FileName;
             string PathDB = Path.Combine("Images", photoPath);
@@ -90,13 +90,21 @@ namespace DasherAPI.Services
 
             return new Company
             {
-                Id_User = companyDTO.Id,
+                Id_User = companyDTO.id_User,
+                Photo = PathDB
+            };
+        }
+
+        public Company UpdateMappingService(CompanyUpdateDTO companyDTO)
+        {
+            return new Company
+            {
+                Id_User = companyDTO.id_User,
                 Name = companyDTO.Name,
                 Number = companyDTO.Number,
                 Email = companyDTO.Email,
                 Birthday = companyDTO.Birthday,
-                Photo = PathDB,
-                Description = companyDTO.Description,
+                Description = companyDTO.Description
             };
         }
     }

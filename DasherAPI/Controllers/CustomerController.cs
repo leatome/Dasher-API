@@ -91,13 +91,28 @@ namespace DasherAPI.Controllers
             }
         }
 
+        [HttpPut("/UpdateCustomerPhoto/{Id}")]
+        public async Task<IActionResult> UpdateCustomerPhoto(CustomerUpdatePhotoDTO customerDTO)
+        {
+            try
+            {
+                var Customer = _CustomerService.UpdatePhotoMappingService(customerDTO);
+                await _CustomerRepository.UpdatePhoto(Customer);
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+        }
+
         [HttpPut("/UpdateCustomer/")]
-        public async Task<IActionResult> UpdateCustomerWithoutPassword([FromForm] CustomerUpdateDTO customerDTO)
+        public async Task<IActionResult> UpdateCustomerWithoutPasswordPhoto(CustomerUpdateDTO customerDTO)
         {
             try
             {
                 var Customer = _CustomerService.UpdateMappingService(customerDTO);
-                await _CustomerRepository.UpdateWithoutPassword(Customer);
+                await _CustomerRepository.UpdateWithoutPasswordPhoto(Customer);
                 return Ok();
             }
             catch (Exception e)
