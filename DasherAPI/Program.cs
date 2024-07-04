@@ -17,13 +17,12 @@ builder.Services.AddDbContext<AppDbContext>();
 builder.Services.AddCors(options => 
 {
     options.AddPolicy("corspolicy",
-        builder => builder.WithOrigins("http://localhost:7119", "http://localhost:3000", "http://localhost:3000")
+        builder => builder.AllowAnyOrigin()
                          .AllowAnyMethod()
                          .AllowAnyHeader()
                          .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                          .WithExposedHeaders("content-disposition")
                          .SetIsOriginAllowedToAllowWildcardSubdomains()
-                         .AllowCredentials()
         );
 });
 
