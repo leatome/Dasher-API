@@ -3,6 +3,7 @@ using DasherAPI.Modele;
 using DasherAPI.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using DasherAPI.DTO;
+using Microsoft.AspNetCore.Mvc;
 
 namespace DasherAPI.Repositories
 {
@@ -33,11 +34,9 @@ namespace DasherAPI.Repositories
         }
 
 
-        public async Task<IEnumerable<string>> SearchByCategoryAsync()
+        public async Task<IEnumerable<object>> SearchByCategoryAsync()
         {
-            return await _context.Categories
-                .Select(c => c.Name)
-                .ToListAsync();
+            return await _context.Categories.Select(c => new { c.Id_Category, c.Name }).ToListAsync();
         }
 
         public async Task<IEnumerable<SearchDTO>> SearchByIdCategoryAsync(int categoryId)

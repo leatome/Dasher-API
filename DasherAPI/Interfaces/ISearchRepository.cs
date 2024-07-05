@@ -6,7 +6,7 @@ namespace DasherAPI.Interfaces
     public interface ISearchRepository
     {
         Task<IEnumerable<SearchDTO>> SearchAsync(string search);
-        Task<IEnumerable<string>> SearchByCategoryAsync();
+        Task<IEnumerable<object>> SearchByCategoryAsync();
         Task<IEnumerable<SearchDTO>> SearchByIdCategoryAsync(int categoryId);
     }
 }
