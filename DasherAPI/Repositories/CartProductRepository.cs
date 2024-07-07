@@ -16,6 +16,7 @@ namespace DasherAPI.Repositories
             _context = context;
         }
 
+
         public async Task<List<ProductDTO>> GetProductsByUserIdAsync(int userId)
         {
             // Récupérer le panier de l'utilisateur
@@ -177,6 +178,7 @@ namespace DasherAPI.Repositories
                          join p in products on cp.ProductId_Product equals p.Id_Product
                          select new ProductWithCartProductsDTO
                          {
+                             Id_Product = p.Id_Product,
                              Name = p.Name,
                              Description = p.Description,
                              Price = p.Price,
@@ -186,6 +188,51 @@ namespace DasherAPI.Repositories
                          };
 
             return result.ToList();
+        }
+
+        public async Task UpdateProductFromCartAsync(int Id_Product, int Id_User, int newQuantity, decimal newAmount)
+        {
+            // Récupérer le panier de l'utilisateur
+            var cart = await _context.Carts.FirstOrDefaultAsync(c => c.UserId_User == Id_User);
+
+            if (cart == null)
+            {
+                throw new Exception("Panier non trouvé.");
+            }
+
+            // Récupérer le produit du panier
+            var Product = await _context.CartProducts.FirstOrDefaultAsync(p => p.CartsId_Cart == cart.Id_Cart && p.ProductId_Product == Id_Product);
+
+            if (Product == null)
+            {
+                throw new Exception("Produit non trouvé dans le panier.");
+            }
+
+            //explication : j'enleve la somme du produit pour reset la somme a 0 et la recalculer après
+            //*1 exemple : prix_Produit = 25 et quantité = 2 -> somme_produit = 50
+            //autre_produit = 50 et quantité = 1 -> somme_autre_produit = 50
+            //total_panier = 100 -> 100 - 50 (somme_produit) = 50
+            //nouvelle_quantité_produit = 1 -> 25 * 1 = 25
+            //total_panier = 50 + 25 = 75
+            //explication du superProf pour les dev Dasher 😎
+
+            //enlever la somme du produit du total du panier 
+            cart.Total -= Product.Amount;
+
+            //mettre à jour les informations du produit
+            Product.Quantity = newQuantity;
+            Product.Amount = newAmount;
+
+            //mettre à jour le total du panier avec la nouvelle somme du produit
+            cart.Total += Product.Amount;
+
+            // Si la quantité est de 0, supprimer le produit du panier
+            if (Product.Quantity == 0)
+            {
+                _context.CartProducts.Remove(Product);
+            }
+
+            await _context.SaveChangesAsync();
         }
     }
 }

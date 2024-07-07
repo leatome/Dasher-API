@@ -84,5 +84,12 @@ namespace DasherAPI.Controllers
             await _cartProductRepository.AddProductCartAsync(videoId, userId);
             return Ok();
         }
+
+        [HttpPut("{Id_Product}&{Id_User}&{newQuantity}&{newAmount}")]
+        public async Task<ActionResult> UpdateProductFromCart(int Id_Product, int Id_User, int newQuantity, decimal newAmount)
+        {
+            await _cartProductRepository.UpdateProductFromCartAsync(Id_Product, Id_User, newQuantity, newAmount);
+            return Ok();
+        }
     }
 }
