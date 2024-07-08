@@ -42,7 +42,7 @@ namespace DasherAPI.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            string password = "Zz!1234567";
+            string password = "zZ!1234567";
 
             string salt = BCrypt.Net.BCrypt.GenerateSalt(15);
             password = BCrypt.Net.BCrypt.HashPassword(password, salt);
@@ -60,10 +60,10 @@ namespace DasherAPI.Data
 
             modelBuilder.Entity<Company>().HasData(
                 new Company { Id_User = 1, Name = "Loyal-ZD", Password = password, Number = "0900000000", Email = "user1@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user1.png", Role = "Entreprise", AddressId_Address = 1, Description = "Boutique de grossistes", Kbis = "kbis3" },
-                new Company { Id_User = 2, Name = "Dior", Password = password, Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Boutique de canard", Kbis = "kbis3" },
-                new Company { Id_User = 3, Name = "Hermes", Password = password, Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Influenceuse de renommé", Kbis = "kbis3" },
-                new Company { Id_User = 4, Name = "Albarimis", Password = password, Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Boutique de canard", Kbis = "kbis3" },
-                new Company { Id_User = 5, Name = "Truffaut", Password = password, Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Influenceuse de renommé", Kbis = "kbis3" }
+                new Company { Id_User = 2, Name = "Dior", Password = password, Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Marque de luxe", Kbis = "kbis3" },
+                new Company { Id_User = 3, Name = "Hermes", Password = password, Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Marque de luxe", Kbis = "kbis3" },
+                new Company { Id_User = 4, Name = "Albarimis", Password = password, Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Boutique de voiture", Kbis = "kbis3" },
+                new Company { Id_User = 5, Name = "Truffaut", Password = password, Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", AddressId_Address = 3, Description = "spécialiste jardin, animaux & maison ...", Kbis = "kbis3" }
             );
 
             modelBuilder.Entity<Customer>().HasData(
