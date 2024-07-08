@@ -89,6 +89,20 @@ namespace DasherAPI.Controllers
                 return BadRequest(e.Message);
             }
         }
+
+        [HttpPut("{id_product}&{newStock}")]
+        public async Task<IActionResult> UpdateStockAvailable(int id_product, int newStock)
+        {
+            try
+            {
+                await _ProductService.UpdateStockAvailable(id_product, newStock);
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+        }
     }
 }
 

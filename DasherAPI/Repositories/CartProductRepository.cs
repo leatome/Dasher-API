@@ -234,5 +234,29 @@ namespace DasherAPI.Repositories
 
             await _context.SaveChangesAsync();
         }
+
+        public async Task RemoveCartAsync(int Id_Product, int Id_User)
+        {
+            // Récupérer le panier de l'utilisateur
+            var cart = await _context.Carts.FirstOrDefaultAsync(c => c.UserId_User == Id_User);
+
+            if (cart == null)
+            {
+                throw new Exception("Panier non trouvé.");
+            }
+
+            // Récupérer le produit du panier
+            var Product = await _context.CartProducts.FirstOrDefaultAsync(p => p.CartsId_Cart == cart.Id_Cart && p.ProductId_Product == Id_Product);
+
+            if (Product == null)
+            {
+                throw new Exception("Produit non trouvé dans le panier.");
+            }
+
+            _context.CartProducts.Remove(Product);
+            _context.Carts.Remove(cart);
+
+            await _context.SaveChangesAsync();
+        }
     }
 }

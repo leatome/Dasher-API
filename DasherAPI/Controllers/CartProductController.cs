@@ -91,5 +91,13 @@ namespace DasherAPI.Controllers
             await _cartProductRepository.UpdateProductFromCartAsync(Id_Product, Id_User, newQuantity, newAmount);
             return Ok();
         }
+
+        [HttpDelete("{Id_Product}&{Id_User}")]
+        public async Task<ActionResult> RemoveCartAsync(int Id_Product, int Id_User)
+        {
+            await _cartProductRepository.RemoveCartAsync(Id_Product, Id_User);
+            return Ok();
+        }
+        
     }
 }

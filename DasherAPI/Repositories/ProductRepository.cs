@@ -57,5 +57,12 @@ namespace DasherAPI.Repositories
             return product;
         }
 
+        public async Task UpdateStockAvailable(int id_product, int newStock)
+        {
+            var product =  await _context.Products.FirstOrDefaultAsync(p => p.Id_Product == id_product);
+
+            product.Stock_Available = newStock;
+            await _context.SaveChangesAsync();
+        }
     }
 }

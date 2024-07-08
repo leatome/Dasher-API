@@ -11,5 +11,6 @@ namespace DasherAPI.Interfaces
         Task<List<ProductWithCartProductsDTO>> GetProductsWithCartProductsByUserIdAsync(int userId);
         Task AddProductCartAsync(int videoId, int userId);
         Task UpdateProductFromCartAsync(int Id_Product, int Id_User, int newQuantity, decimal newAmount);
+        Task RemoveCartAsync(int Id_Product, int Id_User);
     }
 }
