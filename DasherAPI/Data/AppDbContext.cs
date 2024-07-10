@@ -59,16 +59,16 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Company>().HasData(
-                new Company { Id_User = 1, Name = "Loyal-ZD", Password = password, Number = "0900000000", Email = "user1@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user1.png", Role = "Entreprise", AddressId_Address = 1, Description = "Boutique de grossistes", Kbis = "kbis3" },
-                new Company { Id_User = 2, Name = "Dior", Password = password, Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Marque de luxe", Kbis = "kbis3" },
-                new Company { Id_User = 3, Name = "Hermes", Password = password, Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Marque de luxe", Kbis = "kbis3" },
-                new Company { Id_User = 4, Name = "Albarimis", Password = password, Number = "0611111111", Email = "user2@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Boutique de voiture", Kbis = "kbis3" },
-                new Company { Id_User = 5, Name = "Truffaut", Password = password, Number = "0122222222", Email = "user3@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user3.png", Role = "Entreprise", AddressId_Address = 3, Description = "spécialiste jardin, animaux & maison ...", Kbis = "kbis3" }
+                new Company { Id_User = 1, Name = "Loyal-ZD", Password = password, Number = "0900000000", Email = "company1@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company1.png", Role = "Entreprise", AddressId_Address = 1, Description = "Boutique de grossistes", Kbis = "kbis1" },
+                new Company { Id_User = 2, Name = "Dior", Password = password, Number = "0611111111", Email = "company2@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Marque de luxe", Kbis = "kbis2" },
+                new Company { Id_User = 3, Name = "Hermes", Password = password, Number = "0122222222", Email = "company3@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Marque de luxe", Kbis = "kbis3" },
+                new Company { Id_User = 4, Name = "Albarimis", Password = password, Number = "0611111111", Email = "company4@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company4.png", Role = "Entreprise", AddressId_Address = 4, Description = "Boutique de voiture", Kbis = "kbis4" },
+                new Company { Id_User = 5, Name = "Truffaut", Password = password, Number = "0122222222", Email = "company5@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company5.png", Role = "Entreprise", AddressId_Address = 5, Description = "spécialiste jardin, animaux & maison ...", Kbis = "kbis5" }
             );
 
             modelBuilder.Entity<Customer>().HasData(
-                new Customer { Id_User = 6, Name = "Baboye", Password = password, Number = "0123456789", Email = "user4@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "user4.png", Role = "Utilisateur", Pseudo = "Baba" },
-                new Customer { Id_User = 7, Name = "Admin", Password = password, Number = "0122222222", Email = "admin@example.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "admin.png", Role = "Admin", Pseudo = "Admin" }
+                new Customer { Id_User = 6, Name = "Baboye", Password = password, Number = "0123456789", Email = "customer1@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "customer1.png", Role = "Utilisateur", Pseudo = "Baba" },
+                new Customer { Id_User = 7, Name = "Admin", Password = password, Number = "0122222222", Email = "admin@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "admin.png", Role = "Admin", Pseudo = "Admin" }
             );
 
             modelBuilder.Entity<Category>().HasData(
