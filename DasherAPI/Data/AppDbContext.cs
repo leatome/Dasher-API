@@ -59,16 +59,16 @@ namespace DasherAPI.Data
             );
 
             modelBuilder.Entity<Company>().HasData(
-                new Company { Id_User = 1, Name = "Loyal-ZD", Password = password, Number = "0900000000", Email = "company1@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company1.png", Role = "Entreprise", AddressId_Address = 1, Description = "Boutique de grossistes", Kbis = "kbis1" },
-                new Company { Id_User = 2, Name = "Dior", Password = password, Number = "0611111111", Email = "company2@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Marque de luxe", Kbis = "kbis2" },
-                new Company { Id_User = 3, Name = "Hermes", Password = password, Number = "0122222222", Email = "company3@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Marque de luxe", Kbis = "kbis3" },
-                new Company { Id_User = 4, Name = "Albarimis", Password = password, Number = "0611111111", Email = "company4@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company4.png", Role = "Entreprise", AddressId_Address = 4, Description = "Boutique de voiture", Kbis = "kbis4" },
-                new Company { Id_User = 5, Name = "Truffaut", Password = password, Number = "0122222222", Email = "company5@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "company5.png", Role = "Entreprise", AddressId_Address = 5, Description = "spécialiste jardin, animaux & maison ...", Kbis = "kbis5" }
+                new Company { Id_User = 1, Name = "Loyal-ZD", Password = password, Number = "0900000000", Email = "company1@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "Images\\company1.png", Role = "Entreprise", AddressId_Address = 1, Description = "Boutique de grossistes", Kbis = "kbis1" },
+                new Company { Id_User = 2, Name = "Dior", Password = password, Number = "0611111111", Email = "company2@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "Images\\company2.png", Role = "Entreprise", AddressId_Address = 2, Description = "Marque de luxe", Kbis = "kbis2" },
+                new Company { Id_User = 3, Name = "Hermes", Password = password, Number = "0122222222", Email = "company3@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "Images\\company3.png", Role = "Entreprise", AddressId_Address = 3, Description = "Marque de luxe", Kbis = "kbis3" },
+                new Company { Id_User = 4, Name = "Albarimi", Password = password, Number = "0611111111", Email = "company4@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "Images\\company4.png", Role = "Entreprise", AddressId_Address = 4, Description = "Boutique de voiture", Kbis = "kbis4" },
+                new Company { Id_User = 5, Name = "Truffaut", Password = password, Number = "0122222222", Email = "company5@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "Images\\company5.png", Role = "Entreprise", AddressId_Address = 5, Description = "spécialiste jardin, animaux & maison ...", Kbis = "kbis5" }
             );
 
             modelBuilder.Entity<Customer>().HasData(
-                new Customer { Id_User = 6, Name = "Baboye", Password = password, Number = "0123456789", Email = "customer1@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "customer1.png", Role = "Utilisateur", Pseudo = "Baba" },
-                new Customer { Id_User = 7, Name = "Admin", Password = password, Number = "0122222222", Email = "admin@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "admin.png", Role = "Admin", Pseudo = "Admin" }
+                new Customer { Id_User = 6, Name = "Baboye", Password = password, Number = "0123456789", Email = "customer1@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "Images\\customer1.png", Role = "Utilisateur", Pseudo = "Baba" },
+                new Customer { Id_User = 7, Name = "Admin", Password = password, Number = "0122222222", Email = "admin@dasher.com", Birthday = new DateTimeOffset(new DateTime(2024, 5, 20)), Photo = "Images\\admin.png", Role = "Admin", Pseudo = "Admin" }
             );
 
             modelBuilder.Entity<Category>().HasData(
@@ -139,7 +139,7 @@ namespace DasherAPI.Data
 
             modelBuilder.Entity<Product>().HasData(
                 new Product { Id_Product = 1, Name = "Valise", Description = "De toute taille", Price = 50m, Stock_Available = 250, CompanyId_User = 1 },
-                new Product { Id_Product = 2, Name = "Albarimis", Description = "Voiture couleur bleue", Price = 74599m, Stock_Available = 10, CompanyId_User = 4 },
+                new Product { Id_Product = 2, Name = "Albarimi", Description = "Voiture couleur bleue", Price = 74599m, Stock_Available = 10, CompanyId_User = 4 },
                 new Product { Id_Product = 3, Name = "Sac Dior", Description = "Nouvelle collection", Price = 349m, Stock_Available = 20, CompanyId_User = 2 },
                 new Product { Id_Product = 4, Name = "Savon pour chien", Description = "Du magasin truffaut", Price = 9.99m, Stock_Available = 50, CompanyId_User = 5 },
                 new Product { Id_Product = 5, Name = "Chausson Piranha", Description = "Taille 40-43", Price = 25.99m, Stock_Available = 100, CompanyId_User = 1 },
@@ -163,7 +163,7 @@ namespace DasherAPI.Data
 
             modelBuilder.Entity<Video>().HasData(
                 new Video { Id_Video = 1, Title = "Valise", Description = "Valise de toutes tailles et couleurs. Lien de mon insta en commentaire", Url = "/Video/valise.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 245, Number_Of_Likes = 25, Number_Of_Registration = 11, CompanyId_User = 1, CategoryId_Category = 16, ProductId_Product = 1 },
-                new Video { Id_Video = 2, Title = "Albarimis", Description = "Nouvelle collection de voiture Albarimis", Url = "/Video/voitureAlbarimi.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 4, CategoryId_Category = 17, ProductId_Product = 2 },
+                new Video { Id_Video = 2, Title = "Albarimi", Description = "Nouvelle collection de voiture Albarimi", Url = "/Video/voitureAlbarimi.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 552, Number_Of_Likes = 46, Number_Of_Registration = 27, CompanyId_User = 4, CategoryId_Category = 17, ProductId_Product = 2 },
                 new Video { Id_Video = 3, Title = "Sac Dior authentique", Description = "Avec ce tuto, plus aucun contrefacon Dior ne vous echappera !", Url = "/Video/sacDior.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 1096, Number_Of_Likes = 577, Number_Of_Registration = 656, CompanyId_User = 2, CategoryId_Category = 15, ProductId_Product = 3 },
                 new Video { Id_Video = 4, Title = "Chausson Piranha", Description = "Plante piranha de Mario", Url = "/Video/Video1.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 454, Number_Of_Likes = 375, Number_Of_Registration = 40, CompanyId_User = 1, CategoryId_Category = 14, ProductId_Product = 5 },
                 new Video { Id_Video = 5, Title = "Savon pour chien", Description = "Savon ayant des effets demelant pour les chiens a poil long", Url = "/Video/Video2.mp4", Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20)), Number_Of_Views = 472, Number_Of_Likes = 358, Number_Of_Registration = 155, CompanyId_User = 5, CategoryId_Category = 13, ProductId_Product = 4},
