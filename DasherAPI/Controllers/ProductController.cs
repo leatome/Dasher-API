@@ -45,7 +45,7 @@ namespace DasherAPI.Controllers
                 return BadRequest("No file uploaded.");
             }
 
-            var uploadsRootFolder = Path.Combine(Directory.GetCurrentDirectory(), "Video");
+            var uploadsRootFolder = Path.Combine(Directory.GetCurrentDirectory(), "Video/resources/Video");
             if (!Directory.Exists(uploadsRootFolder))
             {
                 Directory.CreateDirectory(uploadsRootFolder);
