@@ -41,6 +41,7 @@ builder.Services.AddScoped<CartProductRepository>();
 builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<ISearchRepository, SearchRepository>();
 builder.Services.AddScoped<IProfil, ProfilRepository>();
+builder.Services.AddScoped<IWalletRepository, WalletRepository>();
 
 var app = builder.Build();
 

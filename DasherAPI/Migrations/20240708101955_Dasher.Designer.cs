@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240627225538_Dasher")]
+    [Migration("20240708101955_Dasher")]
     partial class Dasher
     {
         /// <inheritdoc />
@@ -1351,7 +1351,7 @@ namespace DasherAPI.Migrations
                             Email = "user1@example.com",
                             Name = "Loyal-ZD",
                             Number = "0900000000",
-                            Password = "123",
+                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
                             Photo = "user1.png",
                             Role = "Entreprise",
                             Description = "Boutique de grossistes",
@@ -1365,10 +1365,10 @@ namespace DasherAPI.Migrations
                             Email = "user2@example.com",
                             Name = "Dior",
                             Number = "0611111111",
-                            Password = "1234",
+                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
                             Photo = "user2.png",
                             Role = "Entreprise",
-                            Description = "Boutique de canard",
+                            Description = "Marque de luxe",
                             Kbis = "kbis3"
                         },
                         new
@@ -1379,10 +1379,10 @@ namespace DasherAPI.Migrations
                             Email = "user3@example.com",
                             Name = "Hermes",
                             Number = "0122222222",
-                            Password = "12345",
+                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
                             Photo = "user3.png",
                             Role = "Entreprise",
-                            Description = "Influenceuse de renommé",
+                            Description = "Marque de luxe",
                             Kbis = "kbis3"
                         },
                         new
@@ -1393,10 +1393,10 @@ namespace DasherAPI.Migrations
                             Email = "user2@example.com",
                             Name = "Albarimis",
                             Number = "0611111111",
-                            Password = "1234",
+                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
                             Photo = "user2.png",
                             Role = "Entreprise",
-                            Description = "Boutique de canard",
+                            Description = "Boutique de voiture",
                             Kbis = "kbis3"
                         },
                         new
@@ -1407,10 +1407,10 @@ namespace DasherAPI.Migrations
                             Email = "user3@example.com",
                             Name = "Truffaut",
                             Number = "0122222222",
-                            Password = "12345",
+                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
                             Photo = "user3.png",
                             Role = "Entreprise",
-                            Description = "Influenceuse de renommé",
+                            Description = "spécialiste jardin, animaux & maison ...",
                             Kbis = "kbis3"
                         });
                 });
@@ -1433,7 +1433,7 @@ namespace DasherAPI.Migrations
                             Email = "user4@example.com",
                             Name = "Baboye",
                             Number = "0123456789",
-                            Password = "123456",
+                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
                             Photo = "user4.png",
                             Role = "Utilisateur",
                             Pseudo = "Baba"
@@ -1445,7 +1445,7 @@ namespace DasherAPI.Migrations
                             Email = "admin@example.com",
                             Name = "Admin",
                             Number = "0122222222",
-                            Password = "1234567",
+                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
                             Photo = "admin.png",
                             Role = "Admin",
                             Pseudo = "Admin"
