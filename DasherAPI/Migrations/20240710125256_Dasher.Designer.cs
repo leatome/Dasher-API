@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DasherAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240708101955_Dasher")]
+    [Migration("20240710125256_Dasher")]
     partial class Dasher
     {
         /// <inheritdoc />
@@ -689,7 +689,7 @@ namespace DasherAPI.Migrations
                             Description = "Voiture couleur bleue",
                             Dislikes = 0,
                             Likes = 0,
-                            Name = "Albarimis",
+                            Name = "Albarimi",
                             Price = 74599m,
                             Sold = 0,
                             Stock_Available = 10
@@ -1052,14 +1052,14 @@ namespace DasherAPI.Migrations
                             Id_Video = 2,
                             CategoryId_Category = 17,
                             CompanyId_User = 4,
-                            Description = "Nouvelle collection de voiture Albarimis",
+                            Description = "Nouvelle collection de voiture Albarimi",
                             Number_Of_Likes = 46,
                             Number_Of_Registration = 27,
                             Number_Of_Views = 552,
                             Number_of_Dislikes = 0,
                             ProductId_Product = 2,
                             Publication_Date = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Title = "Albarimis",
+                            Title = "Albarimi",
                             Url = "/Video/voitureAlbarimi.mp4"
                         },
                         new
@@ -1348,39 +1348,39 @@ namespace DasherAPI.Migrations
                             Id_User = 1,
                             AddressId_Address = 1,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Email = "user1@example.com",
+                            Email = "company1@dasher.com",
                             Name = "Loyal-ZD",
                             Number = "0900000000",
-                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
-                            Photo = "user1.png",
+                            Password = "$2a$15$ikpueRtw3NyKzX7xE2diteijORIq9/vFYcGcSHaYY8btbUR8scROK",
+                            Photo = "Images\\company1.png",
                             Role = "Entreprise",
                             Description = "Boutique de grossistes",
-                            Kbis = "kbis3"
+                            Kbis = "kbis1"
                         },
                         new
                         {
                             Id_User = 2,
                             AddressId_Address = 2,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Email = "user2@example.com",
+                            Email = "company2@dasher.com",
                             Name = "Dior",
                             Number = "0611111111",
-                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
-                            Photo = "user2.png",
+                            Password = "$2a$15$ikpueRtw3NyKzX7xE2diteijORIq9/vFYcGcSHaYY8btbUR8scROK",
+                            Photo = "Images\\company2.png",
                             Role = "Entreprise",
                             Description = "Marque de luxe",
-                            Kbis = "kbis3"
+                            Kbis = "kbis2"
                         },
                         new
                         {
                             Id_User = 3,
                             AddressId_Address = 3,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Email = "user3@example.com",
+                            Email = "company3@dasher.com",
                             Name = "Hermes",
                             Number = "0122222222",
-                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
-                            Photo = "user3.png",
+                            Password = "$2a$15$ikpueRtw3NyKzX7xE2diteijORIq9/vFYcGcSHaYY8btbUR8scROK",
+                            Photo = "Images\\company3.png",
                             Role = "Entreprise",
                             Description = "Marque de luxe",
                             Kbis = "kbis3"
@@ -1388,30 +1388,30 @@ namespace DasherAPI.Migrations
                         new
                         {
                             Id_User = 4,
-                            AddressId_Address = 2,
+                            AddressId_Address = 4,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Email = "user2@example.com",
-                            Name = "Albarimis",
+                            Email = "company4@dasher.com",
+                            Name = "Albarimi",
                             Number = "0611111111",
-                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
-                            Photo = "user2.png",
+                            Password = "$2a$15$ikpueRtw3NyKzX7xE2diteijORIq9/vFYcGcSHaYY8btbUR8scROK",
+                            Photo = "Images\\company4.png",
                             Role = "Entreprise",
                             Description = "Boutique de voiture",
-                            Kbis = "kbis3"
+                            Kbis = "kbis4"
                         },
                         new
                         {
                             Id_User = 5,
-                            AddressId_Address = 3,
+                            AddressId_Address = 5,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Email = "user3@example.com",
+                            Email = "company5@dasher.com",
                             Name = "Truffaut",
                             Number = "0122222222",
-                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
-                            Photo = "user3.png",
+                            Password = "$2a$15$ikpueRtw3NyKzX7xE2diteijORIq9/vFYcGcSHaYY8btbUR8scROK",
+                            Photo = "Images\\company5.png",
                             Role = "Entreprise",
                             Description = "spécialiste jardin, animaux & maison ...",
-                            Kbis = "kbis3"
+                            Kbis = "kbis5"
                         });
                 });
 
@@ -1430,11 +1430,11 @@ namespace DasherAPI.Migrations
                         {
                             Id_User = 6,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Email = "user4@example.com",
+                            Email = "customer1@dasher.com",
                             Name = "Baboye",
                             Number = "0123456789",
-                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
-                            Photo = "user4.png",
+                            Password = "$2a$15$ikpueRtw3NyKzX7xE2diteijORIq9/vFYcGcSHaYY8btbUR8scROK",
+                            Photo = "Images\\customer1.png",
                             Role = "Utilisateur",
                             Pseudo = "Baba"
                         },
@@ -1442,11 +1442,11 @@ namespace DasherAPI.Migrations
                         {
                             Id_User = 7,
                             Birthday = new DateTimeOffset(new DateTime(2024, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 2, 0, 0, 0)),
-                            Email = "admin@example.com",
+                            Email = "admin@dasher.com",
                             Name = "Admin",
                             Number = "0122222222",
-                            Password = "$2a$15$S3k4aBBSS3Rruza11Ed7nuOPROdHDDk5Ix.rkb39JdpS/H3WwCmP6",
-                            Photo = "admin.png",
+                            Password = "$2a$15$ikpueRtw3NyKzX7xE2diteijORIq9/vFYcGcSHaYY8btbUR8scROK",
+                            Photo = "Images\\admin.png",
                             Role = "Admin",
                             Pseudo = "Admin"
                         });

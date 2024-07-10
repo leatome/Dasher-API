@@ -26,7 +26,7 @@ namespace DasherAPI.Services
             string pathDBKbis = Path.Combine("Kbis", companyDTO.Kbis.FileName);
 
             //Dossier imgages
-            var DirectoryPhotoPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+            var DirectoryPhotoPath = Path.Combine(Directory.GetCurrentDirectory(), "Video", "resources", "Images");
 
             if (!Directory.Exists(DirectoryPhotoPath))
             {
@@ -40,7 +40,7 @@ namespace DasherAPI.Services
 
 
             //Dossier Kbis
-            var DirectoryKbisPath = Path.Combine(Directory.GetCurrentDirectory(), "Kbis");
+            var DirectoryKbisPath = Path.Combine(Directory.GetCurrentDirectory(), "Video", "resources", "Kbis");
 
             if (!Directory.Exists(DirectoryKbisPath))
             {
@@ -75,7 +75,7 @@ namespace DasherAPI.Services
             //Dossier imgages
             if (companyDTO.Photo != null)
             {
-                var DirectoryPhotoPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
+                var DirectoryPhotoPath = Path.Combine(Directory.GetCurrentDirectory(), "Video", "resources", "Images");
 
                 if (!Directory.Exists(DirectoryPhotoPath))
                 {
