@@ -40,6 +40,7 @@ builder.Services.AddScoped<IProdRepository, ProdRepository>();
 builder.Services.AddScoped<CartProductRepository>();
 builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<ISearchRepository, SearchRepository>();
+builder.Services.AddScoped<IProfil, ProfilRepository>();
 builder.Services.AddScoped<IWalletRepository, WalletRepository>();
 
 var app = builder.Build();
@@ -50,7 +51,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-app.UseRouting();
 
 app.UseRouting();
 
@@ -58,12 +58,20 @@ app.UseCors("corspolicy");
 
 app.UseHttpsRedirection();
 
+// Configure static files to serve image files
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, "Video", "resources", "Images")),
+    RequestPath = "/images"
+});
+
 // Configure static files to serve video files
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(
-        Path.Combine(builder.Environment.ContentRootPath, "Video")),
-    RequestPath = "/Video",
+        Path.Combine(builder.Environment.ContentRootPath, "Video", "resources", "Video")),
+    RequestPath = "/video",
     OnPrepareResponse = ctx =>
     {
         if (ctx.File.Name.EndsWith(".mp4"))

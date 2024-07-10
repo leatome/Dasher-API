@@ -33,7 +33,6 @@ namespace DasherAPI.Repositories
             return matchingVideos;
         }
 
-
         public async Task<IEnumerable<object>> SearchByCategoryAsync()
         {
             return await _context.Categories.Select(c => new { c.Id_Category, c.Name }).ToListAsync();
@@ -41,8 +40,7 @@ namespace DasherAPI.Repositories
 
         public async Task<IEnumerable<SearchDTO>> SearchByIdCategoryAsync(int categoryId)
         {
-            var videos = await _context.Videos
-                .Where(v => v.CategoryId_Category == categoryId)
+            var videos = await _context.Videos.Where(v => v.CategoryId_Category == categoryId)
                 .Select(v => new SearchDTO
                 {
                     Title = v.Title,
@@ -53,6 +51,5 @@ namespace DasherAPI.Repositories
 
             return videos;
         }
-
     }
 }
