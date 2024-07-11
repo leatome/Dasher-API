@@ -32,6 +32,7 @@ namespace DasherAPI.Controllers
         public async Task<ActionResult> AddLike(int videoId, int userId)
         {
             await _videoService.AddLikeAsync(videoId, userId);
+            await _videoService.SaveChangesAsync();
             return Ok();
         }
 
@@ -40,6 +41,7 @@ namespace DasherAPI.Controllers
         public async Task<ActionResult> AddDislike(int videoId, int userId)
         {
             await _videoService.AddDislikeAsync(videoId, userId);
+            await _videoService.SaveChangesAsync();
             return Ok();
         }
     }
