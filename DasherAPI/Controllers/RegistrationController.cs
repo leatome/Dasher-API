@@ -19,6 +19,7 @@ namespace DasherAPI.Controllers
         public async Task<ActionResult> RegistUser(int videoId, int userId)
         {
             await _registration.RegistUserAsync(videoId, userId);
+            await _registration.SaveChangesAsync();
             return Ok();
         }
     }
